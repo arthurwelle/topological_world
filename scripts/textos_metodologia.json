@@ -747,15 +747,6 @@
 "ja": "ポルトガル語以外の名称と文章は、まだ母語話者の確認を受けていません。"
 },
 {
-"pt": "Fontes: mledoze/countries (ODbL), geodatasource/country-borders (CC BY-SA 4.0) e Natural Earth (domínio público).",
-"en": "Sources: mledoze/countries (ODbL), geodatasource/country-borders (CC BY-SA 4.0) and Natural Earth (public domain).",
-"es": "Fuentes: mledoze/countries (ODbL), geodatasource/country-borders (CC BY-SA 4.0) y Natural Earth (dominio público).",
-"fr": "Sources : mledoze/countries (ODbL), geodatasource/country-borders (CC BY-SA 4.0) et Natural Earth (domaine public).",
-"de": "Quellen: mledoze/countries (ODbL), geodatasource/country-borders (CC BY-SA 4.0) und Natural Earth (gemeinfrei).",
-"zh": "数据来源：mledoze/countries（ODbL）、geodatasource/country-borders（CC BY-SA 4.0）和 Natural Earth（公有领域）。",
-"ja": "出典：mledoze/countries（ODbL）、geodatasource/country-borders（CC BY-SA 4.0）、Natural Earth（パブリックドメイン）。"
-},
-{
 "pt": "Mundo real",
 "en": "Real world",
 "es": "Mundo real",
@@ -2293,5 +2284,158 @@
 "de": "Alle sechs Zeichnungen haben dieselben 324 Grenzen. In der Fassung mit Meeren prüft das Programm auch jede Berührung mit dem Wasser.",
 "zh": "六张图都有同样的324条边界。在含海洋的版本中，程序还会核对每一处与水域的相接。",
 "ja": "六つの図すべてに同じ324の国境があります。海入りの版では、水域との接触もすべてプログラムで確認しています。"
+},
+{
+"pt": "Fontes e referências",
+"en": "Sources and references",
+"es": "Fuentes y referencias",
+"fr": "Sources et références",
+"de": "Quellen und Verweise",
+"zh": "资料来源与参考",
+"ja": "出典と参考文献"
+},
+{
+"pt": "Fontes",
+"en": "Sources",
+"es": "Fuentes",
+"fr": "Sources",
+"de": "Quellen",
+"zh": "来源",
+"ja": "出典"
+},
+{
+"pt": "Fronteiras",
+"en": "Borders",
+"es": "Fronteras",
+"fr": "Frontières",
+"de": "Grenzen",
+"zh": "边界",
+"ja": "国境"
+},
+{
+"pt": "Segunda fonte, para conferir",
+"en": "Second source, for checking",
+"es": "Segunda fuente, para verificar",
+"fr": "Seconde source, pour vérifier",
+"de": "Zweite Quelle, zur Kontrolle",
+"zh": "用于核对的第二来源",
+"ja": "照合用の第二の出典"
+},
+{
+"pt": "Geografia, limites dos mares e mapa comum",
+"en": "Geography, sea limits and ordinary map",
+"es": "Geografía, límites de los mares y mapa común",
+"fr": "Géographie, limites des mers et carte ordinaire",
+"de": "Geografie, Meeresgrenzen und gewöhnliche Karte",
+"zh": "地理、海域界线和普通地图",
+"ja": "地理、海域の境界、通常の地図"
+},
+{
+"pt": "domínio público",
+"en": "public domain",
+"es": "dominio público",
+"fr": "domaine public",
+"de": "gemeinfrei",
+"zh": "公有领域",
+"ja": "パブリックドメイン"
+},
+{
+"pt": "Lista de países",
+"en": "List of countries",
+"es": "Lista de países",
+"fr": "Liste des pays",
+"de": "Länderliste",
+"zh": "国家名单",
+"ja": "国のリスト"
+},
+{
+"pt": "Estados-membros da ONU",
+"en": "UN member states",
+"es": "Estados miembros de la ONU",
+"fr": "États membres de l’ONU",
+"de": "UN-Mitgliedstaaten",
+"zh": "联合国会员国",
+"ja": "国連加盟国"
+},
+{
+"pt": "Estados observadores",
+"en": "Observer states",
+"es": "Estados observadores",
+"fr": "États observateurs",
+"de": "Beobachterstaaten",
+"zh": "观察员国",
+"ja": "オブザーバー国家"
+},
+{
+"pt": "Ideia original",
+"en": "Original idea",
+"es": "Idea original",
+"fr": "Idée originale",
+"de": "Ursprüngliche Idee",
+"zh": "最初构想",
+"ja": "元のアイデア"
+},
+{
+"pt": "ver também",
+"en": "see also",
+"es": "ver también",
+"fr": "voir aussi",
+"de": "siehe auch",
+"zh": "另见",
+"ja": "参照"
+},
+{
+"pt": "Inspiração de Comerford",
+"en": "Comerford’s inspiration",
+"es": "Inspiración de Comerford",
+"fr": "Inspiration de Comerford",
+"de": "Comerfords Vorbild",
+"zh": "Comerford 的灵感来源",
+"ja": "Comerford が参考にした地図"
+},
+{
+"pt": "mapa topológico dos Estados Unidos",
+"en": "topological map of the United States",
+"es": "mapa topológico de Estados Unidos",
+"fr": "carte topologique des États-Unis",
+"de": "topologische Karte der USA",
+"zh": "美国拓扑地图",
+"ja": "アメリカ合衆国のトポロジカルマップ"
+},
+{
+"pt": "Mapa de Fernando Gómez e comentários",
+"en": "Fernando Gómez’s map and comments",
+"es": "Mapa de Fernando Gómez y comentarios",
+"fr": "Carte de Fernando Gómez et commentaires",
+"de": "Karte von Fernando Gómez und Kommentare",
+"zh": "Fernando Gómez 的地图及评论",
+"ja": "Fernando Gómez の地図とコメント"
+},
+{
+"pt": "Projeções do mapa comum",
+"en": "Projections of the ordinary map",
+"es": "Proyecciones del mapa común",
+"fr": "Projections de la carte ordinaire",
+"de": "Projektionen der gewöhnlichen Karte",
+"zh": "普通地图的投影",
+"ja": "通常の地図の図法"
+},
+{
+"pt": "e",
+"en": "and",
+"es": "y",
+"fr": "et",
+"de": "und",
+"zh": "和",
+"ja": "と"
+},
+{
+"pt": "O mapa comum pode ser visto em seis projeções. Nenhuma é neutra: todas deformam áreas, ângulos ou distâncias, ou cortam o globo. A Goode homolosina abre por padrão porque mantém as áreas e deforma pouco os continentes. No lugar do AuthaGraph, que não tem versão aberta, entra a Imago, inspirada nele.",
+"en": "The ordinary map can be shown in six projections. None is neutral: each distorts areas, angles or distances, or cuts the globe. Goode homolosine opens by default because it keeps areas true and distorts the continents little. Instead of the AuthaGraph, which has no open version, the map uses Imago, which was inspired by it.",
+"es": "El mapa común puede verse en seis proyecciones. Ninguna es neutral: todas deforman áreas, ángulos o distancias, o cortan el globo. La Goode homolosena se abre por defecto porque conserva las áreas y deforma poco los continentes. En lugar del AuthaGraph, que no tiene versión abierta, se usa la Imago, inspirada en él.",
+"fr": "La carte ordinaire peut s’afficher dans six projections. Aucune n’est neutre : toutes déforment les surfaces, les angles ou les distances, ou découpent le globe. La Goode homolosine s’ouvre par défaut, car elle conserve les surfaces et déforme peu les continents. À la place de l’AuthaGraph, qui n’a pas de version libre, on utilise l’Imago, qui s’en inspire.",
+"de": "Die gewöhnliche Karte lässt sich in sechs Projektionen zeigen. Keine ist neutral: Jede verzerrt Flächen, Winkel oder Strecken oder schneidet den Globus auf. Goode-Homolosine ist voreingestellt, weil sie flächentreu ist und die Kontinente wenig verzerrt. Statt der AuthaGraph, die es nicht in offener Fassung gibt, wird die von ihr inspirierte Imago verwendet.",
+"zh": "普通地图可以用六种投影显示。没有一种是中立的：每一种都会扭曲面积、角度或距离，或者把地球切开。默认使用古德等积断裂投影，因为它保持面积真实，大陆变形也小。AuthaGraph 没有开放版本，因此改用受其启发的 Imago 投影。",
+"ja": "通常の地図は六つの図法で表示できます。中立な図法はありません。どれも面積・角度・距離のいずれかをゆがめるか、地球を切り開きます。既定はグード図法で、面積が正しく、大陸のゆがみも小さいためです。オーサグラフには公開版がないため、それに着想を得たイマゴ図法を使っています。"
 }
 ]
