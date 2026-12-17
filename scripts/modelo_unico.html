@@ -31,14 +31,19 @@ fieldset label:has(:focus-visible),button:focus-visible,select:focus-visible,inp
 #corpo{min-width:0}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;padding:16px 24px;max-width:1900px;margin:auto;align-items:center}
 main.retangulo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-.topo,#mundo{display:block;width:100%;height:auto;max-height:calc(100vh - 32px)}
+.topo,.mundo{display:block;width:100%;height:auto;max-height:calc(100vh - 32px)}
 h1{font-size:26px;line-height:1.2;margin:0 0 6px}
 p{margin:0 0 12px;max-width:62ch}
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:8px}
 .leg i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px;border:1px solid var(--linha)}
-#projecao{font-size:13px;margin:6px 0 0}
+#comum{position:relative}
+#comum .campo{position:absolute;left:0;top:0;font-size:12px}
+#proj{display:inline-block;width:auto;min-height:0;margin:0;padding:2px 4px;font-size:12px;border-radius:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#projecao{font-size:11.5px;line-height:1.3;margin:4px 0 0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.esfera{fill:color-mix(in srgb,var(--texto) 6%,var(--mar));stroke:var(--linha);stroke-width:.6}
 #info{min-height:6.2em;margin-top:14px}#info b{font-size:20px}
-footer{font-size:13px;padding:0 24px 20px;max-width:1900px;margin:auto}
+.rodape p{max-width:none}
 .pais{cursor:pointer;stroke-linejoin:round;stroke-width:1.3}.pais,.lago,.mar{stroke:var(--linha)}.lago{fill:var(--lago);stroke-width:1.3}
 .asia{fill:var(--asia)}.europa{fill:var(--europa)}.africa{fill:var(--africa)}.americas{fill:var(--americas)}.oceania{fill:var(--oceania)}
 .neutro{fill:color-mix(in srgb,var(--texto) 35%,var(--mar))}
@@ -47,7 +52,7 @@ footer{font-size:13px;padding:0 24px 20px;max-width:1900px;margin:auto}
 .retas .pais,.retas .lago{stroke-width:2.4;stroke-linejoin:miter}
 .mar{cursor:pointer;stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:var(--mar)}.nomes .agua{fill:var(--texto);font-style:italic}
 :root:lang(zh) .nomes .agua,:root:lang(ja) .nomes .agua{font-style:normal}
-#mundo .pais{stroke-width:.5}#mundo circle{stroke-width:.8}
+.mundo .pais{stroke-width:.5}.mundo circle{stroke-width:.8}
 .ativo .pais{opacity:.5}.ativo .pais.viz{opacity:1}
 .ativo .mar.viz{fill:color-mix(in srgb,var(--texto) 30%,var(--mar))}.ativo .mar.on{fill:color-mix(in srgb,var(--texto) 42%,var(--mar))}
 .ativo .pais.on{opacity:1;fill:var(--marca);stroke:var(--tinta)}
@@ -55,7 +60,7 @@ footer{font-size:13px;padding:0 24px 20px;max-width:1900px;margin:auto}
 body{display:block}
 #lado,#lado.fechado{width:auto;height:auto;max-height:100vh;padding:4px 8px;background:var(--mar);border:0;z-index:1}
 #lado:not(.fechado){background:var(--painel);border-bottom:1px solid var(--borda)}
-main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.topo,#mundo{max-height:none}footer{padding:0 12px 20px}}
+main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.topo,.mundo{max-height:none}#projecao{white-space:normal}}
 @media print{#lado{display:none}body{display:block;print-color-adjust:exact}}
 </style></head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">%DEFS%</svg>
@@ -75,19 +80,19 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <section>
 <h1 data-t="titulo"></h1>
 <p data-t="intro"></p>
-<svg id="mundo" viewBox="%VBW%" role="img">%MUNDO%</svg>
-<p id="projecao" data-t="projecao"></p>
-<div id="info" aria-live="polite"></div>
+<div id="comum"><label class="campo"><span class="vh" data-t="projecao"></span><select id="proj">%PROJECOES%</select></label>%MUNDOS%</div>
+<p id="projecao"></p>
 <div class="leg"><span><i style="background:var(--asia)"></i><span data-t="asia"></span></span><span><i style="background:var(--europa)"></i><span data-t="europa"></span></span><span><i style="background:var(--africa)"></i><span data-t="africa"></span></span><span><i style="background:var(--americas)"></i><span data-t="americas"></span></span><span><i style="background:var(--oceania)"></i><span data-t="oceania"></span></span><span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 1px,var(--asia) 1px 4px)"></i><span data-t="fora"></span></span><span><i style="background:var(--lago)"></i><span data-t="caspio"></span></span></div>
+<div id="info" aria-live="polite"></div>
 </section>
+<div class="rodape"><p><span data-t="regras"></span> <span id="ilhas"></span></p><p id="credito"></p></div>
 </main>
-<footer><p><span data-t="regras"></span> <span id="ilhas"></span></p><p id="credito"></p></footer>
 </div>
 <script>
 // M: countries (c) and seas (m) around each sea; NM: names of the seas; D: neighbours; N: names; L: detached parts; T: texts; E: labels [size, angle, x, [centre, first baseline], text], in the order of the pieces
 const D=%DADOS%,N=%NOMES%,L=%LUGARES%,T=%TEXTOS%,E=%ETIQUETAS%,H=%HTMLLANG%,M=%MARES%,NM=%NOMESMARES%;
 const $=s=>document.getElementById(s),$$=s=>[...document.querySelectorAll(s)],raiz=document.documentElement;
-const todos=$$('.pais'),aguas=$$('.mar'),mapas=$$('.topo'),svgs=[...mapas,$('mundo')],formas=$$('[name=forma]'),cores=$('cores'),idioma=$('idioma'),busca=$('busca'),info=$('info');
+const todos=$$('.pais'),aguas=$$('.mar'),mapas=$$('.topo'),mundos=$$('.mundo'),proj=$('proj'),svgs=[...mapas,...mundos],formas=$$('[name=forma]'),cores=$('cores'),idioma=$('idioma'),busca=$('busca'),info=$('info');
 const por={};todos.forEach(e=>(por[e.dataset.c]??=[]).push(e));
 const troca=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -142,26 +147,45 @@ function lingua(l){
   $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   for(const o of cores.options)o.textContent=t['p_'+o.value];
   mapas.forEach(m=>m.setAttribute('aria-label',t.titulo+': '+t['f_'+m.dataset.f]));
-  $('mundo').setAttribute('aria-label',t.comum);
+  projecao(proj.value);
   todos.forEach(e=>e.firstElementChild.textContent=nomePeca(e));
   $$('.lago title').forEach(e=>e.textContent=t.caspio);
   aguas.forEach(e=>e.firstElementChild.textContent=NM[e.dataset.m][l]);
   if(busca.value)busca.value=fixo?(N[l][fixo]||NM[fixo][l]):'';
   barra(!$('painel').hidden);forma(formaAtual());
 }
+function projecao(k){
+  proj.value=k;mundos.forEach(m=>m.toggleAttribute('hidden',m.dataset.p!==k));
+  const t=T[lang],e=$('projecao');e.textContent=t['pj_'+k]+': '+t['pn_'+k];e.title=e.textContent;
+  mundos.forEach(m=>m.setAttribute('aria-label',t.comum+' ('+t['pj_'+k]+')'));
+}
 function barra(aberta){
   $('painel').hidden=!aberta;$('lado').classList.toggle('fechado',!aberta);
   const b=$('abre'),t=T[lang];b.setAttribute('aria-expanded',aberta);b.title=aberta?t.ocultar:t.mostrar;b.setAttribute('aria-label',b.title);b.querySelector('span').hidden=!aberta;
 }
-const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,'lang='+lang,fixo].filter(Boolean).join('/'));
+const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='equalearth'?'':proj.value,'lang='+lang,fixo].filter(Boolean).join('/'));
 formas.forEach(r=>r.addEventListener('change',()=>{forma(r.value);guarda()}));
 cores.addEventListener('change',()=>{paleta(cores.value);guarda()});
+proj.addEventListener('change',()=>{projecao(proj.value);guarda()});
 idioma.addEventListener('change',()=>{lingua(idioma.value);guarda()});
 // the methodology page uses the same colours and comes back to the same view
 $('metodo').addEventListener('click',()=>{guarda();$('metodo').href='metodologia.html'+location.hash});
 $('abre').addEventListener('click',()=>barra($('painel').hidden));
 // the current language first, then a name typed in any other
-busca.addEventListener('input',()=>{const q=chave(busca.value);fixo=q&&[lang,...Object.keys(N)].map(l=>{const n=nomesBusca(l);return Object.keys(n).find(c=>chave(n[c])===q)}).find(Boolean)||null;mostra(fixo)});
+// an exact name in any language; else, in the current language, the only name starting with the text; Enter takes the first suggestion
+function procura(q,primeiro){
+  if(!q)return null;
+  const exato=[lang,...Object.keys(N)].map(l=>{const n=nomesBusca(l);return Object.keys(n).find(c=>chave(n[c])===q)}).find(Boolean);
+  if(exato)return exato;
+  const n=nomesBusca(lang),k=Object.keys(n),ini=k.filter(c=>chave(n[c]).startsWith(q));
+  if(ini.length===1)return ini[0];
+  if(!primeiro)return null;
+  const v=ini.length?ini:k.filter(c=>chave(n[c]).includes(q));
+  if(!v.length)return null;
+  const a=ordem(v.map(c=>n[c]))[0];return v.find(c=>n[c]===a);
+}
+busca.addEventListener('input',()=>{fixo=procura(chave(busca.value));mostra(fixo)});
+busca.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const c=procura(chave(busca.value),true);if(!c)return;fixo=c;busca.value=N[lang][c]||NM[c][lang];mostra(fixo)});
 const alvo=e=>e.target.closest&&e.target.closest('.pais,.mar'),codigo=p=>p.dataset.c||p.dataset.m;
 svgs.forEach(s=>{
   s.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const p=alvo(e);p?mostra(codigo(p),p):mostra(fixo)});
@@ -172,9 +196,9 @@ svgs.forEach(s=>{
 function endereco(inicio){
   const h=decodeURIComponent(location.hash.slice(1)).split('/'),c=h.map(x=>x.toUpperCase()).find(x=>D[x]);
   if(c)fixo=c;else if(h.some(x=>M[x]))fixo=h.find(x=>M[x]);
-  const f=h.find(x=>E[x]),p=h.find(x=>[...cores.options].some(o=>o.value===x)),l=h.filter(x=>x.startsWith('lang=')).map(x=>x.slice(5)).find(x=>T[x]);
+  const f=h.find(x=>E[x]),j=h.find(x=>[...proj.options].some(o=>o.value===x)),p=h.find(x=>[...cores.options].some(o=>o.value===x)),l=h.filter(x=>x.startsWith('lang=')).map(x=>x.slice(5)).find(x=>T[x]);
   if(f)formas.forEach(r=>r.checked=r.value===f);
-  paleta(p||cores.value);
+  paleta(p||cores.value);projecao(j||(inicio===true?'equalearth':proj.value));
   lingua(l||(inicio===true?(navigator.languages||[]).map(x=>x.slice(0,2)).find(x=>T[x])||'en':lang));
 }
 barra(!matchMedia('(max-width:900px)').matches);

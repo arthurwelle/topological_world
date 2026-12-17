@@ -379,7 +379,7 @@ def comments():
 
 def main():
     pal = json.load(open("scripts/paletas.json", encoding="utf8"))
-    css = [("" if i else ":root,") + f".p-{k}{{" + ";".join(f"--{v}:{p[v]}" for v in P.COLORS) + "}" for i, (k, p) in enumerate(pal.items())]
+    css = [(":root," if k == "modernista" else "") + f".p-{k}{{" + ";".join(f"--{v}:{p[v]}" for v in P.COLORS) + "}" for i, (k, p) in enumerate(pal.items())]
     outside = [c for c in RAW if c not in NOMES]
     assert (len(NOMES), len(PIECES), len(TARGET), len(outside)) == (198, 212, 324, 52)
     members = sorted((c for c in NOMES if c not in HACHURADOS | {"VA", "PS"}), key=lambda c: (list(G.SLUG).index(CONT[c]), c))

@@ -10,17 +10,18 @@ from shapely.geometry import Polygon, box
 sys.path.insert(0, "scripts")
 from idiomas import HTML_LANG, IDIOMAS, LUGARES, TEXTOS, nomes, quebras
 from mares import NOMES_MARES
-from paises import NOMES
+from paises import CONT, HACHURADOS, NOMES
 G = importlib.import_module("04_gera_saida")
 # key, page, angles allowed for names, icon drawn in a 20 x 20 box
 FORMS = [
+    ("circulo", "mapa_ligado", list(range(-90, 90, 15)), "M10 1.5A8.5 8.5 0 1 0 10 18.5A8.5 8.5 0 1 0 10 1.5ZM2 10Q8 6 10 10T18 10"),
     ("diagonais", "mapa_ligado_diagonais", [0, -90, -45, 45], "M2 2H18V18H2ZM2 10H8L18 2M8 10L13 18"),
     ("mares", "mapa_ligado_mares", [0, -90, -45, 45], "M1 1H19V19H1ZM4 5H9L12 8V14H7L4 11ZM12 8H16V16H12"),
-    ("quadrado", "mapa_ligado_quadrado", [0, -90], "M2 2H18V18H2ZM2 9H18M10 9V18"),
     ("losango", "mapa_ligado_losango", [0, -45, 45], "M10 1L19 10L10 19L1 10ZM5.5 5.5L14.5 14.5M10 10L5.5 14.5"),
+    ("quadrado", "mapa_ligado_quadrado", [0, -90], "M2 2H18V18H2ZM2 9H18M10 9V18"),
     ("retangulo", "mapa_ligado_retangulo", [0, -90], "M1 4H19V16H1ZM1 10H19M8 4V10M13 10V16"),
-    ("circulo", "mapa_ligado", list(range(-90, 90, 15)), "M10 1.5A8.5 8.5 0 1 0 10 18.5A8.5 8.5 0 1 0 10 1.5ZM2 10Q8 6 10 10T18 10"),
 ]
+DEFAULT = "diagonais"
 COLORS = ["mar", "texto", "linha", "tinta", "asia", "europa", "africa", "americas", "oceania", "lago", "marca"]
 PIECE = re.compile(r'(<g class="pais \w+" data-c="(..)") data-n="([^"]+)"><title>[^<]*</title>(<path d="([^"]+)"/>)?')
 
@@ -106,6 +107,25 @@ def clean(svg):
     return svg
 
 
+PROJ = json.load(open("dados/processados/projecoes.json"))
+
+
+def worlds():
+    """The ordinary map once per projection (paths from 15_projecoes.js); Equal Earth shows first."""
+    out = []
+    for i, (k, r) in enumerate(PROJ.items()):
+        body = [f'<path class="esfera" d="{r["esfera"]}"/>'] + [f'<path class="neutro" d="{d}"/>' for d in r["n"]]
+        dots = []
+        for c, d in r["p"].items():
+            at = f'class="pais {G.SLUG[CONT[c]]}" data-c="{c}"><title></title>'
+            if d:
+                body.append(f'<g {at}<path d="{d}"/>' + (f'<path class="hach" d="{d}"/>' if c in HACHURADOS else "") + "</g>")
+            if c in r["d"]:
+                dots.append(f'<g {at}<circle cx="{r["d"][c][0]}" cy="{r["d"][c][1]}" r="4.2"/></g>')
+        out.append(f'<svg class="mundo" data-p="{k}" viewBox="{r["vb"]}" role="img"{" hidden" if i else ""}>' + "".join(body + dots) + "</svg>")
+    return "".join(out)
+
+
 def main():
     maps, radios, defs, world = [], [], None, None
     for i, (key, page, _, icon) in enumerate(FORMS):
@@ -113,8 +133,8 @@ def main():
         assert defs in (None, d) and world in (None, w)
         defs, world = d, w
         maps.append(f'<svg class="topo{"" if key == "circulo" else " retas"}" data-f="{key}" viewBox="{vb}" role="img"'
-                    f'{" hidden" if i else ""}>{clean(body)}<g class="nomes"></g></svg>')
-        radios.append(f'<label><input type="radio" name="forma" value="{key}"{"" if i else " checked"}>'
+                    f'{"" if key == DEFAULT else " hidden"}>{clean(body)}<g class="nomes"></g></svg>')
+        radios.append(f'<label><input type="radio" name="forma" value="{key}"{" checked" if key == DEFAULT else ""}>'
                       f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{icon}"/></svg><span data-t="f_{key}"></span></label>')
     tags = {f[0]: {} for f in FORMS}
     with multiprocessing.Pool(6) as pool:
@@ -123,16 +143,17 @@ def main():
             if small:
                 print(key, lang, "nomes menores que 7:", len(small), small[:6])
     pal = json.load(open("scripts/paletas.json", encoding="utf8"))
-    css = [("" if i else ":root,") + f".p-{k}{{" + ";".join(f"--{v}:{p[v]}" for v in COLORS) + "}" for i, (k, p) in enumerate(pal.items())]
+    css = [(":root," if k == "modernista" else "") + f".p-{k}{{" + ";".join(f"--{v}:{p[v]}" for v in COLORS) + "}" for i, (k, p) in enumerate(pal.items())]
     assert all("p_" + k in TEXTOS["pt"] for k in pal), "nome da paleta falta em idiomas.py"
     viz = G.neighbours()
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     t = open("scripts/modelo_unico.html", encoding="utf8").read()
     for k, v in {
             "PALETAS": "\n".join(css), "DEFS": defs, "FORMAS": "".join(radios), "MAPAS": "\n".join(maps),
-            "CORES": "".join(f'<option value="{k}">{p["nome"]}</option>' for k, p in pal.items()),
+            "CORES": "".join(f'<option value="{k}"{" selected" if k == "modernista" else ""}>{p["nome"]}</option>' for k, p in pal.items()),
+            "PROJECOES": "".join(f'<option value="{k}" data-t="pj_{k}"></option>' for k in PROJ), "MUNDOS": worlds(),
             "IDIOMAS": "".join(f'<option value="{k}" lang="{HTML_LANG.get(k, k)}">{v}</option>' for k, v in IDIOMAS.items()),
-            "VBW": world[0], "MUNDO": clean(world[1]), "DADOS": js({c: viz[c] for c in NOMES}),
+            "DADOS": js({c: viz[c] for c in NOMES}),
             "NOMES": js({l: nomes(l) for l in IDIOMAS}), "LUGARES": js(LUGARES), "TEXTOS": js(TEXTOS),
             "ETIQUETAS": js(tags), "MARES": js(json.load(open("dados/processados/mar_vizinhos.json"))), "NOMESMARES": js(NOMES_MARES), "HTMLLANG": js(HTML_LANG)}.items():
         assert t.count(f"%{k}%") == 1, k
