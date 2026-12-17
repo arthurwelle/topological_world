@@ -143,7 +143,7 @@ def main():
             if small:
                 print(key, lang, "nomes menores que 7:", len(small), small[:6])
     pal = json.load(open("scripts/paletas.json", encoding="utf8"))
-    css = [(":root," if k == "modernista" else "") + f".p-{k}{{" + ";".join(f"--{v}:{p[v]}" for v in COLORS) + "}" for i, (k, p) in enumerate(pal.items())]
+    css = [":root{" + ";".join(f"--{v}:{pal['modernista'][v]}" for v in COLORS) + "}"] + [f".p-{k}{{" + ";".join(f"--{v}:{p[v]}" for v in COLORS) + "}" for k, p in pal.items()]
     assert all("p_" + k in TEXTOS["pt"] for k in pal), "nome da paleta falta em idiomas.py"
     viz = G.neighbours()
     js = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
