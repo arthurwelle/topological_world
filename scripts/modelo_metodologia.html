@@ -198,7 +198,7 @@ const P=%NOMESPALETAS%,T=%TITULOS%,sel=document.getElementById('idioma'),artigos
 // report a mistake: a new GitHub issue with the address of the current view
 const relato=e=>{const u=location.href.replace(/^file:[^#]*\//,'https://arthurwelle.github.io/topological_world/');e.currentTarget.href='https://github.com/arthurwelle/topological_world/issues/new?title='+encodeURIComponent('Erro / Mistake: '+(location.hash.slice(1)||'mapa'))+'&body='+encodeURIComponent('Página / Page: '+u+'\n\nO que está errado? / What is wrong?\n\n')};
 document.querySelectorAll('.erro').forEach(a=>a.addEventListener('click',relato));
-const partes=()=>decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
+const partes=()=>decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean).map(x=>x==='daltonismo'?'contraste':x);
 function lingua(l){
   sel.value=l;artigos.forEach(a=>a.hidden=a.dataset.l!==l);
   document.documentElement.lang=artigos.find(a=>!a.hidden).lang;document.title=T[l];

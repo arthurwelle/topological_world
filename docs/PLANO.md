@@ -130,7 +130,7 @@ Formatos na ordem: círculo, quadrado com diagonais, com mares e oceanos, losang
 
 A busca aceita o nome exato em qualquer idioma ou, no idioma atual, o começo de um nome só; Enter escolhe a primeira sugestão.
 
-As paletas ficam em `scripts/paletas.json`; `mar` é a cor do mar e do fundo da página. Nas paletas novas, menos Cinza, continentes que se tocam foram conferidos para daltonismo vermelho-verde. Atlas e os SVG soltos seguem com as cores originais, em que Europa e Américas se confundem para daltônicos.
+As paletas ficam em `scripts/paletas.json`; `mar` é a cor do mar e do fundo da página. Nas paletas novas, menos Cinza, continentes que se tocam foram conferidos para quem confunde vermelho e verde; a Contraste (antes chamada Daltonismo; `#daltonismo` ainda funciona) separa mais as cores, sobre fundo escuro. Atlas e os SVG soltos seguem com as cores originais, em que Europa e Américas se confundem para daltônicos.
 
 Refazer depois de mudar qualquer versão:
 

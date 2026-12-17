@@ -133,7 +133,7 @@ _T = {
     "p_noite": ["Noite", "Night", "Noche", "Nuit", "Nacht", "夜晚", "夜"],
     "p_pastel": ["Pastel", "Pastel", "Pastel", "Pastel", "Pastell", "柔和", "パステル"],
     "p_modernista": ["Modernista", "Modernist", "Modernista", "Moderniste", "Modernistisch", "现代主义", "モダニズム"],
-    "p_daltonismo": ["Daltonismo", "Colour-blind safe", "Daltonismo", "Daltonisme", "Farbenblind-sicher", "色盲友好", "色覚多様性対応"],
+    "p_contraste": ["Contraste", "Contrast", "Contraste", "Contraste", "Kontrast", "高对比度", "コントラスト"],
     "p_cinza": ["Cinza", "Greyscale", "Grises", "Niveaux de gris", "Graustufen", "灰度", "グレースケール"],
     "comum": ["Mapa comum do mundo", "Ordinary map of the world", "Mapa común del mundo", "Carte ordinaire du monde", "Gewöhnliche Weltkarte", "普通世界地图", "通常の世界地図"],
     "projecao": ["Projeção", "Projection", "Proyección", "Projection", "Projektion", "投影", "図法"],

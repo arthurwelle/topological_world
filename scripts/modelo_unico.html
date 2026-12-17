@@ -203,7 +203,7 @@ svgs.forEach(s=>{
 });
 // address, in any order: #losango/noite/lang=de/BR (a two-letter code alone is a country)
 function endereco(inicio){
-  const h=decodeURIComponent(location.hash.slice(1)).split('/'),c=h.map(x=>x.toUpperCase()).find(x=>D[x]);
+  const h=decodeURIComponent(location.hash.slice(1)).split('/').map(x=>x==='daltonismo'?'contraste':x),c=h.map(x=>x.toUpperCase()).find(x=>D[x]);
   if(c)fixo=c;else if(h.some(x=>M[x]))fixo=h.find(x=>M[x]);
   const f=h.find(x=>E[x]),j=h.find(x=>[...proj.options].some(o=>o.value===x)),p=h.find(x=>[...cores.options].some(o=>o.value===x)),l=h.filter(x=>x.startsWith('lang=')).map(x=>x.slice(5)).find(x=>T[x]);
   if(f)formas.forEach(r=>r.checked=r.value===f);
