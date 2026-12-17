@@ -1,0 +1,9 @@
+# other people's files used as reference: not ours to redistribute
+referencias/
+# large intermediate files; the scripts rebuild them
+dados/processados/*.bin
+dados/processados/mar_bruto.pkl
+dados/processados/mar_grade.pkl
+__pycache__/
+.Rhistory
+.RData

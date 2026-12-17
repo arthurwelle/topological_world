@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa topológico do mundo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2c4c8e;color:#f3f6fc;font:16px/1.45 Arial,Helvetica,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;padding:16px 24px;max-width:1900px;margin:auto;align-items:center}
+svg{display:block;width:100%;height:auto;max-height:calc(100vh - 32px)}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:62ch}
+label{display:block;margin-bottom:12px}
+input{font:inherit;width:min(100%,300px);padding:8px 10px;border:1px solid #9db3de;border-radius:4px;background:#fff;color:#141d33;display:block;margin-top:4px}
+#info{min-height:6.2em;margin-top:12px}#info b{font-size:20px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:8px}
+.leg i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px;border:1px solid #22335c}
+footer{font-size:13px;color:#d3def4;padding:0 24px 20px;max-width:1900px;margin:auto}
+%CSS%
+#mundo .pais{stroke-width:.5}#mundo circle{stroke-width:.8}.neutro{fill:#aab4c8}
+.ativo .pais{opacity:.5}.ativo .pais.viz{opacity:1}
+.ativo .pais.on{opacity:1;fill:#fff;stroke:#111}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:12px}svg{max-height:none}}
+%LAYOUT%</style></head><body>
+<main>
+<svg id="topo" viewBox="%VBT%" role="img" aria-label="Mapa topológico do mundo">%TOPO%</svg>
+<section>
+<h1>Mapa topológico do mundo</h1>
+<p>%INTRO% Passe o mouse em um país para ver onde ele está no outro mapa; clique para fixar.</p>
+<label>Buscar país<input id="busca" list="lista" autocomplete="off"><datalist id="lista"></datalist></label>
+<svg id="mundo" viewBox="%VBW%" role="img" aria-label="Mapa comum do mundo">%MUNDO%</svg>
+<div id="info" aria-live="polite"></div>
+<div class="leg"><span><i style="background:#8fd6cb"></i>Ásia</span><span><i style="background:#eba08a"></i>Europa</span><span><i style="background:#e4dc86"></i>África</span><span><i style="background:#9cc97a"></i>Américas</span><span><i style="background:#cf9fd0"></i>Oceania</span><span><i style="background:repeating-linear-gradient(45deg,#8a93a8 0 2px,#e8ecf5 2px 5px)"></i>Fora da lista da ONU</span><span><i style="background:#7fb2e0"></i>Mar Cáspio</span></div>
+</section>
+</main>
+<footer>
+<p>Entram os 193 membros da ONU, Vaticano e Palestina (observadores), mais Kosovo, Taiwan e Saara Ocidental. A Somalilândia aparece dentro da Somália. Territórios separados do país entram como peça própria quando criam uma fronteira que não existiria sem eles, como a Guiana Francesa e Kaliningrado. Pontes e túneis não contam como fronteira. %NOTA%</p>
+<p>%CREDITO%</p>
+</footer>
+<script>
+const D=%DADOS%;
+const todos=[...document.querySelectorAll('.pais')],svgs=document.querySelectorAll('svg'),info=document.getElementById('info'),busca=document.getElementById('busca');
+const por={};todos.forEach(e=>(por[e.dataset.c]??=[]).push(e));
+const vazio='Nenhum país selecionado.';let fixo=null;
+for(const c in D){const o=document.createElement('option');o.value=D[c][0];document.getElementById('lista').append(o)}
+function mostra(c,peca){
+  todos.forEach(e=>e.classList.remove('on','viz'));
+  svgs.forEach(s=>s.classList.toggle('ativo',!!c));
+  if(!c){info.textContent=vazio;return}
+  const [nome,v]=D[c];
+  v.forEach(x=>por[x].forEach(e=>e.classList.add('viz')));
+  por[c].forEach(e=>e.classList.add('on'));
+  const b=document.createElement('b');b.textContent=nome;
+  const t=document.createElement('div');
+  t.textContent=(peca&&peca!==nome?'Peça: '+peca+'. ':'')+(v.length?(v.length===1?'1 vizinho: ':v.length+' vizinhos: ')+v.map(x=>D[x][0]).join(', ')+'.':'Sem fronteira terrestre.');
+  info.replaceChildren(b,t);
+}
+const alvo=e=>e.target.closest&&e.target.closest('.pais');
+svgs.forEach(s=>{
+  s.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const p=alvo(e);p?mostra(p.dataset.c,p.dataset.n):mostra(fixo)});
+  s.addEventListener('pointerleave',()=>mostra(fixo));
+  s.addEventListener('click',e=>{const p=alvo(e);fixo=p&&p.dataset.c!==fixo?p.dataset.c:null;mostra(fixo,p&&fixo?p.dataset.n:null)});
+});
+busca.addEventListener('input',()=>{const q=busca.value.trim().toLowerCase();fixo=Object.keys(D).find(c=>D[c][0].toLowerCase()===q)||null;mostra(fixo)});
+const h=location.hash.slice(1).toUpperCase();if(D[h])fixo=h;mostra(fixo);
+</script></body></html>

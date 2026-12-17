@@ -1,0 +1,194 @@
+# Mapa topológico do mundo: plano de execução
+
+## 1. O que foi verificado
+
+### Links
+| Fonte | Situação |
+|---|---|
+| tafc.space (página do autor) | Não lida: certificado TLS expirado em 17/12/2026 |
+| Reddit 1fubjhy | Lido pelo PDF salvo em `referencias/reddit/` |
+| Kottke, Maproom, Vivid Maps, TYWKIWDBI | Lidos. Autor: Tom Comerford, 2020. Começou com um diagrama de Voronoi e terminou no Inkscape |
+
+Nenhuma página lida declara licença para o mapa. Antes de publicar algo derivado, falta ver a página do autor ou perguntar a ele.
+
+### Imagens
+- `hbv9ck4s2bsd1.jpeg` (2048 px): versão original, a que foi criticada no Reddit.
+- `1l9fsn0k3h3d1.jpeg` (2000 px): versão revisada. **É a melhor base.**
+- SVG de teste: 2.667 paths em 52 cores, nomes virados em manchas, nenhum país identificado. Descartar.
+
+### Erros medidos
+`scripts/01_audita_adjacencia.py` extrai as fronteiras dos pixels e compara com a base mledoze. São 156 territórios, sem contar o anel de ilhas.
+
+| Problema | Original | Revisada |
+|---|---|---|
+| Chile–Paraguai (não existe) | errado | corrigido |
+| Argentina–Bolívia ausente | errado | corrigido |
+| Etiópia–Uganda (não existe), Quênia–Sudão do Sul ausente | errado | corrigido |
+| Brasil–França (Guiana Francesa) ausente | errado | corrigido |
+| Suriname–França (Guiana Francesa) | ausente | só se tocam num ponto |
+| **Brasil sem litoral** | ok | **erro novo: a Guiana Francesa tapa a costa** |
+| Croácia–Montenegro ausente | errado | errado |
+| Palestina–Egito ausente, Palestina sem mar (Gaza) | errado | errado |
+| Argélia–Saara Ocidental ausente; Marrocos encosta na Mauritânia | errado | errado |
+| Rússia–Polônia e Rússia–Lituânia (Kaliningrado) | ausente | ausente |
+| Azerbaijão–Turquia (Nakhchivan) | ausente | ausente |
+| Angola–Congo (Cabinda) | ausente | ausente |
+| Espanha–Marrocos (Ceuta e Melilla) | ausente | ausente |
+| Bahrein ausente; mar Negro sem ligação com o Mediterrâneo | errado | errado |
+| Grafias "Nicuragua" e "Repbulic" | errado | errado |
+
+Não são erros, são convenções: Malásia–Singapura (ponte), Reino Unido–França (túnel, só na revisada), Somalilândia separada, Cáspio desenhado como mar.
+
+Limite do método: arcos muito curtos podem escapar. Quênia–Uganda e Tanzânia–Uganda escaparam na revisada e foram confirmados a olho (`CONFIRMED` no script). O anel de ilhas não foi auditado por script.
+
+### Dá para consertar?
+Sim, quase tudo. Um mapa plano com cada país em uma peça só exige um grafo planar. Testado:
+- Sem exclaves, o grafo é planar.
+- Kaliningrado, Cabinda, Ceuta/Melilla, Guiana Francesa, Dubrovnik, Gaza, Irlanda do Norte e St. Martin cabem **todos juntos**.
+- Só **Nakhchivan** quebra: precisa ser uma segunda peça do Azerbaijão.
+
+O teste cobre fronteiras, não litoral. Manter a costa de todos pode exigir mais peças separadas (o caso do Brasil mostra isso).
+
+## 2. Regras adotadas
+1. **Países:** 193 membros da ONU + 2 observadores (Vaticano e Palestina).
+2. **Fora da lista, mas com território:** Kosovo, Taiwan e Saara Ocidental, com hachura.
+3. **Somalilândia:** dentro da Somália.
+4. **Exclaves e territórios:** entram, como peça própria, os que criam fronteira entre dois países que não a teriam: Kaliningrado, Nakhchivan, Cabinda, Ceuta e Melilla, Guiana Francesa, Dubrovnik, Gaza, Gibraltar, Irlanda do Norte (já no par de ilhas), Saint-Martin, Ilha Hans e Dhekelia.
+5. **Só fronteira terrestre.** Pontes e túneis não contam; Singapura foi para o anel.
+6. **Mares:** Negro ligado ao Mediterrâneo pelo Bósforo, o que separa a Trácia do resto da Turquia. Cáspio é lago, com cor própria.
+
+## 3. Método
+1. `01`: identifica cada país nos pixels da versão revisada.
+2. `03`: cada fronteira vira **uma linha só**, suavizada e usada pelos dois vizinhos. Mares são formas exatas. Os consertos estão em `PIECES`, `BOSPORUS` e `labels()`.
+3. `03`: audita fronteiras e litoral contra a mledoze e gira 90° (norte em cima).
+4. `04`: encaixa os nomes em português e grava os arquivos finais.
+
+Resultado da auditoria: 324 fronteiras esperadas, 324 obtidas, nenhuma sobrando; litoral correto; nenhum país da ONU ausente; nenhuma sobreposição.
+
+## 4. Etapas
+| Etapa | Situação |
+|---|---|
+| Auditar, definir regras, redesenhar, consertar, girar, nomes | feito |
+| Ligar ao mapa comum | feito: `mapa_ligado.html` |
+| Representar dados (colorir por indicador) | a fazer |
+| Publicar | a fazer; depende da licença do original |
+
+Para refazer tudo, na raiz do projeto:
+```
+Rscript scripts/02_baixa_mapa_comum.R
+python scripts/03_desenha_topo.py
+python scripts/04_gera_saida.py
+```
+
+## 4b. Versões em linhas retas
+Desenho próprio, sem usar o do Comerford. Uma versão com geografia arredondada foi testada e descartada: parecia um mapa comum piorado.
+
+1. `05`: recorta a geografia real nas mesmas peças da versão circular e confere as fronteiras.
+2. `06` e `07`: abre espaço para os países pequenos e gera uma grade com as vizinhanças exatas.
+3. `08`: transforma toda fronteira em linha horizontal ou vertical, com poucas dobras (modelo de fluxo de Tamassia), e ajusta os tamanhos sem deixar linhas se cruzarem. Repete para muitas combinações de dobras e guarda a melhor.
+4. `09`: põe as ilhas na moldura, audita fronteiras e litoral e grava os arquivos. O losango é o quadrado girado 45 graus.
+
+O tamanho-alvo de cada país cresce com o número de vizinhos, mas é só um guia: o encaixe manda.
+
+```
+python scripts/05_base_geografica.py
+python scripts/06_deforma.py
+python scripts/07_corrige_grade.py
+python scripts/08_ortogonal.py quadrado 45      (idem retangulo)
+python scripts/09_desenha_retas.py quadrado losango retangulo
+```
+
+## 4c. Quadrado com diagonais
+Mesma rede de fronteiras do quadrado, mas as linhas também podem correr a 45 graus. Objetivo: trocar as tiras compridas por países compactos.
+
+1. `10_prepara_diagonais.py`: parte do quadrado pronto e solta os litorais da moldura, com um canal de mar em volta.
+2. `10_diagonais.js`: move vértices e linhas aos poucos (recozimento simulado). Premia forma compacta, tamanho próximo do alvo e poucas dobras; recusa todo passo em que uma linha cruzaria outra.
+3. `09`: confere que toda linha está em múltiplo de 45 graus, audita e grava os arquivos.
+
+Foram seis sorteios de 7 minutos; ficou o 4, de menor energia, salvo em `dados/processados/diagonais.json`. O limite é por tempo, então repetir não dá um desenho idêntico.
+
+Comprimento dividido pela largura, mediana dos países: 4,2 no quadrado reto e 1,4 com diagonais; o pior caso caiu de 61 para 3,5.
+
+```
+python scripts/10_prepara_diagonais.py
+node scripts/10_diagonais.js 420 4 dados/processados/diagonais.json
+python scripts/09_desenha_retas.py diagonais
+```
+
+## 4d. Página única
+`mapa_topologico.html` reúne as seis versões, com uma barra lateral que se esconde: busca, formato, cores e idioma. O país fixado continua marcado ao trocar. O endereço aceita formato, cores, idioma e país: `#losango`, `#noite`, `#losango/noite/lang=de/BR`.
+
+Idiomas: português, inglês, espanhol, francês, alemão, chinês simplificado e japonês. Nomes e textos ficam em `scripts/idiomas.py`; o modelo da página, em `scripts/modelo_unico.html`. Os nomes são reencaixados em cada peça para cada idioma. Traduções ainda sem revisão de falantes nativos.
+
+Mapa comum em projeção Equal Earth, de áreas iguais, cujo uso a Assembleia Geral da ONU incentivou em 4/9/2026 (resolução não obrigatória).
+
+As paletas ficam em `scripts/paletas.json`; `mar` é a cor do mar e do fundo da página. Nas paletas novas, menos Cinza, continentes que se tocam foram conferidos para daltonismo vermelho-verde. Atlas e os SVG soltos seguem com as cores originais, em que Europa e Américas se confundem para daltônicos.
+
+Refazer depois de mudar qualquer versão:
+
+```
+python scripts/11_pagina_unica.py
+```
+
+## 4e. Metodologia
+`metodologia.html` explica as regras com recortes dos dados reais, lado a lado com o mapa. Está ligada à barra lateral da página única e usa a mesma paleta. Abre no idioma escolhido no mapa e tem seletor próprio. O texto em português fica em `scripts/modelo_metodologia.html` (entre `[[` e `]]`); os diagramas e as tabelas, em `scripts/12_metodologia.py`; as traduções, em `scripts/textos_metodologia.json`. Frase nova sem tradução faz o programa parar. Ele também para com erro se uma afirmação sobre fronteira deixar de valer.
+
+```
+python scripts/12_metodologia.py
+```
+
+O mapa comum passou a seguir as regras do projeto: Saara Ocidental inteiro (a Natural Earth dava a maior parte a Marrocos) e Crimeia na Ucrânia (dava à Rússia). Está em `geography()`, no `04`. Golã continua com Israel, como na base. Conferência: 319 das 324 fronteiras aparecem também no mapa comum e nenhuma sobra; as outras 5 são pequenas demais para a escala.
+
+Segundo mapa de referência: Fernando Gómez (u/fergomar, r/MapPorn), em `referencias/imagens/`. A ideia dos comentários de tratar mares e oceanos como peças virou a seção 4f.
+
+## 4f. Mares e oceanos como peças
+Experiência: 24 mares e oceanos com nome. O mapa passa a mostrar também quem tem costa em qual mar (236 pares de país e mar) e quais mares se tocam (35).
+
+1. `mares.py`: quais áreas da Natural Earth formam cada mar, tamanho de cada peça e nomes em 7 idiomas.
+2. `13_base_mares.py`: geografia real em projeção centrada no leste da Europa. O Pacífico fica do lado oposto do globo e por isso vira o anel em volta de tudo. Gera a grade com os 625 contatos entre peças.
+3. `08 mares`, `10_prepara mares` e `10_diagonais.js`: mesmo motor das outras versões.
+4. `14_desenha_mares.py`: põe cada ilha dentro do seu mar, perto da posição relativa real, e as do Pacífico no lado direito do anel. Audita peça por peça contra a grade.
+
+Decisões:
+- Sem pontes de terra. Alasca, Irlanda do Norte, Malásia Peninsular, Kalimantan, Timor Ocidental e Papua viram peças; a parte dinamarquesa da Ilha Hans se junta à Groenlândia. São 218 peças de terra, mais o Cáspio e os 24 mares.
+- Ilhas do mesmo arquipélago são unidas só em três lugares: Honshu e Hokkaido, Luzon e Mindanao, Sumatra e Java.
+- Mares pequenos ficam dentro dos maiores; outra divisão daria outros contatos.
+- A base não leva o mar de Okhotsk até Hokkaido; foi corrigido em `sea_table()`.
+- Costas que só existem em ilhas menores não aparecem. Antártida também não.
+
+```
+python scripts/13_base_mares.py
+python scripts/08_ortogonal.py mares 8
+python scripts/10_prepara_diagonais.py mares
+node scripts/10_diagonais.js 480 SEMENTE dados/processados/mares.json mares
+python scripts/14_desenha_mares.py
+```
+
+## 5. Riscos
+- **Licença do original.** Mitigação: contato com o autor, crédito visível; se negar, criar um layout próprio a partir do grafo.
+- **Litoral com exclaves.** Mitigação: o piloto testa o caso mais difícil primeiro.
+- **Disputas territoriais.** Mitigação: regra única e publicada, sem decidir caso a caso.
+
+## 6. Bases baixadas
+| Base | Uso | Licença |
+|---|---|---|
+| mledoze/countries | principal: 324 fronteiras, inclui Kosovo, litoral e ONU | ODbL |
+| geodatasource/country-borders | conferência: 321 fronteiras | CC BY-SA 4.0, com atribuição |
+
+As duas só divergem em Kosovo. Três cuidados:
+- A Guiana Francesa tem código próprio (GF); é preciso uni-la à França.
+- Saint-Martin também está separada da França.
+- A mledoze marca o Vaticano como membro da ONU; é observador.
+
+## 7. Pastas
+```
+mapa_topologico.html  resultado: página única, com todas as versões
+topo_mundo*.svg     resultado: mapa topológico (círculo, quadrado, losango, retângulo, diagonais, mares)
+mapa_ligado*.html   resultado: cada um ligado ao mapa comum
+docs/               este plano e as anotações originais
+metodologia.html    resultado: regras e casos, em 7 idiomas
+referencias/        imagens, PDF do Reddit, SVG de teste (fica fora do GitHub)
+dados/brutos/       bases originais, sem edição
+dados/processados/  países, fronteiras e geometria gerada
+scripts/            01 a 14, nomes e regras (paises.py, mares.py), modelos das páginas
+```

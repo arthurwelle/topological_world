@@ -1,0 +1,186 @@
+"""Country names and page texts in the seven languages of the single page.
+
+Names come from mledoze/countries; AJUSTES fixes what is missing, ambiguous or outdated there.
+"""
+import json, re
+from paises import NOMES
+
+IDIOMAS = {"pt": "Português", "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch", "zh": "中文", "ja": "日本語"}
+HTML_LANG = {"pt": "pt-BR", "zh": "zh-Hans"}
+MLEDOZE = {"es": "spa", "fr": "fra", "de": "deu", "zh": "zho", "ja": "jpn"}
+par = lambda s: dict(x.strip().split("=") for x in s.split(";"))
+AJUSTES = {
+    "en": par("CG=Republic of the Congo"),
+    "es": par("CD=República Democrática del Congo;CG=República del Congo;IR=Irán;MW=Malaui;LS=Lesoto;BW=Botsuana;BH=Baréin;"
+              "SA=Arabia Saudita;DJ=Yibuti;VA=Vaticano;BD=Bangladés;PW=Palaos;RO=Rumanía"),
+    "fr": par("CD=République démocratique du Congo;CG=République du Congo;CV=Cap-Vert;SR=Suriname;MU=Maurice;PW=Palaos;VA=Vatican;"
+              "VN=Vietnam;NG=Nigeria;EH=Sahara occidental;SA=Arabie saoudite"),
+    "de": par("CD=Demokratische Republik Kongo;CG=Republik Kongo;MD=Moldau;TL=Timor-Leste"),
+    "zh": par("MK=北马其顿;CD=刚果（金）;CG=刚果（布）;AE=阿联酋;TW=台湾;BA=波黑;DM=多米尼克;DO=多米尼加;CF=中非"),
+    "ja": par("TW=台湾;AE=アラブ首長国連邦;KN=セントクリストファー・ネービス"),
+}
+
+
+def nomes(lang):
+    if lang == "pt":
+        return dict(NOMES)
+    raw = {c["cca2"]: c for c in json.load(open("dados/brutos/mledoze/countries.json", encoding="utf8"))}
+    out = {c: raw[c]["name"]["common"] if lang == "en" else raw[c]["translations"].get(MLEDOZE[lang], {}).get("common") for c in NOMES}
+    out.update(AJUSTES[lang])
+    assert all(out.values()) and set(out) == set(NOMES)
+    twice = [n for n in out.values() if list(out.values()).count(n) > 1]
+    assert not twice, (lang, twice)
+    return out
+
+
+# Parts drawn away from their country, keyed by the Portuguese name without the country.
+# Order of the list: en es fr de zh ja
+LUGARES = {
+    "Cabinda":            ["Cabinda", "Cabinda", "Cabinda", "Cabinda", "卡宾达", "カビンダ"],
+    "Nakhchivan":         ["Nakhchivan", "Najicheván", "Nakhitchevan", "Nachitschewan", "纳希切万", "ナヒチェヴァン"],
+    "Ilha Hans":          ["Hans Island", "Isla Hans", "Île Hans", "Hans-Insel", "汉斯岛", "ハンス島"],
+    "Ceuta e Melilla":    ["Ceuta and Melilla", "Ceuta y Melilla", "Ceuta et Melilla", "Ceuta und Melilla", "休达和梅利利亚", "セウタとメリリャ"],
+    "Guiana Francesa":    ["French Guiana", "Guayana Francesa", "Guyane", "Französisch-Guayana", "法属圭亚那", "フランス領ギアナ"],
+    "Saint-Martin":       ["Saint Martin", "San Martín", "Saint-Martin", "Saint-Martin", "法属圣马丁", "サン・マルタン"],
+    "Sint Maarten":       ["Sint Maarten", "Sint Maarten", "Sint Maarten", "Sint Maarten", "荷属圣马丁", "シント・マールテン"],
+    "Dhekelia":           ["Dhekelia", "Dhekelia", "Dhekelia", "Dekelia", "德凯利亚", "デケリア"],
+    "Gibraltar":          ["Gibraltar", "Gibraltar", "Gibraltar", "Gibraltar", "直布罗陀", "ジブラルタル"],
+    "Dubrovnik":          ["Dubrovnik", "Dubrovnik", "Dubrovnik", "Dubrovnik", "杜布罗夫尼克", "ドゥブロヴニク"],
+    "Gaza":               ["Gaza", "Gaza", "Gaza", "Gaza", "加沙", "ガザ"],
+    "Kaliningrado":       ["Kaliningrad", "Kaliningrado", "Kaliningrad", "Kaliningrad", "加里宁格勒", "カリーニングラード"],
+    "Alasca":             ["Alaska", "Alaska", "Alaska", "Alaska", "阿拉斯加", "アラスカ"],
+    "Groenlândia":        ["Greenland", "Groenlandia", "Groenland", "Grönland", "格陵兰", "グリーンランド"],
+    "Irlanda do Norte":   ["Northern Ireland", "Irlanda del Norte", "Irlande du Nord", "Nordirland", "北爱尔兰", "北アイルランド"],
+    "Malásia Peninsular": ["Peninsular Malaysia", "Malasia Peninsular", "Malaisie péninsulaire", "Westmalaysia", "马来西亚半岛", "マレー半島部"],
+    "Kalimantan":         ["Kalimantan", "Kalimantan", "Kalimantan", "Kalimantan", "加里曼丹", "カリマンタン"],
+    "Timor Ocidental":    ["West Timor", "Timor Occidental", "Timor occidental", "Westtimor", "西帝汶", "西ティモール"],
+    "Papua":              ["Western New Guinea", "Nueva Guinea Occidental", "Nouvelle-Guinée occidentale", "Westneuguinea", "西新几内亚", "ニューギニア島西部"],
+    "Trácia Oriental":    ["East Thrace", "Tracia Oriental", "Thrace orientale", "Ostthrakien", "东色雷斯", "東トラキア"],
+}
+LUGARES = {k: dict(zip(IDIOMAS, [k] + v)) for k, v in LUGARES.items()}
+
+NOBREAK = set("e do da dos de del der die und and et y the of du la des les".split())
+# Characters that may not start a line in Chinese or Japanese
+KINSOKU = set("ーァィゥェォッャュョヮ・）、。ンー々")
+
+
+def quebras(name, lang):
+    """Ways of breaking a name in lines: list of (lines, weight)."""
+    out = [([name], 1)]
+    if lang in ("zh", "ja"):
+        n = len(name)
+        ok = lambda i: name[i] not in KINSOKU and name[i - 1] != "（"
+        # breaking inside a word reads worse than breaking after the middle dot
+        cost = lambda cuts: 1 if all(name[i - 1] == "・" for i in cuts) else .8
+        # tall cells: one character per line, unless some character changes shape in vertical text
+        if not KINSOKU & set(name) and "（" not in name:
+            out.append((list(name), 1))
+        for i in range(2, n - 1):
+            if ok(i) and n >= 4:
+                out.append(([name[:i], name[i:]], cost([i])))
+            for j in range(i + 2, n - 1):
+                if ok(i) and ok(j) and n >= 7:
+                    out.append(([name[:i], name[i:j], name[j:]], cost([i, j])))
+        return out
+    w = re.findall(r"[^ -]+-?", name)                   # a hyphen also allows a break
+    join = lambda p: re.sub(r"- ", "-", " ".join(p))
+    for i in range(1, len(w)):
+        out.append(([join(w[:i]), join(w[i:])], 1))
+        out += [([join(w[:i]), join(w[i:j]), join(w[j:])], 1) for j in range(i + 1, len(w))]
+    bad = lambda l: l.rstrip("-").lower() in NOBREAK
+    return [(l, k) for l, k in out if not any(bad(x) for x in l)]
+
+
+# Texts of the page, in the order of IDIOMAS
+_T = {
+    "titulo": ["Mapa topológico do mundo", "Topological map of the world", "Mapa topológico del mundo", "Carte topologique du monde",
+               "Topologische Weltkarte", "世界拓扑地图", "世界のトポロジカルマップ"],
+    "intro": ["Só importa quem faz fronteira com quem. Tamanho, forma e distância não significam nada. Passe o mouse em um país para ver onde ele está no outro mapa; clique para fixar.",
+              "All that matters is who borders whom. Size, shape and distance mean nothing. Point at a country to see where it is on the other map; click to keep it selected.",
+              "Solo importa quién limita con quién. El tamaño, la forma y la distancia no significan nada. Pase el ratón por un país para ver dónde está en el otro mapa; haga clic para fijarlo.",
+              "Seul compte qui est voisin de qui. La taille, la forme et la distance ne signifient rien. Survolez un pays pour le situer sur l’autre carte ; cliquez pour le garder sélectionné.",
+              "Es zählt nur, wer an wen grenzt. Größe, Form und Entfernung haben keine Bedeutung. Zeigen Sie auf ein Land, um es auf der anderen Karte zu sehen; ein Klick hält die Auswahl fest.",
+              "这里只表示谁与谁接壤，大小、形状和距离都没有意义。将鼠标移到某个国家上，可查看它在另一张地图上的位置；点击可固定选中。",
+              "表しているのは、どの国どうしが国境を接しているかだけです。大きさ、形、距離に意味はありません。国にカーソルを合わせると、もう一方の地図での位置がわかります。クリックすると選択を固定できます。"],
+    "controles": ["Controles", "Controls", "Controles", "Réglages", "Einstellungen", "设置", "設定"],
+    "mostrar": ["Mostrar controles", "Show controls", "Mostrar controles", "Afficher les réglages", "Einstellungen anzeigen", "显示设置", "設定を表示"],
+    "ocultar": ["Ocultar controles", "Hide controls", "Ocultar controles", "Masquer les réglages", "Einstellungen ausblenden", "隐藏设置", "設定を隠す"],
+    "metodo": ["Metodologia: como decidimos", "Methodology: how we decided", "Metodología: cómo decidimos", "Méthodologie : nos choix",
+               "Methodik: wie wir entschieden haben", "制图方法：我们的选择", "作成方法：判断の基準"],
+    "idioma": ["Idioma", "Language", "Idioma", "Langue", "Sprache", "语言", "言語"],
+    "formato": ["Formato", "Shape", "Forma", "Forme", "Form", "形状", "形"],
+    "cores": ["Cores", "Colours", "Colores", "Couleurs", "Farben", "配色", "配色"],
+    "buscar": ["Buscar país", "Find a country", "Buscar país", "Chercher un pays", "Land suchen", "查找国家", "国を検索"],
+    "f_diagonais": ["Quadrado com diagonais", "Square with diagonals", "Cuadrado con diagonales", "Carré avec diagonales", "Quadrat mit Diagonalen", "带斜线的正方形", "斜線入りの正方形"],
+    "f_quadrado": ["Quadrado", "Square", "Cuadrado", "Carré", "Quadrat", "正方形", "正方形"],
+    "f_losango": ["Losango", "Diamond", "Rombo", "Losange", "Raute", "菱形", "ひし形"],
+    "f_retangulo": ["Retângulo", "Rectangle", "Rectángulo", "Rectangle", "Rechteck", "长方形", "長方形"],
+    "f_circulo": ["Círculo", "Circle", "Círculo", "Cercle", "Kreis", "圆形", "円"],
+    "f_mares": ["Com mares e oceanos", "With seas and oceans", "Con mares y océanos", "Avec mers et océans", "Mit Meeren und Ozeanen", "含海洋", "海と大洋入り"],
+    "ilhas_mares": ["O oceano Pacífico cerca todo o resto. Cada ilha fica dentro do seu mar, e nenhuma parte de um país é ligada por cima da água. Os limites dos mares seguem a base Natural Earth, com mares menores reunidos nos maiores.",
+                    "The Pacific Ocean surrounds everything else. Each island lies inside its own sea, and no part of a country is joined across the water. Sea limits follow the Natural Earth source, with smaller seas merged into larger ones.",
+                    "El océano Pacífico rodea todo lo demás. Cada isla queda dentro de su mar, y ninguna parte de un país se une por encima del agua. Los límites de los mares siguen la base Natural Earth, con los mares menores reunidos en los mayores.",
+                    "L’océan Pacifique entoure tout le reste. Chaque île se trouve dans sa mer, et aucune partie d’un pays n’est reliée par-dessus l’eau. Les limites des mers suivent la base Natural Earth, les petites mers étant réunies aux plus grandes.",
+                    "Der Pazifik umgibt alles andere. Jede Insel liegt in ihrem Meer, und kein Landesteil ist über das Wasser hinweg verbunden. Die Meeresgrenzen folgen der Quelle Natural Earth, kleinere Meere sind den größeren zugeschlagen.",
+                    "太平洋环绕着其余一切。每个岛屿都位于所在的海域内，同一国家的各部分不会跨海相连。海域界线依据 Natural Earth 数据，较小的海并入较大的海。",
+                    "太平洋がほかのすべてを囲んでいます。島はそれぞれの海の中にあり、海をまたいで国の一部をつなげることはしていません。海の範囲は Natural Earth のデータに従い、小さな海は大きな海にまとめました。"],
+    "costa": ["Costa: {l}.", "Coast on: {l}.", "Costa: {l}.", "Littoral : {l}.", "Küste: {l}.", "临海：{l}。", "面する海：{l}。"],
+    "mar_p": ["{n} países com costa: {l}.", "{n} countries with a coast: {l}.", "{n} países con costa: {l}.", "{n} pays riverains : {l}.", "{n} Länder mit Küste: {l}.", "{n}个沿岸国家：{l}。", "沿岸{n}か国：{l}。"],
+    "mar_0": ["Nenhum país com costa.", "No country has a coast here.", "Ningún país con costa.", "Aucun pays riverain.", "Kein Land hat hier eine Küste.", "没有沿岸国家。", "沿岸国はありません。"],
+    "mar_m": ["Toca: {l}.", "Touches: {l}.", "Toca: {l}.", "Touche : {l}.", "Berührt: {l}.", "相接海域：{l}。", "接する海：{l}。"],
+    "p_atlas": ["Atlas", "Atlas", "Atlas", "Atlas", "Atlas", "地图集", "アトラス"],
+    "p_papel": ["Papel", "Paper", "Papel", "Papier", "Papier", "纸张", "紙"],
+    "p_noite": ["Noite", "Night", "Noche", "Nuit", "Nacht", "夜晚", "夜"],
+    "p_pastel": ["Pastel", "Pastel", "Pastel", "Pastel", "Pastell", "柔和", "パステル"],
+    "p_modernista": ["Modernista", "Modernist", "Modernista", "Moderniste", "Modernistisch", "现代主义", "モダニズム"],
+    "p_daltonismo": ["Daltonismo", "Colour-blind safe", "Daltonismo", "Daltonisme", "Farbenblind-sicher", "色盲友好", "色覚多様性対応"],
+    "p_cinza": ["Cinza", "Greyscale", "Grises", "Niveaux de gris", "Graustufen", "灰度", "グレースケール"],
+    "comum": ["Mapa comum do mundo", "Ordinary map of the world", "Mapa común del mundo", "Carte ordinaire du monde", "Gewöhnliche Weltkarte", "普通世界地图", "通常の世界地図"],
+    "projecao": ["Projeção Equal Earth: as áreas são proporcionais às reais. A Assembleia Geral da ONU incentivou seu uso em setembro de 2026.",
+                 "Equal Earth projection: areas are in true proportion. The UN General Assembly encouraged its use in September 2026.",
+                 "Proyección Equal Earth: las áreas son proporcionales a las reales. La Asamblea General de la ONU alentó su uso en septiembre de 2026.",
+                 "Projection Equal Earth : les superficies sont proportionnelles à la réalité. L’Assemblée générale de l’ONU a encouragé son usage en septembre 2026.",
+                 "Equal-Earth-Projektion: Die Flächen stehen im richtigen Verhältnis. Die UN-Generalversammlung hat im September 2026 zu ihrer Verwendung ermutigt.",
+                 "Equal Earth（等积）投影：各地面积比例真实。联合国大会于2026年9月鼓励使用该投影。",
+                 "イコールアース図法：面積の比率が実際と一致します。国連総会は2026年9月にその利用を奨励しました。"],
+    "nenhum": ["Nenhum país selecionado.", "No country selected.", "Ningún país seleccionado.", "Aucun pays sélectionné.", "Kein Land ausgewählt.", "未选择国家。", "国が選択されていません。"],
+    "sem": ["Sem fronteira terrestre.", "No land border.", "Sin frontera terrestre.", "Aucune frontière terrestre.", "Keine Landgrenze.", "没有陆地边界。", "陸の国境はありません。"],
+    "viz1": ["1 vizinho: {l}.", "1 neighbour: {l}.", "1 vecino: {l}.", "1 voisin : {l}.", "1 Nachbar: {l}.", "1个邻国：{l}。", "隣国1か国：{l}。"],
+    "vizn": ["{n} vizinhos: {l}.", "{n} neighbours: {l}.", "{n} vecinos: {l}.", "{n} voisins : {l}.", "{n} Nachbarn: {l}.", "{n}个邻国：{l}。", "隣国{n}か国：{l}。"],
+    "peca": ["Peça: {p}. ", "Part: {p}. ", "Parte: {p}. ", "Partie : {p}. ", "Teil: {p}. ", "部分：{p}。", "部分：{p}。"],
+    "sep": [", ", ", ", ", ", ", ", ", ", "、", "、"],
+    "par": ["{a} ({b})"] * 5 + ["{a}（{b}）"] * 2,
+    "asia": ["Ásia", "Asia", "Asia", "Asie", "Asien", "亚洲", "アジア"],
+    "europa": ["Europa", "Europe", "Europa", "Europe", "Europa", "欧洲", "ヨーロッパ"],
+    "africa": ["África", "Africa", "África", "Afrique", "Afrika", "非洲", "アフリカ"],
+    "americas": ["Américas", "Americas", "América", "Amériques", "Amerika", "美洲", "南北アメリカ"],
+    "oceania": ["Oceania", "Oceania", "Oceanía", "Océanie", "Ozeanien", "大洋洲", "オセアニア"],
+    "fora": ["Fora da lista da ONU", "Not on the UN list", "Fuera de la lista de la ONU", "Hors de la liste de l’ONU", "Nicht auf der UN-Liste", "不在联合国名单中", "国連のリスト外"],
+    "caspio": ["Mar Cáspio", "Caspian Sea", "Mar Caspio", "Mer Caspienne", "Kaspisches Meer", "里海", "カスピ海"],
+    "regras": ["Entram os 193 membros da ONU, Vaticano e Palestina (observadores), mais Kosovo, Taiwan e Saara Ocidental. A Somalilândia aparece dentro da Somália. Territórios separados do país entram como peça própria quando criam uma fronteira que não existiria sem eles, como a Guiana Francesa e Kaliningrado. Pontes e túneis não contam como fronteira.",
+               "Included are the 193 UN members, the Vatican and Palestine (observers), plus Kosovo, Taiwan and Western Sahara. Somaliland is shown within Somalia. Territories detached from their country are drawn as a separate part when they create a border that would not exist without them, such as French Guiana and Kaliningrad. Bridges and tunnels do not count as borders.",
+               "Se incluyen los 193 miembros de la ONU, el Vaticano y Palestina (observadores), además de Kosovo, Taiwán y el Sahara Occidental. Somalilandia aparece dentro de Somalia. Los territorios separados de su país se dibujan como parte propia cuando crean una frontera que no existiría sin ellos, como la Guayana Francesa y Kaliningrado. Los puentes y túneles no cuentan como frontera.",
+               "La carte comprend les 193 membres de l’ONU, le Vatican et la Palestine (observateurs), ainsi que le Kosovo, Taïwan et le Sahara occidental. Le Somaliland figure dans la Somalie. Un territoire détaché de son pays est dessiné à part lorsqu’il crée une frontière qui n’existerait pas sans lui, comme la Guyane et Kaliningrad. Les ponts et les tunnels ne comptent pas comme frontières.",
+               "Enthalten sind die 193 UN-Mitglieder, der Vatikan und Palästina (Beobachter) sowie Kosovo, Taiwan und Westsahara. Somaliland erscheint innerhalb Somalias. Vom Land getrennte Gebiete sind ein eigenes Teil, wenn durch sie eine Grenze entsteht, die es sonst nicht gäbe, etwa Französisch-Guayana und Kaliningrad. Brücken und Tunnel zählen nicht als Grenze.",
+               "本图包括193个联合国会员国、梵蒂冈和巴勒斯坦（观察员），以及科索沃、台湾和西撒哈拉。索马里兰显示在索马里境内。与本国分离的领土，如果带来一条原本不存在的边界，则单独画出，例如法属圭亚那和加里宁格勒。桥梁和隧道不算边界。",
+               "国連加盟193か国、バチカンとパレスチナ（オブザーバー）、さらにコソボ、台湾、西サハラを含みます。ソマリランドはソマリアの中に含めています。本国から離れた領土は、それがなければ存在しない国境を生む場合に別の部分として描いています（フランス領ギアナ、カリーニングラードなど）。橋やトンネルは国境に数えません。"],
+    "ilhas": ["A posição das ilhas na borda é só aproximada.", "The position of the islands around the edge is only approximate.",
+              "La posición de las islas en el borde es solo aproximada.", "La position des îles sur le pourtour n’est qu’approximative.",
+              "Die Lage der Inseln am Rand ist nur ungefähr.", "边缘岛屿的位置只是大致的。", "外周の島々の位置はおおよそのものです。"],
+    "cred_proprio": ["Desenho próprio, calculado a partir da rede de fronteiras. Fronteiras: mledoze/countries (ODbL). Posições iniciais e mapa comum: Natural Earth. Ideia original: The Topologist's Map of the World, de Tom Comerford (2020).",
+                     "Original drawing, computed from the network of borders. Borders: mledoze/countries (ODbL). Starting positions and ordinary map: Natural Earth. Original idea: The Topologist's Map of the World, by Tom Comerford (2020).",
+                     "Dibujo propio, calculado a partir de la red de fronteras. Fronteras: mledoze/countries (ODbL). Posiciones iniciales y mapa común: Natural Earth. Idea original: The Topologist's Map of the World, de Tom Comerford (2020).",
+                     "Dessin original, calculé à partir du réseau des frontières. Frontières : mledoze/countries (ODbL). Positions initiales et carte ordinaire : Natural Earth. Idée originale : The Topologist's Map of the World, de Tom Comerford (2020).",
+                     "Eigene Zeichnung, aus dem Netz der Grenzen berechnet. Grenzen: mledoze/countries (ODbL). Ausgangslage und gewöhnliche Karte: Natural Earth. Ursprüngliche Idee: The Topologist's Map of the World von Tom Comerford (2020).",
+                     "本图为自行绘制，由边界网络计算得出。边界数据：mledoze/countries（ODbL）。初始位置和普通地图：Natural Earth。最初构想：Tom Comerford 的 The Topologist's Map of the World（2020）。",
+                     "国境のネットワークから計算した独自の図です。国境データ：mledoze/countries（ODbL）。初期位置と通常の地図：Natural Earth。元のアイデア：Tom Comerford「The Topologist's Map of the World」（2020年）。"],
+    "cred_circulo": ["Disposição baseada em The Topologist's Map of the World, de Tom Comerford (2020), redesenhada e corrigida. Fronteiras: mledoze/countries (ODbL). Mapa comum: Natural Earth.",
+                     "Layout based on The Topologist's Map of the World, by Tom Comerford (2020), redrawn and corrected. Borders: mledoze/countries (ODbL). Ordinary map: Natural Earth.",
+                     "Disposición basada en The Topologist's Map of the World, de Tom Comerford (2020), redibujada y corregida. Fronteras: mledoze/countries (ODbL). Mapa común: Natural Earth.",
+                     "Disposition d’après The Topologist's Map of the World, de Tom Comerford (2020), redessinée et corrigée. Frontières : mledoze/countries (ODbL). Carte ordinaire : Natural Earth.",
+                     "Anordnung nach The Topologist's Map of the World von Tom Comerford (2020), neu gezeichnet und korrigiert. Grenzen: mledoze/countries (ODbL). Gewöhnliche Karte: Natural Earth.",
+                     "布局基于 Tom Comerford 的 The Topologist's Map of the World（2020），经重绘和修正。边界数据：mledoze/countries（ODbL）。普通地图：Natural Earth。",
+                     "配置は Tom Comerford「The Topologist's Map of the World」（2020年）に基づき、描き直して修正しました。国境データ：mledoze/countries（ODbL）。通常の地図：Natural Earth。"],
+}
+assert all(len(v) == len(IDIOMAS) for v in _T.values()), [k for k, v in _T.items() if len(v) != len(IDIOMAS)]
+TEXTOS = {l: {k: v[i] for k, v in _T.items()} for i, l in enumerate(IDIOMAS)}

@@ -1,0 +1,199 @@
+iso2,nome,continente,onu,litoral,vizinhos
+AD,Andorra,Europa,1,0,2
+AE,Emirados Árabes,Ásia,1,1,2
+AF,Afeganistão,Ásia,1,0,6
+AG,Antígua e Barbuda,Américas,1,1,0
+AL,Albânia,Europa,1,1,4
+AM,Armênia,Ásia,1,0,4
+AO,Angola,África,1,1,4
+AR,Argentina,Américas,1,1,5
+AT,Áustria,Europa,1,0,8
+AU,Austrália,Oceania,1,1,0
+AZ,Azerbaijão,Ásia,1,0,5
+BA,Bósnia e Herzegovina,Europa,1,1,3
+BB,Barbados,Américas,1,1,0
+BD,Bangladesh,Ásia,1,1,2
+BE,Bélgica,Europa,1,1,4
+BF,Burkina Faso,África,1,0,6
+BG,Bulgária,Europa,1,1,5
+BH,Bahrein,Ásia,1,1,0
+BI,Burundi,África,1,0,3
+BJ,Benin,África,1,1,4
+BN,Brunei,Ásia,1,1,1
+BO,Bolívia,Américas,1,0,5
+BR,Brasil,Américas,1,1,10
+BS,Bahamas,Américas,1,1,0
+BT,Butão,Ásia,1,0,2
+BW,Botsuana,África,1,0,4
+BY,Belarus,Europa,1,0,5
+BZ,Belize,Américas,1,1,2
+CA,Canadá,Américas,1,1,2
+CD,República Democrática do Congo,África,1,1,9
+CF,República Centro-Africana,África,1,0,6
+CG,República do Congo,África,1,1,5
+CH,Suíça,Europa,1,0,5
+CI,Costa do Marfim,África,1,1,5
+CL,Chile,Américas,1,1,3
+CM,Camarões,África,1,1,6
+CN,China,Ásia,1,1,14
+CO,Colômbia,Américas,1,1,5
+CR,Costa Rica,Américas,1,1,2
+CU,Cuba,Américas,1,1,0
+CV,Cabo Verde,África,1,1,0
+CY,Chipre,Ásia,1,1,1
+CZ,Tchéquia,Europa,1,0,4
+DE,Alemanha,Europa,1,1,9
+DJ,Djibuti,África,1,1,3
+DK,Dinamarca,Europa,1,1,2
+DM,Dominica,Américas,1,1,0
+DO,República Dominicana,Américas,1,1,1
+DZ,Argélia,África,1,1,7
+EC,Equador,Américas,1,1,2
+EE,Estônia,Europa,1,1,2
+EG,Egito,África,1,1,4
+EH,Saara Ocidental,África,0,1,3
+ER,Eritreia,África,1,1,3
+ES,Espanha,Europa,1,1,5
+ET,Etiópia,África,1,0,6
+FI,Finlândia,Europa,1,1,3
+FJ,Fiji,Oceania,1,1,0
+FM,Micronésia,Oceania,1,1,0
+FR,França,Europa,1,1,11
+GA,Gabão,África,1,1,3
+GB,Reino Unido,Europa,1,1,3
+GD,Granada,Américas,1,1,0
+GE,Geórgia,Ásia,1,1,4
+GH,Gana,África,1,1,3
+GM,Gâmbia,África,1,1,1
+GN,Guiné,África,1,1,6
+GQ,Guiné Equatorial,África,1,1,2
+GR,Grécia,Europa,1,1,4
+GT,Guatemala,Américas,1,1,4
+GW,Guiné-Bissau,África,1,1,2
+GY,Guiana,Américas,1,1,3
+HN,Honduras,Américas,1,1,3
+HR,Croácia,Europa,1,1,5
+HT,Haiti,Américas,1,1,1
+HU,Hungria,Europa,1,0,7
+ID,Indonésia,Ásia,1,1,3
+IE,Irlanda,Europa,1,1,1
+IL,Israel,Ásia,1,1,5
+IN,Índia,Ásia,1,1,6
+IQ,Iraque,Ásia,1,1,6
+IR,Irã,Ásia,1,1,7
+IS,Islândia,Europa,1,1,0
+IT,Itália,Europa,1,1,6
+JM,Jamaica,Américas,1,1,0
+JO,Jordânia,Ásia,1,1,5
+JP,Japão,Ásia,1,1,0
+KE,Quênia,África,1,1,5
+KG,Quirguistão,Ásia,1,0,4
+KH,Camboja,Ásia,1,1,3
+KI,Kiribati,Oceania,1,1,0
+KM,Comores,África,1,1,0
+KN,São Cristóvão e Névis,Américas,1,1,0
+KP,Coreia do Norte,Ásia,1,1,3
+KR,Coreia do Sul,Ásia,1,1,1
+KW,Kuwait,Ásia,1,1,2
+KZ,Cazaquistão,Ásia,1,0,5
+LA,Laos,Ásia,1,0,5
+LB,Líbano,Ásia,1,1,2
+LC,Santa Lúcia,Américas,1,1,0
+LI,Liechtenstein,Europa,1,0,2
+LK,Sri Lanka,Ásia,1,1,0
+LR,Libéria,África,1,1,3
+LS,Lesoto,África,1,0,1
+LT,Lituânia,Europa,1,1,4
+LU,Luxemburgo,Europa,1,0,3
+LV,Letônia,Europa,1,1,4
+LY,Líbia,África,1,1,6
+MA,Marrocos,África,1,1,3
+MC,Mônaco,Europa,1,1,1
+MD,Moldávia,Europa,1,0,2
+ME,Montenegro,Europa,1,1,5
+MG,Madagascar,África,1,1,0
+MH,Ilhas Marshall,Oceania,1,1,0
+MK,Macedônia do Norte,Europa,1,0,5
+ML,Mali,África,1,0,7
+MM,Mianmar,Ásia,1,1,5
+MN,Mongólia,Ásia,1,0,2
+MR,Mauritânia,África,1,1,4
+MT,Malta,Europa,1,1,0
+MU,Maurício,África,1,1,0
+MV,Maldivas,Ásia,1,1,0
+MW,Malaui,África,1,0,3
+MX,México,Américas,1,1,3
+MY,Malásia,Ásia,1,1,3
+MZ,Moçambique,África,1,1,6
+NA,Namíbia,África,1,1,4
+NE,Níger,África,1,0,7
+NG,Nigéria,África,1,1,4
+NI,Nicarágua,Américas,1,1,2
+NL,Países Baixos,Europa,1,1,3
+NO,Noruega,Europa,1,1,3
+NP,Nepal,Ásia,1,0,2
+NR,Nauru,Oceania,1,1,0
+NZ,Nova Zelândia,Oceania,1,1,0
+OM,Omã,Ásia,1,1,3
+PA,Panamá,Américas,1,1,2
+PE,Peru,Américas,1,1,5
+PG,Papua-Nova Guiné,Oceania,1,1,1
+PH,Filipinas,Ásia,1,1,0
+PK,Paquistão,Ásia,1,1,4
+PL,Polônia,Europa,1,1,7
+PS,Palestina,Ásia,observador,1,3
+PT,Portugal,Europa,1,1,1
+PW,Palau,Oceania,1,1,0
+PY,Paraguai,Américas,1,0,3
+QA,Catar,Ásia,1,1,1
+RO,Romênia,Europa,1,1,5
+RS,Sérvia,Europa,1,0,8
+RU,Rússia,Europa,1,1,14
+RW,Ruanda,África,1,0,4
+SA,Arábia Saudita,Ásia,1,1,7
+SB,Ilhas Salomão,Oceania,1,1,0
+SC,Seicheles,África,1,1,0
+SD,Sudão,África,1,1,7
+SE,Suécia,Europa,1,1,2
+SG,Singapura,Ásia,1,1,0
+SI,Eslovênia,Europa,1,1,4
+SK,Eslováquia,Europa,1,0,5
+SL,Serra Leoa,África,1,1,2
+SM,San Marino,Europa,1,0,1
+SN,Senegal,África,1,1,5
+SO,Somália,África,1,1,3
+SR,Suriname,Américas,1,1,3
+SS,Sudão do Sul,África,1,0,6
+ST,São Tomé e Príncipe,África,1,1,0
+SV,El Salvador,Américas,1,1,2
+SY,Síria,Ásia,1,1,5
+SZ,Essuatíni,África,1,0,2
+TD,Chade,África,1,0,6
+TG,Togo,África,1,1,3
+TH,Tailândia,Ásia,1,1,4
+TJ,Tajiquistão,Ásia,1,0,4
+TL,Timor-Leste,Ásia,1,1,1
+TM,Turcomenistão,Ásia,1,0,4
+TN,Tunísia,África,1,1,2
+TO,Tonga,Oceania,1,1,0
+TR,Turquia,Ásia,1,1,8
+TT,Trinidad e Tobago,Américas,1,1,0
+TV,Tuvalu,Oceania,1,1,0
+TW,Taiwan,Ásia,0,1,0
+TZ,Tanzânia,África,1,1,8
+UA,Ucrânia,Europa,1,1,7
+UG,Uganda,África,1,0,5
+US,Estados Unidos,Américas,1,1,2
+UY,Uruguai,Américas,1,1,2
+UZ,Uzbequistão,Ásia,1,0,5
+VA,Vaticano,Europa,observador,0,1
+VC,São Vicente e Granadinas,Américas,1,1,0
+VE,Venezuela,Américas,1,1,3
+VN,Vietnã,Ásia,1,1,3
+VU,Vanuatu,Oceania,1,1,0
+WS,Samoa,Oceania,1,1,0
+XK,Kosovo,Europa,0,0,4
+YE,Iêmen,Ásia,1,1,2
+ZA,África do Sul,África,1,1,6
+ZM,Zâmbia,África,1,0,8
+ZW,Zimbábue,África,1,0,4

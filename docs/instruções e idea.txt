@@ -1,0 +1,17 @@
+https://tafc.space/qna/the-topologists-world-map/
+
+pode tentar do Brasil
+
+Ideia é apagar nomes no jpg, passar no convertor para svg (o melhor) e transformar em um svg.
+gire 90 graus para ficar como vemos um mapa geralmente
+Ai podemos fazer representações de dados
+Ex. fazer uma ligação de svg/css com mapa normal, passou mouse em um lugar acende o outro.
+
+tem um monte de discussão sobre como este mapa está errado
+https://www.reddit.com/r/MapPorn/comments/1fubjhy/the_blue_lines_are_coast_lines/
+Consertar o que dá para consertar.
+
+Consertar é uma tarefa dificil: 
+lidar com:
+exclaves, ilhas, enclaves dentro de exclaves, claims de território, de facto e de jure, reconhecimento ou não (somaliland) 
+Acho que a solução seria fazer uma escolha: países reconhecidos na lista da ONU, exclaves com território maior que x tamanho. 
