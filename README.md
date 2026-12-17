@@ -2,11 +2,13 @@
 
 Um mapa em que só importa quem faz fronteira com quem. Tamanho, forma e distância não significam nada.
 
-*A map of the world where all that matters is who borders whom. The pages are available in Portuguese, English, Spanish, French, German, Chinese and Japanese.*
+*A map of the world where all that matters is who borders whom. The pages are available in Portuguese, English, Spanish, French, German, Chinese and Japanese: https://arthurwelle.github.io/topological_world/*
 
 ## Como ver
 
-Baixe o repositório e abra no navegador:
+**No site: https://arthurwelle.github.io/topological_world/** ([metodologia](https://arthurwelle.github.io/topological_world/metodologia.html))
+
+Ou baixe o repositório e abra no navegador:
 
 - **`mapa_topologico.html`**: todas as versões numa página só, ligadas a um mapa comum. Tem busca, 6 formatos, 7 paletas e 7 idiomas. Funciona sem internet.
 - **`metodologia.html`**: as regras e os casos difíceis, em diagramas: exclaves, enclaves, disputas e água.

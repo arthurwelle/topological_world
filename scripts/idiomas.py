@@ -105,6 +105,7 @@ _T = {
     "controles": ["Controles", "Controls", "Controles", "Réglages", "Einstellungen", "设置", "設定"],
     "mostrar": ["Mostrar controles", "Show controls", "Mostrar controles", "Afficher les réglages", "Einstellungen anzeigen", "显示设置", "設定を表示"],
     "ocultar": ["Ocultar controles", "Hide controls", "Ocultar controles", "Masquer les réglages", "Einstellungen ausblenden", "隐藏设置", "設定を隠す"],
+    "erro": ["Achou um erro?", "Found a mistake?", "¿Encontraste un error?", "Une erreur ?", "Fehler gefunden?", "发现错误？", "誤りを報告"],
     "metodo": ["Metodologia", "Methodology", "Metodología", "Méthodologie", "Methodik", "制图方法", "作成方法"],
     "idioma": ["Idioma", "Language", "Idioma", "Langue", "Sprache", "语言", "言語"],
     "formato": ["Formato", "Shape", "Forma", "Forme", "Form", "形状", "形"],

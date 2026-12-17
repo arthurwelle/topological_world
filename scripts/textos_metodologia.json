@@ -2437,5 +2437,14 @@
 "de": "Die gewöhnliche Karte lässt sich in sechs Projektionen zeigen. Keine ist neutral: Jede verzerrt Flächen, Winkel oder Strecken oder schneidet den Globus auf. Goode-Homolosine ist voreingestellt, weil sie flächentreu ist und die Kontinente wenig verzerrt. Statt der AuthaGraph, die es nicht in offener Fassung gibt, wird die von ihr inspirierte Imago verwendet.",
 "zh": "普通地图可以用六种投影显示。没有一种是中立的：每一种都会扭曲面积、角度或距离，或者把地球切开。默认使用古德等积断裂投影，因为它保持面积真实，大陆变形也小。AuthaGraph 没有开放版本，因此改用受其启发的 Imago 投影。",
 "ja": "通常の地図は六つの図法で表示できます。中立な図法はありません。どれも面積・角度・距離のいずれかをゆがめるか、地球を切り開きます。既定はグード図法で、面積が正しく、大陸のゆがみも小さいためです。オーサグラフには公開版がないため、それに着想を得たイマゴ図法を使っています。"
+},
+{
+"pt": "Achou um erro?",
+"en": "Found a mistake?",
+"es": "¿Encontraste un error?",
+"fr": "Une erreur ?",
+"de": "Fehler gefunden?",
+"zh": "发现错误？",
+"ja": "誤りを報告"
 }
 ]
