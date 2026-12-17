@@ -122,7 +122,7 @@ def worlds():
                 body.append(f'<g {at}<path d="{d}"/>' + (f'<path class="hach" d="{d}"/>' if c in HACHURADOS else "") + "</g>")
             if c in r["d"]:
                 dots.append(f'<g {at}<circle cx="{r["d"][c][0]}" cy="{r["d"][c][1]}" r="4.2"/></g>')
-        out.append(f'<svg class="mundo" data-p="{k}" viewBox="{r["vb"]}" role="img"{" hidden" if i else ""}>' + "".join(body + dots) + "</svg>")
+        out.append(f'<svg class="mundo" data-p="{k}" viewBox="{r["vb"]}" role="img"{"" if k == "goode" else " hidden"}>' + "".join(body + dots) + "</svg>")
     return "".join(out)
 
 
@@ -151,7 +151,7 @@ def main():
     for k, v in {
             "PALETAS": "\n".join(css), "DEFS": defs, "FORMAS": "".join(radios), "MAPAS": "\n".join(maps),
             "CORES": "".join(f'<option value="{k}"{" selected" if k == "modernista" else ""}>{p["nome"]}</option>' for k, p in pal.items()),
-            "PROJECOES": "".join(f'<option value="{k}" data-t="pj_{k}"></option>' for k in PROJ), "MUNDOS": worlds(),
+            "PROJECOES": "".join(f'<option value="{k}"{" selected" if k == "goode" else ""} data-t="pj_{k}"></option>' for k in PROJ), "MUNDOS": worlds(),
             "IDIOMAS": "".join(f'<option value="{k}" lang="{HTML_LANG.get(k, k)}">{v}</option>' for k, v in IDIOMAS.items()),
             "DADOS": js({c: viz[c] for c in NOMES}),
             "NOMES": js({l: nomes(l) for l in IDIOMAS}), "LUGARES": js(LUGARES), "TEXTOS": js(TEXTOS),

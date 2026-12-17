@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mapa topológico do mundo</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topological map of the world</title>
 <style>
 %PALETAS%
 *{box-sizing:border-box}
@@ -36,9 +36,12 @@ h1{font-size:26px;line-height:1.2;margin:0 0 6px}
 p{margin:0 0 12px;max-width:62ch}
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:8px}
 .leg i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px;border:1px solid var(--linha)}
+section{align-self:start}
+#cabeca{position:sticky;top:0;z-index:2;background:var(--mar);padding:12px 0 8px}
+#cabeca p{max-width:none;margin:0}
 #comum{position:relative}
-#comum .campo{position:absolute;left:0;top:0;font-size:12px}
-#proj{display:inline-block;width:auto;min-height:0;margin:0;padding:2px 4px;font-size:12px;border-radius:3px}
+#comum .campo{position:absolute;right:0;top:0;font-size:12px}
+#proj{display:inline-block;width:auto;min-height:0;margin:0;padding:2px 4px;font-size:12px;border-radius:3px;background:var(--mar);color:var(--texto);border-color:var(--borda)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #projecao{font-size:11.5px;line-height:1.3;margin:4px 0 0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
 .esfera{fill:color-mix(in srgb,var(--texto) 6%,var(--mar));stroke:var(--linha);stroke-width:.6}
@@ -60,7 +63,7 @@ p{margin:0 0 12px;max-width:62ch}
 body{display:block}
 #lado,#lado.fechado{width:auto;height:auto;max-height:100vh;padding:4px 8px;background:var(--mar);border:0;z-index:1}
 #lado:not(.fechado){background:var(--painel);border-bottom:1px solid var(--borda)}
-main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.topo,.mundo{max-height:none}#projecao{white-space:normal}}
+main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.topo,.mundo{max-height:none}#projecao{white-space:normal}#cabeca{position:static;padding:0}}
 @media print{#lado{display:none}body{display:block;print-color-adjust:exact}}
 </style></head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">%DEFS%</svg>
@@ -78,8 +81,8 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <main>
 %MAPAS%
 <section>
-<h1 data-t="titulo"></h1>
-<p data-t="intro"></p>
+<header id="cabeca"><h1 data-t="titulo"></h1>
+<p data-t="intro"></p></header>
 <div id="comum"><label class="campo"><span class="vh" data-t="projecao"></span><select id="proj">%PROJECOES%</select></label>%MUNDOS%</div>
 <p id="projecao"></p>
 <div class="leg"><span><i style="background:var(--asia)"></i><span data-t="asia"></span></span><span><i style="background:var(--europa)"></i><span data-t="europa"></span></span><span><i style="background:var(--africa)"></i><span data-t="africa"></span></span><span><i style="background:var(--americas)"></i><span data-t="americas"></span></span><span><i style="background:var(--oceania)"></i><span data-t="oceania"></span></span><span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 1px,var(--asia) 1px 4px)"></i><span data-t="fora"></span></span><span><i style="background:var(--lago)"></i><span data-t="caspio"></span></span></div>
@@ -163,7 +166,7 @@ function barra(aberta){
   $('painel').hidden=!aberta;$('lado').classList.toggle('fechado',!aberta);
   const b=$('abre'),t=T[lang];b.setAttribute('aria-expanded',aberta);b.title=aberta?t.ocultar:t.mostrar;b.setAttribute('aria-label',b.title);b.querySelector('span').hidden=!aberta;
 }
-const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='equalearth'?'':proj.value,'lang='+lang,fixo].filter(Boolean).join('/'));
+const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='goode'?'':proj.value,'lang='+lang,fixo].filter(Boolean).join('/'));
 formas.forEach(r=>r.addEventListener('change',()=>{forma(r.value);guarda()}));
 cores.addEventListener('change',()=>{paleta(cores.value);guarda()});
 proj.addEventListener('change',()=>{projecao(proj.value);guarda()});
@@ -198,9 +201,9 @@ function endereco(inicio){
   if(c)fixo=c;else if(h.some(x=>M[x]))fixo=h.find(x=>M[x]);
   const f=h.find(x=>E[x]),j=h.find(x=>[...proj.options].some(o=>o.value===x)),p=h.find(x=>[...cores.options].some(o=>o.value===x)),l=h.filter(x=>x.startsWith('lang=')).map(x=>x.slice(5)).find(x=>T[x]);
   if(f)formas.forEach(r=>r.checked=r.value===f);
-  paleta(p||cores.value);projecao(j||(inicio===true?'equalearth':proj.value));
-  lingua(l||(inicio===true?(navigator.languages||[]).map(x=>x.slice(0,2)).find(x=>T[x])||'en':lang));
+  paleta(p||cores.value);projecao(j||(inicio===true?'goode':proj.value));
+  lingua(l||(inicio===true?'en':lang));
 }
-barra(!matchMedia('(max-width:900px)').matches);
+barra(false);
 addEventListener('hashchange',endereco);endereco(true);
 </script></body></html>

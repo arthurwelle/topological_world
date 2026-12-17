@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Metodologia do mapa topológico</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology of the topological map</title>
 <style>
 %PALETAS%
 [hidden]{display:none!important}
@@ -193,7 +193,7 @@ function lingua(l){
 function endereco(inicio){
   const h=partes(),p=h.find(x=>P.includes(x)),l=h.filter(x=>x.startsWith('lang=')).map(x=>x.slice(5)).find(x=>T[x]);
   if(p)document.documentElement.className='p-'+p;
-  lingua(l||(inicio===true?(navigator.languages||[]).map(x=>x.slice(0,2)).find(x=>T[x])||'en':sel.value));
+  lingua(l||(inicio===true?'en':sel.value));
 }
 sel.addEventListener('change',()=>history.replaceState(null,'',lingua(sel.value)));
 // sections scroll without touching the address, which holds the state of the map

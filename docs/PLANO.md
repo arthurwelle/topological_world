@@ -120,13 +120,13 @@ python scripts/09_desenha_retas.py diagonais
 
 Idiomas: português, inglês, espanhol, francês, alemão, chinês simplificado e japonês. Nomes e textos ficam em `scripts/idiomas.py`; o modelo da página, em `scripts/modelo_unico.html`. Os nomes são reencaixados em cada peça para cada idioma. Traduções ainda sem revisão de falantes nativos.
 
-Mapa comum em seis projeções, escolhidas no canto do mapa: Equal Earth (padrão; de áreas iguais, cujo uso a Assembleia Geral da ONU incentivou em 4/9/2026, resolução não obrigatória), Winkel tripel, Robinson, Goode homolosina, Dymaxion e Imago. A Imago (Kunimune, 2017) substitui o AuthaGraph, que não tem implementação aberta; usa k = 0,68, o valor mais próximo dele. Sem Mercator.
+Mapa comum em seis projeções, escolhidas no canto superior direito do mapa: Goode homolosina (padrão), Equal Earth (de áreas iguais, cujo uso a Assembleia Geral da ONU incentivou em 4/9/2026, resolução não obrigatória), Winkel tripel, Robinson, Goode homolosina, Dymaxion e Imago. A Imago (Kunimune, 2017) substitui o AuthaGraph, que não tem implementação aberta; usa k = 0,68, o valor mais próximo dele. Sem Mercator.
 
 As projeções são calculadas uma vez com d3 no Node: `15_exporta_geo.py` grava os países em graus (`dados/processados/paises_geo.json`, já simplificados juntos para as fronteiras continuarem comuns) e `15_projecoes.js` grava os caminhos de cada projeção em `dados/processados/projecoes.json`, com coordenadas inteiras e passos relativos (cerca de 90 KB por projeção). Países pequenos demais para apontar ganham um ponto. A página não carrega d3.
 
 Ordem da coluna da direita: mapa comum, uma linha pequena sobre a projeção, legenda e lista de vizinhos (a lista cresce com os mares e fica por último, para a legenda não pular). O texto sobre as regras fica embaixo do mapa topológico, com a mesma largura.
 
-Formatos na ordem: círculo, quadrado com diagonais, com mares e oceanos, losango, quadrado, retângulo. Padrão: quadrado com diagonais e paleta Modernista. O endereço aceita também a projeção: `#diagonais/noite/robinson/lang=en`.
+Formatos na ordem: círculo, quadrado com diagonais, com mares e oceanos, losango, quadrado, retângulo. Padrão: quadrado com diagonais, paleta Modernista, projeção Goode, controles escondidos e inglês (as duas páginas; o idioma do navegador não é usado). No desktop, título e subtítulo ficam presos no topo da coluna do mapa comum. O endereço aceita também a projeção: `#diagonais/noite/robinson/lang=en`.
 
 A busca aceita o nome exato em qualquer idioma ou, no idioma atual, o começo de um nome só; Enter escolhe a primeira sugestão.
 
