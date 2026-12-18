@@ -55,7 +55,7 @@ section{align-self:start}
 .hach{fill:url(#h);stroke:none;pointer-events:none}#h path{stroke:var(--tinta)}
 .nomes{font-family:var(--fonte);text-anchor:middle;fill:var(--tinta);pointer-events:none}
 .retas .pais,.retas .lago{stroke-width:2.4;stroke-linejoin:miter}
-.mar{cursor:pointer;stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:var(--mar)}.nomes .agua{fill:var(--texto);font-style:italic}
+.mar{cursor:pointer;stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:var(--mar)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}
 :root:lang(zh) .nomes .agua,:root:lang(ja) .nomes .agua{font-style:normal}
 .mundo .pais{stroke-width:.5}.mundo circle{stroke-width:.8}
 .ativo .pais{opacity:.5}.ativo .pais.viz{opacity:1}
@@ -104,7 +104,7 @@ const troca=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let fixo=null,lang='pt';
 const formaAtual=()=>formas.find(r=>r.checked).value;
-const ordem=v=>v.sort(new Intl.Collator(H[lang]||lang).compare),comMares=()=>formaAtual()==='mares';
+const ordem=v=>v.sort(new Intl.Collator(H[lang]||lang).compare),MARF=['mares','circulo_mares'],comMares=()=>MARF.includes(formaAtual());
 const nomePeca=e=>e.dataset.l?troca(T[lang].par,{a:L[e.dataset.l][lang],b:N[lang][e.dataset.c]}):N[lang][e.dataset.c];
 function mostra(c,e){
   [...todos,...aguas].forEach(x=>x.classList.remove('on','viz'));
@@ -138,8 +138,8 @@ function forma(f){
   formas.forEach(r=>r.checked=r.value===f);
   mapas.forEach(m=>m.toggleAttribute('hidden',m.dataset.f!==f));
   document.querySelector('main').className=f;
-  if(M[fixo]&&f!=='mares')fixo=null;
-  $('ilhas').textContent=T[lang][f==='mares'?'ilhas_mares':'ilhas'];
+  if(M[fixo]&&!MARF.includes(f))fixo=null;
+  $('ilhas').textContent=T[lang][MARF.includes(f)?'ilhas_mares':'ilhas'];
   lista();
   $('credito').textContent=T[lang][f==='circulo'?'cred_circulo':'cred_proprio'];
   etiquetas();mostra(fixo);

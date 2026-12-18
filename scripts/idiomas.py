@@ -58,6 +58,9 @@ LUGARES = {
     "Trácia Oriental":    ["East Thrace", "Tracia Oriental", "Thrace orientale", "Ostthrakien", "东色雷斯", "東トラキア"],
 }
 LUGARES = {k: dict(zip(IDIOMAS, [k] + v)) for k, v in LUGARES.items()}
+# islands split between two countries; their name is written across the border
+ILHAS_NOMES = {"Ilha Hans": LUGARES["Ilha Hans"],
+               "Ilha de São Martinho": dict(zip(IDIOMAS, ["São Martinho", "Saint Martin", "San Martín", "Saint-Martin", "St. Martin", "圣马丁岛", "セント・マーチン島"]))}
 
 NOBREAK = set("e do da dos de del der die und and et y the of du la des les".split())
 # Characters that may not start a line in Chinese or Japanese
@@ -117,6 +120,7 @@ _T = {
     "f_retangulo": ["Retângulo", "Rectangle", "Rectángulo", "Rectangle", "Rechteck", "长方形", "長方形"],
     "f_circulo": ["Círculo", "Circle", "Círculo", "Cercle", "Kreis", "圆形", "円"],
     "f_mares": ["Com mares e oceanos", "With seas and oceans", "Con mares y océanos", "Avec mers et océans", "Mit Meeren und Ozeanen", "含海洋", "海と大洋入り"],
+    "f_circulo_mares": ["Círculo com mares e oceanos", "Circle with seas and oceans", "Círculo con mares y océanos", "Cercle avec mers et océans", "Kreis mit Meeren und Ozeanen", "圆形（含海洋）", "円形（海と大洋つき）"],
     "ilhas_mares": ["O oceano Pacífico cerca todo o resto. Cada ilha fica dentro do seu mar, e nenhuma parte de um país é ligada por cima da água. Os limites dos mares seguem a base Natural Earth, com mares menores reunidos nos maiores.",
                     "The Pacific Ocean surrounds everything else. Each island lies inside its own sea, and no part of a country is joined across the water. Sea limits follow the Natural Earth source, with smaller seas merged into larger ones.",
                     "El océano Pacífico rodea todo lo demás. Cada isla queda dentro de su mar, y ninguna parte de un país se une por encima del agua. Los límites de los mares siguen la base Natural Earth, con los mares menores reunidos en los mayores.",

@@ -347,7 +347,7 @@ def checks():
     out = [arrow("M190 72H300"), arrow("M190 198H245V90H300"), arrow("M520 72H600"), arrow("M520 90H560V198H600"),
            box_(10, 34, 180, "322", "base mledoze, nas regras"), box_(10, 160, 180, "+ 2", "acrescentadas por nós"),
            f'<rect class="f foco" x="300" y="24" width="220" height="96"/><text x="410" y="66" font-size="32" font-weight="700">324</text>' + line(410, 96, _("lista de fronteiras"), 14, 200),
-           box_(600, 34, 190, "324 / 324", "em cada um dos 6 desenhos"), box_(600, 160, 190, "319 / 324", "no mapa comum"),
+           box_(600, 34, 190, "324 / 324", "em cada um dos 7 desenhos"), box_(600, 160, 190, "319 / 324", "no mapa comum"),
            arrow("M410 120V160", ' stroke-dasharray="4 4"'), box_(300, 160, 220, _("2ª base"), "geodatasource"),
            note(410, 262, "Só difere no Kosovo, que ela não separa.", 270), note(685, 262, "Nenhuma a mais. As 5 que faltam", 225), note(685, 280, "são pequenas demais para a escala.", 225)]
     return '<div class="rolagem"><div style="min-width:640px">' + svg("".join(out), "", 800, 296) + "</div></div>"

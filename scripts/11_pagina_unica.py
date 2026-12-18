@@ -4,11 +4,14 @@ Run after 04, 09 and 14: python scripts/11_pagina_unica.py
 Reads mapa_ligado*.html, scripts/{modelo_unico.html,paletas.json,idiomas.py}; writes mapa_topologico.html.
 Names are placed again for every language, since their lengths differ.
 """
-import html, importlib, json, multiprocessing, re, sys
+import html, importlib, itertools, json, multiprocessing, re, sys
+import shapely.affinity
 from shapely import make_valid
+import math
+import shapely
 from shapely.geometry import Polygon, box
 sys.path.insert(0, "scripts")
-from idiomas import HTML_LANG, IDIOMAS, LUGARES, TEXTOS, nomes, quebras
+from idiomas import HTML_LANG, ILHAS_NOMES, IDIOMAS, LUGARES, TEXTOS, nomes, quebras
 from mares import NOMES_MARES
 from paises import CONT, HACHURADOS, NOMES
 G = importlib.import_module("04_gera_saida")
@@ -17,11 +20,16 @@ FORMS = [
     ("circulo", "mapa_ligado", list(range(-90, 90, 15)), "M10 1.5A8.5 8.5 0 1 0 10 18.5A8.5 8.5 0 1 0 10 1.5ZM2 10Q8 6 10 10T18 10"),
     ("diagonais", "mapa_ligado_diagonais", [0, -90, -45, 45], "M2 2H18V18H2ZM2 10H8L18 2M8 10L13 18"),
     ("mares", "mapa_ligado_mares", [0, -90, -45, 45], "M1 1H19V19H1ZM4 5H9L12 8V14H7L4 11ZM12 8H16V16H12"),
+    ("circulo_mares", "mapa_ligado_mares_circulo", list(range(-90, 90, 15)), "M10 1.5A8.5 8.5 0 1 0 10 18.5A8.5 8.5 0 1 0 10 1.5ZM5.5 7.5H10.5L12.5 9.5V13.5H7.5L5.5 11.5Z"),
     ("losango", "mapa_ligado_losango", [0, -45, 45], "M10 1L19 10L10 19L1 10ZM5.5 5.5L14.5 14.5M10 10L5.5 14.5"),
     ("quadrado", "mapa_ligado_quadrado", [0, -90], "M2 2H18V18H2ZM2 9H18M10 9V18"),
     ("retangulo", "mapa_ligado_retangulo", [0, -90], "M1 4H19V16H1ZM1 10H19M8 4V10M13 10V16"),
 ]
 DEFAULT = "diagonais"
+SEAS = ("mares", "circulo_mares")          # versions where the seas are pieces
+# islands shared by two countries: their name crosses the border, smaller than the countries'
+ILHAS = [("Ilha Hans", {"Ilha Hans"}, {"Ilha Hans", "Groenlândia"}),
+         ("Ilha de São Martinho", {"Saint-Martin"}, {"Sint Maarten"})]
 COLORS = ["mar", "texto", "linha", "tinta", "asia", "europa", "africa", "americas", "oceania", "lago", "marca"]
 PIECE = re.compile(r'(<g class="pais \w+" data-c="(..)") data-n="([^"]+)"><title>[^<]*</title>(<path d="([^"]+)"/>)?')
 
@@ -66,9 +74,52 @@ def pieces(body, count=212):
     return out
 
 
-def labels(job):
+def label_box(f):
+    """The rectangle a fitted name takes, as drawn."""
+    z, x, y, a, lines = f
+    w = (max(width(l) for l in lines) / 100 + .25) * z
+    h = (1.12 * len(lines) + .1) * z
+    q = shapely.affinity.rotate(box(-w / 2, -h / 2, w / 2, h / 2), a, origin=(0, 0))
+    return shapely.affinity.translate(q, x, y)
+
+
+def crossings(pcs, lang):
+    """Names of islands split between two countries, written across the border.
+
+    Returns {piece index: area kept free} and the fitted names."""
+    free, out = {}, []
+    angles, centre = G.ANGLES, G.CENTRE
+    for name, first, other in ILHAS:
+        idx = [i for i, (_, part, _) in enumerate(pcs) if part in first | other]
+        pair = next(((i, j) for i, j in itertools.combinations(idx, 2)
+                     if pcs[i][0] != pcs[j][0] and (pcs[i][1] in first or pcs[j][1] in first)
+                     and pcs[i][2].boundary.intersection(pcs[j][2].boundary).length > 1), None)
+        if pair is None:
+            continue
+        g1, g2 = pcs[pair[0]][2], pcs[pair[1]][2]
+        line = shapely.line_merge(g1.boundary.intersection(g2.boundary))
+        line = max(getattr(line, "geoms", [line]), key=lambda q: q.length)
+        (x0, y0), (x1, y1) = line.coords[0], line.coords[-1]
+        ang = (math.degrees(math.atan2(y1 - y0, x1 - x0)) + 90) % 180
+        ang = ang - 180 if ang >= 90 else ang                   # text across the border
+        G.ANGLES, G.CENTRE = [round(ang)], True
+        sizes = [G.fit(g, nomes(lang)[pcs[k][0]], options=quebras(nomes(lang)[pcs[k][0]], lang), width=width)[0] for k, g in zip(pair, (g1, g2))]
+        text = ILHAS_NOMES[name][lang]
+        # keep it near the border: inside both pieces, close to the middle of the shared line
+        mid = line.interpolate(.5, normalized=True)
+        zone = shapely.unary_union([g1, g2]).intersection(mid.buffer(max(line.length, 60)))
+        f = G.fit(zone, text, .9 * min(sizes), options=quebras(text, lang), width=width)
+        if f:
+            out.append(f)
+            keep = label_box(f).buffer(.12 * f[0])
+            free[pair[0]] = free[pair[1]] = keep
+    G.ANGLES, G.CENTRE = angles, centre
+    return free, out
+
+
+def labels(job, part_min=9):
     (key, page, angles, _), lang = job
-    G.ANGLES, G.CENTRE = angles, key != "circulo"
+    G.ANGLES, G.CENTRE = angles, not key.startswith("circulo")
     N, out, small = nomes(lang), [], []
     body = read(page)[1]
     def write(f, kind=""):
@@ -76,19 +127,29 @@ def labels(job):
         z *= .96
         y0 = y - (len(lines) - 1) * .56 * z + .35 * z
         out.append([round(float(z), 1), a, round(float(x), 1), [round(float(y), 1), round(float(y0), 1)], html.escape("\n".join(lines), quote=False)] + ([kind] if kind else []))
-    for c, part, g in pieces(body, 218 if key == "mares" else 212):
+    pcs = pieces(body, 218 if key in SEAS else 212)
+    free, extra = crossings(pcs, lang)
+    for i, (c, part, g) in enumerate(pcs):
+        if i in free:                                   # leave room for the island's name
+            g = max(getattr(g.difference(free[i]), "geoms", [g.difference(free[i])]), key=lambda q: q.area)
         f = G.fit(g, N[c], options=quebras(N[c], lang), width=width)
-        if part and (not f or f[0] < 9):
+        if part and (not f or f[0] < part_min):
             f = G.fit(g, c, 14)
         z, x, y, a, lines = f
         if z < 7:
             small.append(f"{N[c]} {z:.1f}")
         write(f)
+    for f in extra:
+        write(f, "ilha")
     for _, s, d in SEA.findall(body):
         g, n = outline(d), NOMES_MARES[s][lang]
         if s == "o_pac":                                # the name goes on the upper side of the ring
             x0, y0, x1, y1 = g.bounds
-            g = box(x0 + 200, y0, x1 - 200, y0 + 118)
+            top = box(x0 + 200, y0, x1 - 200, y0 + 118)
+            if key == "circulo_mares":                  # on the disc, the part of the ring under that band
+                top = g.intersection(box(x0, y0, x1, y0 + 150))
+                top = max(getattr(top, "geoms", [top]), key=lambda q: q.area)
+            g = top
         f = G.fit(g, n, 44, options=quebras(n, lang), width=width)
         if f[0] < 7:
             small.append(f"{n} {f[0]:.1f}")
@@ -132,7 +193,7 @@ def main():
         vb, body, d, w = read(page)
         assert defs in (None, d) and world in (None, w)
         defs, world = d, w
-        maps.append(f'<svg class="topo{"" if key == "circulo" else " retas"}" data-f="{key}" viewBox="{vb}" role="img"'
+        maps.append(f'<svg class="topo{"" if key.startswith("circulo") else " retas"}" data-f="{key}" viewBox="{vb}" role="img"'
                     f'{"" if key == DEFAULT else " hidden"}>{clean(body)}<g class="nomes"></g></svg>')
         radios.append(f'<label><input type="radio" name="forma" value="{key}"{" checked" if key == DEFAULT else ""}>'
                       f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{icon}"/></svg><span data-t="f_{key}"></span></label>')
