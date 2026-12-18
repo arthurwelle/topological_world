@@ -585,13 +585,13 @@
 "ja": "<b>確認</b>国境、海岸、重なりを改めて測ります。すべて正しい図だけを採用します。"
 },
 {
-"pt": "O quadrado, o retângulo, o quadrado com diagonais e a versão com mares foram calculados assim. O losango é o quadrado girado 45 graus. O círculo é diferente: parte da disposição criada por Tom Comerford, redesenhada e corrigida. O tamanho de cada país ajuda a caber o nome e os vizinhos, e não tem outro significado. O círculo com mares é a versão com mares dobrada num disco por uma transformação contínua, que não cria nem desfaz nenhum contato.",
-"en": "The square, the rectangle, the square with diagonals and the version with seas were computed this way. The diamond is the square turned 45 degrees. The circle is different: it starts from the layout created by Tom Comerford, redrawn and corrected. The size of each country helps fit its name and neighbours, and has no other meaning. The circle with seas is the version with seas bent into a disc by a continuous transformation, which neither makes nor breaks any contact.",
-"es": "El cuadrado, el rectángulo, el cuadrado con diagonales y la versión con mares se calcularon así. El rombo es el cuadrado girado 45 grados. El círculo es distinto: parte de la disposición creada por Tom Comerford, redibujada y corregida. El tamaño de cada país ayuda a que quepan el nombre y los vecinos, y no tiene otro significado. El círculo con mares es la versión con mares curvada en un disco mediante una transformación continua, que no crea ni rompe ningún contacto.",
-"fr": "Le carré, le rectangle, le carré avec diagonales et la version avec mers ont été calculés ainsi. Le losange est le carré tourné de 45 degrés. Le cercle est différent : il part de la disposition créée par Tom Comerford, redessinée et corrigée. La taille de chaque pays aide à loger le nom et les voisins, et n’a pas d’autre sens. Le cercle avec mers est la version avec mers courbée en disque par une transformation continue, qui ne crée ni ne rompt aucun contact.",
-"de": "Das Quadrat, das Rechteck, das Quadrat mit Diagonalen und die Fassung mit Meeren wurden so berechnet. Die Raute ist das um 45 Grad gedrehte Quadrat. Der Kreis ist anders: Er geht von der Anordnung Tom Comerfords aus, neu gezeichnet und korrigiert. Die Größe eines Landes schafft Platz für Namen und Nachbarn und hat sonst keine Bedeutung. Der Kreis mit Meeren ist die Fassung mit Meeren, durch eine stetige Abbildung zu einer Scheibe gebogen; dabei entsteht und verschwindet keine Berührung.",
-"zh": "正方形、长方形、带斜线的正方形和含海洋的版本都是这样计算出来的。菱形是把正方形旋转45度。圆形不同：它以 Tom Comerford 的布局为基础，经过重绘和修正。每个国家的大小只是为了容纳名称和邻国，没有其他含义。含海洋的圆形，是把含海洋的版本通过连续变换弯成圆盘，不会新增或断开任何相接。",
-"ja": "正方形、長方形、斜線入りの正方形、海入りの版はこの方法で計算しました。ひし形は正方形を45度回したものです。円は別で、Tom Comerford の配置をもとに描き直し、修正しました。国の大きさは名前と隣国を収めるためのもので、それ以外の意味はありません。海入りの円形は、海入りの版を連続的な変換で円盤に曲げたもので、接触は一つも増えも減りもしません。"
+"pt": "O quadrado, o retângulo, o quadrado com diagonais e a versão com mares foram calculados assim. O losango é o quadrado girado 45 graus. O círculo é diferente: parte da disposição criada por Tom Comerford, redesenhada e corrigida. O tamanho de cada país ajuda a caber o nome e os vizinhos, e não tem outro significado.",
+"en": "The square, the rectangle, the square with diagonals and the version with seas were computed this way. The diamond is the square turned 45 degrees. The circle is different: it starts from the layout created by Tom Comerford, redrawn and corrected. The size of each country helps fit its name and neighbours, and has no other meaning.",
+"es": "El cuadrado, el rectángulo, el cuadrado con diagonales y la versión con mares se calcularon así. El rombo es el cuadrado girado 45 grados. El círculo es distinto: parte de la disposición creada por Tom Comerford, redibujada y corregida. El tamaño de cada país ayuda a que quepan el nombre y los vecinos, y no tiene otro significado.",
+"fr": "Le carré, le rectangle, le carré avec diagonales et la version avec mers ont été calculés ainsi. Le losange est le carré tourné de 45 degrés. Le cercle est différent : il part de la disposition créée par Tom Comerford, redessinée et corrigée. La taille de chaque pays aide à loger le nom et les voisins, et n’a pas d’autre sens.",
+"de": "Das Quadrat, das Rechteck, das Quadrat mit Diagonalen und die Fassung mit Meeren wurden so berechnet. Die Raute ist das um 45 Grad gedrehte Quadrat. Der Kreis ist anders: Er geht von der Anordnung Tom Comerfords aus, neu gezeichnet und korrigiert. Die Größe eines Landes schafft Platz für Namen und Nachbarn und hat sonst keine Bedeutung.",
+"zh": "正方形、长方形、带斜线的正方形和含海洋的版本都是这样计算出来的。菱形是把正方形旋转45度。圆形不同：它以 Tom Comerford 的布局为基础，经过重绘和修正。每个国家的大小只是为了容纳名称和邻国，没有其他含义。",
+"ja": "正方形、長方形、斜線入りの正方形、海入りの版はこの方法で計算しました。ひし形は正方形を45度回したものです。円は別で、Tom Comerford の配置をもとに描き直し、修正しました。国の大きさは名前と隣国を収めるためのもので、それ以外の意味はありません。"
 },
 {
 "pt": "Outros mapas, outras escolhas",
@@ -1737,13 +1737,13 @@
 "ja": "国境のリスト"
 },
 {
-"pt": "em cada um dos 7 desenhos",
-"en": "in each of the 7 drawings",
-"es": "en cada uno de los 7 dibujos",
-"fr": "dans chacun des 7 dessins",
-"de": "in jeder der 7 Zeichnungen",
-"zh": "7张图中的每一张",
-"ja": "7つの図それぞれで"
+"pt": "em cada um dos 6 desenhos",
+"en": "in each of the 6 drawings",
+"es": "en cada uno de los 6 dibujos",
+"fr": "dans chacun des 6 dessins",
+"de": "in jeder der 6 Zeichnungen",
+"zh": "6张图中的每一张",
+"ja": "6つの図それぞれで"
 },
 {
 "pt": "no mapa comum",
@@ -2277,13 +2277,13 @@
 "ja": "<b>小さな島は数えません。</b>各国は最大の島または陸地と、別に描いた部分で表します。小さな島にしかない海岸は含めていません。南極を載せていないため、南極海が接するのはほかの大洋だけです。"
 },
 {
-"pt": "São 324 fronteiras nos sete desenhos. Nas versões com mares, o programa também confere cada contato com a água.",
-"en": "All seven drawings have the same 324 borders. In the versions with seas, the program also checks every contact with water.",
-"es": "Los siete dibujos tienen las mismas 324 fronteras. En las versiones con mares, el programa también comprueba cada contacto con el agua.",
-"fr": "Les sept dessins ont les mêmes 324 frontières. Dans les versions avec mers, le programme vérifie aussi chaque contact avec l’eau.",
-"de": "Alle sieben Zeichnungen haben dieselben 324 Grenzen. In den Fassungen mit Meeren prüft das Programm auch jede Berührung mit dem Wasser.",
-"zh": "七张图都有同样的324条边界。在含海洋的版本中，程序还会核对每一处与水域的相接。",
-"ja": "七つの図すべてに同じ324の国境があります。海入りの版では、水域との接触もすべてプログラムで確認しています。"
+"pt": "São 324 fronteiras nos seis desenhos. Na versão com mares, o programa também confere cada contato com a água.",
+"en": "All six drawings have the same 324 borders. In the version with seas, the program also checks every contact with water.",
+"es": "Los seis dibujos tienen las mismas 324 fronteras. En la versión con mares, el programa también comprueba cada contacto con el agua.",
+"fr": "Les six dessins ont les mêmes 324 frontières. Dans la version avec mers, le programme vérifie aussi chaque contact avec l’eau.",
+"de": "Alle sechs Zeichnungen haben dieselben 324 Grenzen. In der Fassung mit Meeren prüft das Programm auch jede Berührung mit dem Wasser.",
+"zh": "六张图都有同样的324条边界。在含海洋的版本中，程序还会核对每一处与水域的相接。",
+"ja": "六つの図すべてに同じ324の国境があります。海入りの版では、水域との接触もすべてプログラムで確認しています。"
 },
 {
 "pt": "Fontes e referências",

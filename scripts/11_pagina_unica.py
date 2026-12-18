@@ -20,13 +20,12 @@ FORMS = [
     ("circulo", "mapa_ligado", list(range(-90, 90, 15)), "M10 1.5A8.5 8.5 0 1 0 10 18.5A8.5 8.5 0 1 0 10 1.5ZM2 10Q8 6 10 10T18 10"),
     ("diagonais", "mapa_ligado_diagonais", [0, -90, -45, 45], "M2 2H18V18H2ZM2 10H8L18 2M8 10L13 18"),
     ("mares", "mapa_ligado_mares", [0, -90, -45, 45], "M1 1H19V19H1ZM4 5H9L12 8V14H7L4 11ZM12 8H16V16H12"),
-    ("circulo_mares", "mapa_ligado_mares_circulo", list(range(-90, 90, 15)), "M10 1.5A8.5 8.5 0 1 0 10 18.5A8.5 8.5 0 1 0 10 1.5ZM5.5 7.5H10.5L12.5 9.5V13.5H7.5L5.5 11.5Z"),
     ("losango", "mapa_ligado_losango", [0, -45, 45], "M10 1L19 10L10 19L1 10ZM5.5 5.5L14.5 14.5M10 10L5.5 14.5"),
     ("quadrado", "mapa_ligado_quadrado", [0, -90], "M2 2H18V18H2ZM2 9H18M10 9V18"),
     ("retangulo", "mapa_ligado_retangulo", [0, -90], "M1 4H19V16H1ZM1 10H19M8 4V10M13 10V16"),
 ]
 DEFAULT = "diagonais"
-SEAS = ("mares", "circulo_mares")          # versions where the seas are pieces
+SEAS = ("mares",)          # versions where the seas are pieces
 # islands shared by two countries: their name crosses the border, smaller than the countries'
 ILHAS = [("Ilha Hans", {"Ilha Hans"}, {"Ilha Hans", "Groenlândia"}),
          ("Ilha de São Martinho", {"Saint-Martin"}, {"Sint Maarten"})]
@@ -146,9 +145,6 @@ def labels(job, part_min=9):
         if s == "o_pac":                                # the name goes on the upper side of the ring
             x0, y0, x1, y1 = g.bounds
             top = box(x0 + 200, y0, x1 - 200, y0 + 118)
-            if key == "circulo_mares":                  # on the disc, the part of the ring under that band
-                top = g.intersection(box(x0, y0, x1, y0 + 150))
-                top = max(getattr(top, "geoms", [top]), key=lambda q: q.area)
             g = top
         f = G.fit(g, n, 44, options=quebras(n, lang), width=width)
         if f[0] < 7:

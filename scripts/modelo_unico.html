@@ -104,7 +104,7 @@ const troca=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let fixo=null,lang='pt';
 const formaAtual=()=>formas.find(r=>r.checked).value;
-const ordem=v=>v.sort(new Intl.Collator(H[lang]||lang).compare),MARF=['mares','circulo_mares'],comMares=()=>MARF.includes(formaAtual());
+const ordem=v=>v.sort(new Intl.Collator(H[lang]||lang).compare),MARF=['mares'],comMares=()=>MARF.includes(formaAtual());
 const nomePeca=e=>e.dataset.l?troca(T[lang].par,{a:L[e.dataset.l][lang],b:N[lang][e.dataset.c]}):N[lang][e.dataset.c];
 function mostra(c,e){
   [...todos,...aguas].forEach(x=>x.classList.remove('on','viz'));

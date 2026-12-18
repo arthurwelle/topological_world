@@ -14,7 +14,7 @@ G = P11.G
 
 LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
 # shape, palette; all A0 portrait (841 x 1189 mm)
-OPTIONS = [("diagonais", "modernista"), ("circulo", "papel"), ("mares", "modernista"), ("circulo_mares", "modernista")]
+OPTIONS = [("diagonais", "modernista"), ("circulo", "papel"), ("mares", "modernista")]
 FORMS = {f[0]: f for f in P11.FORMS}
 PAL = json.load(open("scripts/paletas.json", encoding="utf8"))
 

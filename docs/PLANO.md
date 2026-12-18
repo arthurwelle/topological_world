@@ -174,20 +174,13 @@ node scripts/10_diagonais.js 480 SEMENTE dados/processados/mares.json mares
 python scripts/14_desenha_mares.py
 ```
 
-## 4f2. Círculo com mares e oceanos
-`17_circulo_mares.py` dobra o mapa com mares num disco pela transformação elíptica do quadrado no círculo (contínua e um a um). Cada segmento é cortado em passos de 8 unidades antes de dobrar, e as retas viram curvas. O programa compara os contatos antes e depois e para se algum mudar: 595 = 595. Sai `mapa_ligado_mares_circulo.html`, a sétima versão da página única.
-
-```
-python scripts/17_circulo_mares.py
-```
-
 ## 4f3. Ilhas divididas entre dois países
 Na Ilha Hans (Canadá e Dinamarca) e em São Martinho (França e Países Baixos), o nome da ilha é escrito atravessando a fronteira, perpendicular a ela, em itálico, até 90% do tamanho do menor nome de país vizinho. Os nomes dos países são encaixados no que sobra de cada peça. Nomes em `ILHAS_NOMES` (`scripts/idiomas.py`).
 
 Paleta Modernista: as Américas passaram de cinza (#ccc9c6, quase a cor do mar) para violeta (#8e6cc9), conferido para daltonismo contra as outras quatro cores.
 
 ## 4g. Pôsteres
-Quatro pôsteres A0 em retrato (84,1 x 118,9 cm), em `poster/`: quadrado com diagonais (Modernista), círculo (Papel), com mares (Modernista) e círculo com mares (Modernista). O mapa topológico ocupa a maior parte, com todos os nomes por extenso: os pedaços separados só viram código abaixo de 3 unidades, não de 9. Ao lado, título, mapa comum (Goode), legenda, regras e créditos. Embaixo, a metodologia inteira com seus esquemas, em colunas e letra pequena (cerca de 6 pt), para ler de perto; a escala é a maior que faz caber.
+Três pôsteres A0 em retrato (84,1 x 118,9 cm), em `poster/`: quadrado com diagonais (Modernista), círculo (Papel) e com mares (Modernista). O mapa topológico ocupa a maior parte, com todos os nomes por extenso: os pedaços separados só viram código abaixo de 3 unidades, não de 9. Ao lado, título, mapa comum (Goode), legenda, regras e créditos. Embaixo, a metodologia inteira com seus esquemas, em colunas e letra pequena (cerca de 6 pt), para ler de perto; a escala é a maior que faz caber.
 
 ```
 python scripts/16_poster.py en
