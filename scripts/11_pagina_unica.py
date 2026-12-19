@@ -13,7 +13,7 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 import collections
 sys.path.insert(0, "scripts")
-from idiomas import HTML_LANG, ILHAS_NOMES, IDIOMAS, LUGARES, TEXTOS, nomes, quebras
+from idiomas import HTML_LANG, ILHAS_NOMES, IDIOMAS, LUGARES, RTL, TEXTOS, nomes, quebras
 from mares import NOMES_MARES
 from paises import CONT, HACHURADOS, NOMES
 G = importlib.import_module("04_gera_saida")
@@ -268,7 +268,7 @@ def main():
             "IDIOMAS": "".join(f'<option value="{k}" lang="{HTML_LANG.get(k, k)}">{v}</option>' for k, v in IDIOMAS.items()),
             "DADOS": js({c: viz[c] for c in NOMES}),
             "NOMES": js({l: nomes(l) for l in IDIOMAS}), "LUGARES": js(LUGARES), "TEXTOS": js(TEXTOS),
-            "ETIQUETAS": js(tags), "MARES": js(json.load(open("dados/processados/mar_vizinhos.json"))), "NOMESMARES": js(NOMES_MARES), "HTMLLANG": js(HTML_LANG), "TEMAS": js(json.load(open("dados/processados/dados_tema.json", encoding="utf8")))}.items():
+            "ETIQUETAS": js(tags), "MARES": js(json.load(open("dados/processados/mar_vizinhos.json"))), "NOMESMARES": js(NOMES_MARES), "HTMLLANG": js(HTML_LANG), "RTL": js(sorted(RTL)), "TEMAS": js(json.load(open("dados/processados/dados_tema.json", encoding="utf8")))}.items():
         assert t.count(f"%{k}%") == 1, k
         t = t.replace(f"%{k}%", v)
     assert not re.search(r"%[A-Z]{3,}%", t)

@@ -9,14 +9,34 @@ Sources (downloaded once into dados/brutos/dados_tema/):
 - Side of the road: Wikipedia, "Left- and right-hand traffic" (list below).
 Each theme is a set of classes, ordered as in the legend, and the class of every country.
 """
-import csv, json, sys
+import csv, json, re, sys
 
 sys.path.insert(0, "scripts")
 from paises import NOMES
 
 RAW = "dados/brutos/dados_tema/"
-L = ("pt", "en", "es", "fr", "de", "zh", "ja")
-t = lambda *v: dict(zip(L, v))
+L = ("pt", "en", "es", "fr", "de", "zh", "ja", "ar")
+# Arabic, keyed by the Portuguese text with its year written as {y}
+AR = {"Índice de Desenvolvimento Humano": "مؤشر التنمية البشرية", "Baixo (< 0,550)": "منخفض (< 0.550)", "Médio": "متوسط",
+      "Alto": "مرتفع", "Muito alto (0,800 a 0,899)": "مرتفع جدًا (0.800 إلى 0.899)", "Muito alto (≥ 0,900)": "مرتفع جدًا (≥ 0.900)",
+      "PNUD, via Our World in Data ({y}). Faixas do PNUD, com a mais alta dividida em 0,900.":
+          "برنامج الأمم المتحدة الإنمائي، عبر Our World in Data ({y}). فئات البرنامج، مع تقسيم أعلاها عند 0.900.",
+      "Casamento entre pessoas do mesmo sexo": "زواج المثليين", "Legal": "قانوني", "União civil ou parceria": "اتحاد مدني أو شراكة",
+      "Só reconhece casamentos do exterior ou a coabitação": "يعترف فقط بالزيجات المعقودة في الخارج أو بالمساكنة",
+      "Não reconhecido": "غير معترف به", "Proibido": "محظور", "Our World in Data ({y}).": "Our World in Data ({y}).",
+      "Mão de direção": "اتجاه السير", "Wikipédia, “Left- and right-hand traffic”.": "ويكيبيديا، «Left- and right-hand traffic».",
+      "Pela esquerda": "على اليسار", "Pela direita": "على اليمين",
+      "Inglês": "الإنجليزية", "Espanhol": "الإسبانية", "Árabe": "العربية", "Francês": "الفرنسية", "Português": "البرتغالية",
+      "Russo": "الروسية", "Outras": "لغات أخرى", "Língua oficial": "اللغة الرسمية",
+      "mledoze/countries. Com mais de uma, vale a primeira desta lista.": "mledoze/countries. عند تعدد اللغات تُحتسب أولاها في هذه القائمة."}
+
+
+def t(*v):
+    y = re.search(r"\d{4}", v[0])
+    ar = AR[re.sub(r"\d{4}", "{y}", v[0])]
+    return dict(zip(L, v + (ar.replace("{y}", y.group(0)) if y else ar,)))
+
+
 NONE = "#c7c7c7"                           # no data
 
 # countries that drive on the left (Wikipedia, "Left- and right-hand traffic")
@@ -55,16 +75,22 @@ def main():
     themes["idh"] = dict(
         nome=t("Índice de Desenvolvimento Humano", "Human Development Index", "Índice de Desarrollo Humano",
                "Indice de développement humain", "Index der menschlichen Entwicklung", "人类发展指数", "人間開発指数"),
-        fonte=t(f"PNUD, via Our World in Data ({year}). Faixas do PNUD.", f"UNDP, via Our World in Data ({year}). UNDP tiers.",
-                f"PNUD, vía Our World in Data ({year}). Tramos del PNUD.", f"PNUD, via Our World in Data ({year}). Catégories du PNUD.",
-                f"UNDP, über Our World in Data ({year}). Stufen des UNDP.", f"联合国开发计划署，经 Our World in Data（{year}）。按开发署分级。",
-                f"国連開発計画、Our World in Data 経由（{year}年）。UNDP の区分。"),
+        fonte=t(f"PNUD, via Our World in Data ({year}). Faixas do PNUD, com a mais alta dividida em 0,900.",
+                f"UNDP, via Our World in Data ({year}). UNDP tiers, with the top one split at 0.900.",
+                f"PNUD, vía Our World in Data ({year}). Tramos del PNUD, con el más alto dividido en 0,900.",
+                f"PNUD, via Our World in Data ({year}). Catégories du PNUD, la plus haute coupée à 0,900.",
+                f"UNDP, über Our World in Data ({year}). Stufen des UNDP, die oberste bei 0,900 geteilt.",
+                f"联合国开发计划署，经 Our World in Data（{year}）。按开发署分级，最高一级在 0.900 处再分。",
+                f"国連開発計画、Our World in Data 経由（{year}年）。UNDP の区分で、最上位を 0.900 で分割。"),
         classes=[["#edf8e9", t("Baixo (< 0,550)", "Low (< 0.550)", "Bajo (< 0,550)", "Faible (< 0,550)", "Niedrig (< 0,550)", "低（< 0.550）", "低（0.550未満）")],
                  ["#bae4b3", t("Médio", "Medium", "Medio", "Moyen", "Mittel", "中", "中")],
                  ["#74c476", t("Alto", "High", "Alto", "Élevé", "Hoch", "高", "高")],
-                 ["#41a05d", t("Muito alto (≥ 0,800)", "Very high (≥ 0.800)", "Muy alto (≥ 0,800)", "Très élevé (≥ 0,800)",
-                               "Sehr hoch (≥ 0,800)", "极高（≥ 0.800）", "非常に高い（0.800以上）")]],
-        v=bins({c: float(v) for c, (_, v) in hdi.items()}, [.55, .7, .8]))
+                 ["#31a354", t("Muito alto (0,800 a 0,899)", "Very high (0.800 to 0.899)", "Muy alto (0,800 a 0,899)", "Très élevé (0,800 à 0,899)",
+                               "Sehr hoch (0,800 bis 0,899)", "极高（0.800–0.899）", "非常に高い（0.800〜0.899）")],
+                 ["#006d2c", t("Muito alto (≥ 0,900)", "Very high (≥ 0.900)", "Muy alto (≥ 0,900)", "Très élevé (≥ 0,900)",
+                               "Sehr hoch (≥ 0,900)", "极高（≥ 0.900）", "非常に高い（0.900以上）")]],
+        # the UNDP's top tier (>= 0.800) holds both Peru and Norway: split at 0.900 so they differ
+        v=bins({c: float(v) for c, (_, v) in hdi.items()}, [.55, .7, .8, .9]))
 
     mar = latest("same-sex-marriage-recognition", "marriage")
     year = max(y for y, _ in mar.values())

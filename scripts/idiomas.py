@@ -1,13 +1,14 @@
-"""Country names and page texts in the seven languages of the single page.
+"""Country names and page texts in the eight languages of the single page.
 
 Names come from mledoze/countries; AJUSTES fixes what is missing, ambiguous or outdated there.
 """
 import json, re
 from paises import NOMES
 
-IDIOMAS = {"pt": "Português", "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch", "zh": "中文", "ja": "日本語"}
+IDIOMAS = {"pt": "Português", "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch", "zh": "中文", "ja": "日本語", "ar": "العربية"}
 HTML_LANG = {"pt": "pt-BR", "zh": "zh-Hans"}
-MLEDOZE = {"es": "spa", "fr": "fra", "de": "deu", "zh": "zho", "ja": "jpn"}
+RTL = {"ar"}                                  # languages written right to left
+MLEDOZE = {"es": "spa", "fr": "fra", "de": "deu", "zh": "zho", "ja": "jpn", "ar": "ara"}
 par = lambda s: dict(x.strip().split("=") for x in s.split(";"))
 AJUSTES = {
     "en": par("CG=Republic of the Congo"),
@@ -18,6 +19,8 @@ AJUSTES = {
     "de": par("CD=Demokratische Republik Kongo;CG=Republik Kongo;MD=Moldau;TL=Timor-Leste"),
     "zh": par("MK=北马其顿;CD=刚果（金）;CG=刚果（布）;AE=阿联酋;TW=台湾;BA=波黑;DM=多米尼克;DO=多米尼加;CF=中非"),
     "ja": par("TW=台湾;AE=アラブ首長国連邦;KN=セントクリストファー・ネービス"),
+    "ar": par("CD=جمهورية الكونغو الديمقراطية;CG=جمهورية الكونغو;AO=أنغولا;VA=الفاتيكان;MD=مولدوفا;ME=الجبل الأسود;RS=صربيا;"
+              "UZ=أوزبكستان;TH=تايلاند;TL=تيمور الشرقية;MK=مقدونيا الشمالية"),
 }
 
 
@@ -34,35 +37,35 @@ def nomes(lang):
 
 
 # Parts drawn away from their country, keyed by the Portuguese name without the country.
-# Order of the list: en es fr de zh ja
+# Order of the list: en es fr de zh ja ar
 LUGARES = {
-    "Cabinda":            ["Cabinda", "Cabinda", "Cabinda", "Cabinda", "卡宾达", "カビンダ"],
-    "Nakhchivan":         ["Nakhchivan", "Najicheván", "Nakhitchevan", "Nachitschewan", "纳希切万", "ナヒチェヴァン"],
-    "Ilha Hans":          ["Hans Island", "Isla Hans", "Île Hans", "Hans-Insel", "汉斯岛", "ハンス島"],
-    "Ceuta e Melilla":    ["Ceuta and Melilla", "Ceuta y Melilla", "Ceuta et Melilla", "Ceuta und Melilla", "休达和梅利利亚", "セウタとメリリャ"],
-    "Guiana Francesa":    ["French Guiana", "Guayana Francesa", "Guyane", "Französisch-Guayana", "法属圭亚那", "フランス領ギアナ"],
-    "Saint-Martin":       ["Saint Martin", "San Martín", "Saint-Martin", "Saint-Martin", "法属圣马丁", "サン・マルタン"],
-    "Sint Maarten":       ["Sint Maarten", "Sint Maarten", "Sint Maarten", "Sint Maarten", "荷属圣马丁", "シント・マールテン"],
-    "Dhekelia":           ["Dhekelia", "Dhekelia", "Dhekelia", "Dekelia", "德凯利亚", "デケリア"],
-    "Gibraltar":          ["Gibraltar", "Gibraltar", "Gibraltar", "Gibraltar", "直布罗陀", "ジブラルタル"],
-    "Dubrovnik":          ["Dubrovnik", "Dubrovnik", "Dubrovnik", "Dubrovnik", "杜布罗夫尼克", "ドゥブロヴニク"],
-    "Gaza":               ["Gaza", "Gaza", "Gaza", "Gaza", "加沙", "ガザ"],
-    "Kaliningrado":       ["Kaliningrad", "Kaliningrado", "Kaliningrad", "Kaliningrad", "加里宁格勒", "カリーニングラード"],
-    "Alasca":             ["Alaska", "Alaska", "Alaska", "Alaska", "阿拉斯加", "アラスカ"],
-    "Groenlândia":        ["Greenland", "Groenlandia", "Groenland", "Grönland", "格陵兰", "グリーンランド"],
-    "Irlanda do Norte":   ["Northern Ireland", "Irlanda del Norte", "Irlande du Nord", "Nordirland", "北爱尔兰", "北アイルランド"],
-    "Malásia Peninsular": ["Peninsular Malaysia", "Malasia Peninsular", "Malaisie péninsulaire", "Westmalaysia", "马来西亚半岛", "マレー半島部"],
-    "Kalimantan":         ["Kalimantan", "Kalimantan", "Kalimantan", "Kalimantan", "加里曼丹", "カリマンタン"],
-    "Timor Ocidental":    ["West Timor", "Timor Occidental", "Timor occidental", "Westtimor", "西帝汶", "西ティモール"],
-    "Papua":              ["Western New Guinea", "Nueva Guinea Occidental", "Nouvelle-Guinée occidentale", "Westneuguinea", "西新几内亚", "ニューギニア島西部"],
-    "Trácia Oriental":    ["East Thrace", "Tracia Oriental", "Thrace orientale", "Ostthrakien", "东色雷斯", "東トラキア"],
+    "Cabinda":            ["Cabinda", "Cabinda", "Cabinda", "Cabinda", "卡宾达", "カビンダ", "كابيندا"],
+    "Nakhchivan":         ["Nakhchivan", "Najicheván", "Nakhitchevan", "Nachitschewan", "纳希切万", "ナヒチェヴァン", "نخجوان"],
+    "Ilha Hans":          ["Hans Island", "Isla Hans", "Île Hans", "Hans-Insel", "汉斯岛", "ハンス島", "جزيرة هانز"],
+    "Ceuta e Melilla":    ["Ceuta and Melilla", "Ceuta y Melilla", "Ceuta et Melilla", "Ceuta und Melilla", "休达和梅利利亚", "セウタとメリリャ", "سبتة ومليلية"],
+    "Guiana Francesa":    ["French Guiana", "Guayana Francesa", "Guyane", "Französisch-Guayana", "法属圭亚那", "フランス領ギアナ", "غويانا الفرنسية"],
+    "Saint-Martin":       ["Saint Martin", "San Martín", "Saint-Martin", "Saint-Martin", "法属圣马丁", "サン・マルタン", "سان مارتن"],
+    "Sint Maarten":       ["Sint Maarten", "Sint Maarten", "Sint Maarten", "Sint Maarten", "荷属圣马丁", "シント・マールテン", "سينت مارتن"],
+    "Dhekelia":           ["Dhekelia", "Dhekelia", "Dhekelia", "Dekelia", "德凯利亚", "デケリア", "ديكيليا"],
+    "Gibraltar":          ["Gibraltar", "Gibraltar", "Gibraltar", "Gibraltar", "直布罗陀", "ジブラルタル", "جبل طارق"],
+    "Dubrovnik":          ["Dubrovnik", "Dubrovnik", "Dubrovnik", "Dubrovnik", "杜布罗夫尼克", "ドゥブロヴニク", "دوبروفنيك"],
+    "Gaza":               ["Gaza", "Gaza", "Gaza", "Gaza", "加沙", "ガザ", "غزة"],
+    "Kaliningrado":       ["Kaliningrad", "Kaliningrado", "Kaliningrad", "Kaliningrad", "加里宁格勒", "カリーニングラード", "كالينينغراد"],
+    "Alasca":             ["Alaska", "Alaska", "Alaska", "Alaska", "阿拉斯加", "アラスカ", "ألاسكا"],
+    "Groenlândia":        ["Greenland", "Groenlandia", "Groenland", "Grönland", "格陵兰", "グリーンランド", "غرينلاند"],
+    "Irlanda do Norte":   ["Northern Ireland", "Irlanda del Norte", "Irlande du Nord", "Nordirland", "北爱尔兰", "北アイルランド", "أيرلندا الشمالية"],
+    "Malásia Peninsular": ["Peninsular Malaysia", "Malasia Peninsular", "Malaisie péninsulaire", "Westmalaysia", "马来西亚半岛", "マレー半島部", "ماليزيا البرية"],
+    "Kalimantan":         ["Kalimantan", "Kalimantan", "Kalimantan", "Kalimantan", "加里曼丹", "カリマンタン", "كاليمانتان"],
+    "Timor Ocidental":    ["West Timor", "Timor Occidental", "Timor occidental", "Westtimor", "西帝汶", "西ティモール", "تيمور الغربية"],
+    "Papua":              ["Western New Guinea", "Nueva Guinea Occidental", "Nouvelle-Guinée occidentale", "Westneuguinea", "西新几内亚", "ニューギニア島西部", "غينيا الجديدة الغربية"],
+    "Trácia Oriental":    ["East Thrace", "Tracia Oriental", "Thrace orientale", "Ostthrakien", "东色雷斯", "東トラキア", "تراقيا الشرقية"],
 }
 LUGARES = {k: dict(zip(IDIOMAS, [k] + v)) for k, v in LUGARES.items()}
 # islands split between two countries; their name is written across the border
 ILHAS_NOMES = {"Ilha Hans": LUGARES["Ilha Hans"],
-               "Ilha de São Martinho": dict(zip(IDIOMAS, ["São Martinho", "Saint Martin", "San Martín", "Saint-Martin", "St. Martin", "圣马丁岛", "セント・マーチン島"]))}
+               "Ilha de São Martinho": dict(zip(IDIOMAS, ["São Martinho", "Saint Martin", "San Martín", "Saint-Martin", "St. Martin", "圣马丁岛", "セント・マーチン島", "جزيرة سان مارتن"]))}
 
-NOBREAK = set("e do da dos de del der die und and et y the of du la des les".split())
+NOBREAK = set("e do da dos de del der die und and et y the of du la des les و في من".split())
 # Characters that may not start a line in Chinese or Japanese
 KINSOKU = set("ーァィゥェォッャュョヮ・）、。ンー々")
 
@@ -209,7 +212,7 @@ _T = {
     "vizn": ["{n} vizinhos: {l}.", "{n} neighbours: {l}.", "{n} vecinos: {l}.", "{n} voisins : {l}.", "{n} Nachbarn: {l}.", "{n}个邻国：{l}。", "隣国{n}か国：{l}。"],
     "peca": ["Peça: {p}. ", "Part: {p}. ", "Parte: {p}. ", "Partie : {p}. ", "Teil: {p}. ", "部分：{p}。", "部分：{p}。"],
     "sep": [", ", ", ", ", ", ", ", ", ", "、", "、"],
-    "par": ["{a} ({b})"] * 5 + ["{a}（{b}）"] * 2,
+    "par": ["{a} ({b})"] * 5 + ["{a}（{b}）"] * 2 + ["{a} ({b})"],
     "asia": ["Ásia", "Asia", "Asia", "Asie", "Asien", "亚洲", "アジア"],
     "europa": ["Europa", "Europe", "Europa", "Europe", "Europa", "欧洲", "ヨーロッパ"],
     "africa": ["África", "Africa", "África", "Afrique", "Afrika", "非洲", "アフリカ"],
@@ -249,5 +252,9 @@ _T = {
                      "布局基于 Tom Comerford 的 The Topologist's Map of the World（2020），经重绘和修正。边界数据：mledoze/countries（ODbL）。有争议的边界：Esri Vector Basemaps（2024）。普通地图：Natural Earth。",
                      "配置は Tom Comerford「The Topologist's Map of the World」（2020年）に基づき、描き直して修正しました。国境データ：mledoze/countries（ODbL）。係争中の国境：Esri Vector Basemaps（2024年）。通常の地図：Natural Earth。"],
 }
+_AR = {'titulo': 'خريطة طوبولوجية للعالم', 'intro': 'المهم فقط من يجاور من. الحجم والشكل والمسافة لا تعني شيئًا. مرِّر المؤشر فوق دولة لترى موقعها في الخريطة الأخرى، وانقر لتثبيت الاختيار.', 'controles': 'الإعدادات', 'mostrar': 'إظهار الإعدادات', 'ocultar': 'إخفاء الإعدادات', 'poster': 'تنزيل الملصق (A0)', 'poster_pdf': 'حفظ PDF', 'poster_dica': 'في نافذة الطباعة اختر «حفظ بتنسيق PDF» والهوامش «بلا». يتبع الملصق الشكل والألوان واللغة المختارة في الخريطة.', 'voltar': 'العودة إلى الخريطة', 'erro': 'وجدت خطأ؟', 'metodo': 'المنهجية', 'idioma': 'اللغة', 'formato': 'الشكل', 'cores': 'الألوان', 'buscar': 'ابحث عن دولة', 'f_diagonais': 'مربع بأقطار', 'f_quadrado': 'مربع', 'f_losango': 'معيَّن', 'f_retangulo': 'مستطيل', 'f_circulo': 'دائرة', 'f_circulo_mares': 'دائرة مع البحار والمحيطات', 'f_mares': 'مع البحار والمحيطات', 'ilhas_mares': 'يحيط المحيط الهادئ بكل ما عداه. تقع كل جزيرة داخل بحرها، ولا يُوصَل أي جزء من دولة عبر الماء. حدود البحار مأخوذة من Natural Earth، مع ضم البحار الصغيرة إلى الكبيرة.', 'costa': 'الساحل: {l}.', 'mar_p': '{n} دول ساحلية: {l}.', 'mar_0': 'لا توجد دولة ساحلية.', 'mar_m': 'يتصل بـ: {l}.', 'p_atlas': 'أطلس', 'p_papel': 'ورق', 'p_noite': 'ليل', 'p_pastel': 'باستيل', 'p_modernista': 'حداثي', 'p_contraste': 'تباين', 'p_cinza': 'رمادي', 'p_areia': 'رمل', 'p_vinho': 'نبيذي', 'p_outono': 'خريف', 'comum': 'خريطة العالم المعتادة', 'projecao': 'الإسقاط', 'pj_equalearth': 'Equal Earth', 'pj_winkel': 'فينكل تريبل', 'pj_robinson': 'روبنسون', 'pj_goode': 'غود المتجانس', 'pj_dymaxion': 'ديماكسيون (فولر)', 'pj_imago': 'إيماغو (على غرار AuthaGraph)', 'pn_equalearth': 'المساحات بنسبها الحقيقية؛ شجعت الجمعية العامة للأمم المتحدة على استخدامه في سبتمبر 2026.', 'pn_winkel': 'حل وسط بين المساحات والزوايا والمسافات؛ معتمد لدى ناشيونال جيوغرافيك منذ 1998.', 'pn_robinson': 'حل وسط رُسم بالعين (1963): لا المساحات ولا الزوايا دقيقة، لكن الأشكال مألوفة.', 'pn_goode': 'مساحات دقيقة؛ تُقطع المحيطات كي تقل تشوهات القارات.', 'pn_dymaxion': 'الكرة الأرضية مفرودة على عشريني الوجوه (باكمينستر فولر): القارات شبه كاملة، والشمال ليس في الأعلى.', 'pn_imago': 'نسخة مفتوحة (كونيمونه، 2017) من AuthaGraph لهاجيمي ناروكاوا: رباعي سطوح مفرود في مستطيل.', 'nenhum': 'لم تُختر أي دولة.', 'sem': 'لا حدود برية.', 'viz1': 'جار واحد: {l}.', 'vizn': '{n} جيران: {l}.', 'peca': 'الجزء: {p}. ', 'sep': '، ', 'asia': 'آسيا', 'europa': 'أوروبا', 'africa': 'أفريقيا', 'americas': 'الأمريكتان', 'oceania': 'أوقيانوسيا', 'fora': 'خارج قائمة الأمم المتحدة', 'caspio': 'بحر قزوين', 'regras': 'تشمل الخريطة الدول الأعضاء في الأمم المتحدة وعددها 193، والفاتيكان وفلسطين (دولتان مراقبتان)، إضافة إلى كوسوفو وتايوان والصحراء الغربية. تظهر أرض الصومال داخل الصومال. الأقاليم المنفصلة عن دولتها تُرسم جزءًا مستقلًا حين تنشئ حدودًا لم تكن لتوجد بدونها، مثل غويانا الفرنسية وكالينينغراد. الجسور والأنفاق لا تُحسب حدودًا.', 'ilhas': 'مواقع الجزر على الحافة تقريبية فقط.', 'dados': 'بعض البيانات', 'continentes': 'القارات', 'sem_dado': 'لا بيانات', 't_disputa': 'حدود متنازع عليها', 't_ponte': 'جسر أو نفق بين دولتين', 't_canal': 'قناة بين بحرين', 'cred_proprio': "رسم أصلي محسوب من شبكة الحدود. الحدود: mledoze/countries (ODbL). الحدود المتنازع عليها: Esri Vector Basemaps (2024). المواقع الأولية والخريطة المعتادة: Natural Earth. الفكرة الأصلية: The Topologist's Map of the World لتوم كومرفورد (2020).", 'cred_circulo': "التوزيع مأخوذ من The Topologist's Map of the World لتوم كومرفورد (2020)، أُعيد رسمه وصُحِّح. الحدود: mledoze/countries (ODbL). الحدود المتنازع عليها: Esri Vector Basemaps (2024). الخريطة المعتادة: Natural Earth."}
+for _k, _v in _AR.items():
+    if len(_T[_k]) < len(IDIOMAS):
+        _T[_k].append(_v)
 assert all(len(v) == len(IDIOMAS) for v in _T.values()), [k for k, v in _T.items() if len(v) != len(IDIOMAS)]
 TEXTOS = {l: {k: v[i] for k, v in _T.items()} for i, l in enumerate(IDIOMAS)}

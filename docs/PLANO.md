@@ -154,7 +154,7 @@ Segundo mapa de referência: Fernando Gómez (u/fergomar, r/MapPorn), em `refere
 ## 4f. Mares e oceanos como peças
 Experiência: 24 mares e oceanos com nome. O mapa passa a mostrar também quem tem costa em qual mar (236 pares de país e mar) e quais mares se tocam (35).
 
-1. `mares.py`: quais áreas da Natural Earth formam cada mar, tamanho de cada peça e nomes em 7 idiomas.
+1. `mares.py`: quais áreas da Natural Earth formam cada mar, tamanho de cada peça e nomes em 8 idiomas.
 2. `13_base_mares.py`: geografia real em projeção centrada no leste da Europa. O Pacífico fica do lado oposto do globo e por isso vira o anel em volta de tudo. Gera a grade com os 625 contatos entre peças.
 3. `08 mares`, `10_prepara mares` e `10_diagonais.js`: mesmo motor das outras versões.
 4. `14_desenha_mares.py`: põe cada ilha dentro do seu mar, perto da posição relativa real, e as do Pacífico no lado direito do anel. Audita peça por peça contra a grade.
@@ -205,7 +205,7 @@ Fonte: tabela "Esri Vector Basemaps Disputed Boundaries with IDs" (documento de 
 A saída da Bolívia para o mar não está na tabela da Esri (é reivindicação de território, não de traçado). Entrou na tabela "E se a escolha fosse outra?": com um corredor até o Pacífico, a Bolívia ganharia costa no Pacífico nas versões com mares.
 
 ## 4f5. Alguns dados (mapa coroplético)
-Na barra lateral, antes de Metodologia, o seletor "Alguns dados" pinta os países por um dado, nos dois mapas, com legenda e fonte. `scripts/21_dados_tema.py` grava `dados/processados/dados_tema.json` (classes, cores e textos nas 7 línguas). Temas: IDH (PNUD via Our World in Data, faixas do PNUD), casamento entre pessoas do mesmo sexo (OWID), mão de direção (lista da Wikipédia "Left- and right-hand traffic") e língua oficial (mledoze; com mais de uma, vale a primeira de inglês, espanhol, árabe, francês, português, russo). CSVs do OWID em `dados/brutos/dados_tema/`. O tema vai no endereço (`dado=idh`). Guardados em `legacy/dados_tema/temas_guardados.py`: direitos LGBT+ (índice de Velasco; saiu por ficar parecido demais com o de casamento) e a ideia do século da independência (classes demais para a paleta). O pôster ainda usa as cores dos continentes.
+Na barra lateral, antes de Metodologia, o seletor "Alguns dados" pinta os países por um dado, nos dois mapas, com legenda e fonte. `scripts/21_dados_tema.py` grava `dados/processados/dados_tema.json` (classes, cores e textos nas 8 línguas). Temas: IDH (PNUD via Our World in Data, faixas do PNUD com a mais alta dividida em 0,900, senão Peru e Noruega ficariam iguais), casamento entre pessoas do mesmo sexo (OWID), mão de direção (lista da Wikipédia "Left- and right-hand traffic") e língua oficial (mledoze; com mais de uma, vale a primeira de inglês, espanhol, árabe, francês, português, russo). CSVs do OWID em `dados/brutos/dados_tema/`. O tema vai no endereço (`dado=idh`). Guardados em `legacy/dados_tema/temas_guardados.py`: direitos LGBT+ (índice de Velasco; saiu por ficar parecido demais com o de casamento) e a ideia do século da independência (classes demais para a paleta). O pôster ainda usa as cores dos continentes.
 
 ## 4g. Pôsteres
 Quatro pôsteres A0 em retrato (84,1 x 118,9 cm), em `poster/`: quadrado com diagonais (Modernista), círculo (Papel), com mares (Modernista) e círculo com mares (Modernista). O mapa topológico ocupa a maior parte, com todos os nomes por extenso: os pedaços separados só viram código abaixo de 3 unidades, não de 9. Ao lado, título, mapa comum (Goode), legenda, regras e créditos. Embaixo, a metodologia inteira com seus esquemas, em colunas e letra pequena (cerca de 6 pt), para ler de perto; a escala é a maior que faz caber.
@@ -242,9 +242,2154 @@ mapa_topologico.html  resultado: página única, com todas as versões
 topo_mundo*.svg     resultado: mapa topológico (círculo, quadrado, losango, retângulo, diagonais, mares)
 mapa_ligado*.html   resultado: cada um ligado ao mapa comum
 docs/               este plano e as anotações originais
-metodologia.html    resultado: regras e casos, em 7 idiomas
+metodologia.html    resultado: regras e casos, em 8 idiomas (o árabe da direita para a esquerda)
 referencias/        imagens, PDF do Reddit, SVG de teste (fica fora do GitHub)
 dados/brutos/       bases originais, sem edição
 dados/processados/  países, fronteiras e geometria gerada
 scripts/            01 a 14, nomes e regras (paises.py, mares.py), modelos das páginas
 ```
+
+### Árabe
+
+Oitava língua (`ar`), escrita da direita para a esquerda: página do mapa (`dir` muda com a língua), metodologia (`<article dir="rtl">`, setas espelhadas, números dos diagramas com `unicode-bidi:plaintext`) e pôster (metodologia ancorada à direita). Nomes dos países do mledoze (`ara`) com ajustes em `AJUSTES["ar"]`; mares em `mares.py`; textos da metodologia em `textos_metodologia.json`; links de disputas da Wikipédia em árabe. Golfo Pérsico como "الخليج الفارسي" (nome da ONU). Tradução feita sem revisão de falante nativo.
+TeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip54
+\LTright=\skip55
+\LTpre=\skip56
+\LTpost=\skip57
+\LTchunksize=\count311
+\LTcapwidth=\dimen169
+\LT@head=\box55
+\LT@firsthead=\box56
+\LT@foot=\box57
+\LT@lastfoot=\box58
+\LT@gbox=\box59
+\LT@cols=\count312
+\LT@rows=\count313
+\c@LT@tables=\count314
+\c@LT@chunks=\count315
+\LT@p@ftn=\toks24
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen170
+\lightrulewidth=\dimen171
+\cmidrulewidth=\dimen172
+\belowrulesep=\dimen173
+\belowbottomsep=\dimen174
+\aboverulesep=\dimen175
+\abovetopsep=\dimen176
+\cmidrulesep=\dimen177
+\cmidrulekern=\dimen178
+\defaultaddspace=\dimen179
+\@cmidla=\count316
+\@cmidlb=\count317
+\@aboverulesep=\dimen180
+\@belowrulesep=\dimen181
+\@thisruleclass=\count318
+\@lastruleclass=\count319
+\@thisrulewidth=\dimen182
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen183
+\ar@mcellbox=\box60
+\extrarowheight=\dimen184
+\NC@list=\toks25
+\extratabsurround=\skip58
+\backup@length=\skip59
+\ar@cellbox=\box61
+)
+\c@none=\count320
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count321
+\calc@Bcount=\count322
+\calc@Adimen=\dimen185
+\calc@Bdimen=\dimen186
+\calc@Askip=\skip60
+\calc@Bskip=\skip61
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count323
+\calc@Cskip=\skip62
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count324
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/mdwtools/footnote.sty
+Package: footnote 1997/01/28 1.13 Save footnotes around boxes
+\fn@notes=\box62
+\fn@width=\dimen187
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 106.
+)
+\Gin@req@height=\dimen188
+\Gin@req@width=\dimen189
+)
+\pandoc@box=\box63
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2025/12/11 v25.17 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
+\babel@savecnt=\count325
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2068.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2070.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2072.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2073.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2074.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2076.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2101.
+\U@D=\dimen190
+\l@unhyphenated=\language4
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/babel/xebabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count326
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/babel/locale/pt/babel-brazilian.tex)
+Package babel Info: Importing font and identification data for brazilian
+(babel)             from babel-pt-BR.ini. Reported on input line 4320.
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/babel-portuges/brazilian.ldf
+Language: portuges 2021/07/09 v1.2t Portuguese support from the babel system
+Package babel Info: Hyphen rules for 'brazilian' set to \l@portuguese
+(babel)             (\language3). Reported on input line 111.
+)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count327
+\float@exts=\toks26
+\float@box=\box64
+\@float@everytoks=\toks27
+\@floatcapt=\box65
+)
+\@float@every@quadro=\toks28
+\c@quadro=\count328
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen191
+\captionmargin=\dimen192
+\caption@leftmargin=\dimen193
+\caption@rightmargin=\dimen194
+\caption@width=\dimen195
+\caption@indent=\dimen196
+\caption@parindent=\dimen197
+\caption@hangindent=\dimen198
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count329
+\c@continuedfloat=\count330
+Package caption Info: float package is loaded.
+Package caption Info: longtable package is loaded.
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+))
+\@float@every@codelisting=\toks29
+\c@codelisting=\count331
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count332
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count333
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2024/10/29 v1.0k Color table columns (DPC)
+\everycr=\toks30
+\minrowclearance=\skip63
+\rownum=\count334
+)
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.8053698929585497.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.8053698929585497.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Bold scale = 0.7895218640013231.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Bold scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Italic scale = 0.8053698929585497.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Italic scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-BoldItalic scale = 0.7895218640013231.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-BoldItalic scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenSans(0)' created for font 'OpenSans'
+(fontspec)             with options
+(fontspec)             [Scale=MatchLowercase,Ligatures=TeX,Scale=1,Path=P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/,Extension=.ttf,Ligatures=TeX,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[1]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Regular.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Bold.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[1]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Italic.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[1]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-BoldItalic.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 12.0pt on input line 184.
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.9999976239411689.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.9999976239411689.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Bold scale = 0.9803197201109681.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Italic scale = 0.9999976239411689.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-BoldItalic scale = 0.9803197201109681.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenSans(1)' created for font 'OpenSans'
+(fontspec)             with options
+(fontspec)             [Scale=MatchLowercase,Path=P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/,Extension=.ttf,Ligatures=TeX,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.9999976239411689]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Regular.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.9803197201109681]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Bold.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[0.9999976239411689]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Italic.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[0.9803197201109681]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-BoldItalic.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
+(Font)                  OT1/lmr/m/n --> TU/OpenSans(1)/m/n on input line 184.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/lmr/m/it --> TU/OpenSans(1)/m/it on input line 184.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/lmr/bx/n --> TU/OpenSans(1)/b/n on input line 184.
+
+Package fontspec Info: 
+(fontspec)             OpenSans-SemiBold scale = 0.9909560753935085.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-SemiBold scale = 0.9909560753935085.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Bold scale = 0.9803197201109681.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenSans-SemiBold(0)' created for font
+(fontspec)             'OpenSans-SemiBold' with options
+(fontspec)             [Scale=MatchLowercase,Path=P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/,Extension=.ttf,Ligatures=TeX,BoldFont=OpenSans-Bold].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.9909560753935085]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-SemiBold.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.9803197201109681]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Bold.ttf]/OT:script=latn;language=dflt;mapping=tex-text;"
+
+\financefundo=\count335
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2025/11/28 version 6.9.0 text color boxes
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks31
+\pgfutil@tempdima=\dimen199
+\pgfutil@tempdimb=\dimen256
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box66
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks32
+\pgfkeys@temptoks=\toks33
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks34
+))
+\pgf@x=\dimen257
+\pgf@y=\dimen258
+\pgf@xa=\dimen259
+\pgf@ya=\dimen260
+\pgf@xb=\dimen261
+\pgf@yb=\dimen262
+\pgf@xc=\dimen263
+\pgf@yc=\dimen264
+\pgf@xd=\dimen265
+\pgf@yd=\dimen266
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count336
+\c@pgf@countb=\count337
+\c@pgf@countc=\count338
+\c@pgf@countd=\count339
+\t@pgf@toka=\toks35
+\t@pgf@tokb=\toks36
+\t@pgf@tokc=\toks37
+\pgf@sys@id@count=\count340
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-xetex.def
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-xetex.def
+File: pgfsys-xetex.def 2025-08-29 v3.1.11a (3.1.11a)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def
+File: pgfsys-dvipdfmx.def 2025-08-29 v3.1.11a (3.1.11a)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)
+\pgfsys@objnum=\count341
+))) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count342
+\pgfsyssoftpath@bigbuffer@items=\count343
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen267
+\pgfmath@count=\count344
+\pgfmath@box=\box67
+\pgfmath@toks=\toks38
+\pgfmath@stack@operand=\toks39
+\pgfmath@stack@operation=\toks40
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count345
+)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen268
+\pgf@picmaxx=\dimen269
+\pgf@picminy=\dimen270
+\pgf@picmaxy=\dimen271
+\pgf@pathminx=\dimen272
+\pgf@pathmaxx=\dimen273
+\pgf@pathminy=\dimen274
+\pgf@pathmaxy=\dimen275
+\pgf@xx=\dimen276
+\pgf@xy=\dimen277
+\pgf@yx=\dimen278
+\pgf@yy=\dimen279
+\pgf@zx=\dimen280
+\pgf@zy=\dimen281
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen282
+\pgf@path@lasty=\dimen283
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen284
+\pgf@shorten@start@additional=\dimen285
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box68
+\pgf@hbox=\box69
+\pgf@layerbox@main=\box70
+\pgf@picture@serial@count=\count346
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen286
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen287
+\pgf@pt@y=\dimen288
+\pgf@pt@temp=\dimen289
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen290
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen291
+\pgf@sys@shading@range@num=\count347
+\pgf@shadingcount=\count348
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box71
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box72
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen292
+\pgf@nodesepend=\dimen293
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/math/pgfmath.sty (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen294
+\pgffor@skip=\dimen295
+\pgffor@stack=\toks41
+\pgffor@toks=\toks42
+)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count349
+\pgfplotmarksize=\dimen296
+)
+\tikz@lastx=\dimen297
+\tikz@lasty=\dimen298
+\tikz@lastxsaved=\dimen299
+\tikz@lastysaved=\dimen300
+\tikz@lastmovetox=\dimen301
+\tikz@lastmovetoy=\dimen302
+\tikzleveldistance=\dimen303
+\tikzsiblingdistance=\dimen304
+\tikz@figbox=\box73
+\tikz@figbox@bg=\box74
+\tikz@tempbox=\box75
+\tikz@tempbox@bg=\box76
+\tikztreelevel=\count350
+\tikznumberofchildren=\count351
+\tikznumberofcurrentchild=\count352
+\tikz@fig@count=\count353
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count354
+\pgfmatrixcurrentcolumn=\count355
+\pgf@matrix@numberofcolumns=\count356
+)
+\tikz@expandcount=\count357
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks43
+\verbatim@line=\toks44
+\verbatim@in@stream=\read4
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box77
+\tcb@upperbox=\box78
+\tcb@lowerbox=\box79
+\tcb@phantombox=\box80
+\c@tcbbreakpart=\count358
+\c@tcblayer=\count359
+\c@tcolorbox@number=\count360
+\l__tcobox_tmpa_box=\box81
+\l__tcobox_tmpa_dim=\dimen305
+\tcb@temp=\box82
+\tcb@temp=\box83
+\tcb@temp=\box84
+\tcb@temp=\box85
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.9.0'
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tikzfill/tikzfill.image.sty
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tikzfill/tikzfill-common.sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.code.tex
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
+\l__tikzfill_img_box=\box86
+)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.9.0'
+)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.9.0'
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pdfcol/pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdfcol Info: Interface disabled because of missing PDF mode of pdfTeX.
+)
+Package pdfcol Info: pdfTeX's color stacks are not available.
+\tcb@testbox=\box87
+\tcb@totalupperbox=\box88
+\tcb@totallowerbox=\box89
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/bookmark/bookmark.sty
+Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode not found.
+)) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count361
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen306
+\Hy@linkcounter=\count362
+\Hy@pagecounter=\count363
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count364
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+)
+Package hyperref Info: Option `unicode' set `true' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count365
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip19
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen307
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count366
+\Field@Width=\dimen308
+\Fld@charsize=\dimen309
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count367
+\c@Item=\count368
+\c@Hfootnote=\count369
+)
+Package hyperref Info: Driver (autodetected): hxetex.
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/hyperref/hxetex.def
+File: hxetex.def 2025-07-12 v7.01o Hyperref driver for XeTeX
+\pdfm@box=\box90
+\c@Hy@AnnotLevel=\count370
+\HyField@AnnotCount=\count371
+\Fld@listcount=\count372
+\c@bookmark@seq@number=\count373
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip64
+) (c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/bookmark/bkm-dvipdfm.def
+File: bkm-dvipdfm.def 2023-12-10 v1.31 bookmark driver for dvipdfm (HO)
+\BKM@id=\count374
+))
+Package hyperref Info: Option `colorlinks' set `true' on input line 306.
+(./RELATORIO_JornadaPequenosNegocios_v3.aux
+Package babel Info: 'brazilian' activates 'portuges' shorthands.
+(babel)             Reported on input line 7.
+)
+\openout1 = `RELATORIO_JornadaPequenosNegocios_v3.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 319.
+LaTeX Font Info:    ... okay on input line 319.
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+*geometry* verbose mode - [ preamble ] result:
+* driver: xetex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(85.35826pt, 455.24411pt, 56.9055pt)
+* v-part:(T,H,B)=(85.35826pt, 702.78308pt, 56.9055pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=455.24411pt
+* \textheight=702.78308pt
+* \oddsidemargin=13.08827pt
+* \evensidemargin=13.08827pt
+* \topmargin=-11.91173pt
+* \headheight=0.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=28.45274pt
+* \marginparwidth=35.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/lmss/m/n --> TU/lmss/m/n on input line 319.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/lmss/bx/n --> TU/lmss/b/n on input line 319.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 319.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/b/n on input line 319.
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'latinmodern-math.otf(0)' created for font
+(fontspec)             'latinmodern-math.otf' with options
+(fontspec)             [Scale=MatchLowercase,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,BoldFont={latinmodern-math.otf}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[1.241658873059097]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1.241658873059097]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(0)/m/n' will be
+(Font)              scaled to size 14.89984pt on input line 319.
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'latinmodern-math.otf(1)' created for font
+(fontspec)             'latinmodern-math.otf' with options
+(fontspec)             [Scale=MatchLowercase,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=10.2-},{Size=7.2-10.2,Font=latinmodern-math.otf,Style=MathScript},{Size=-7.2,Font=latinmodern-math.otf,Style=MathScriptScript}},BoldFont={latinmodern-math.otf}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <10.2->s*[1.241658873059097]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<7.2-10.2>s*[1.241658873059097]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-7.2>s*[1.241658873059097]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1.241658873059097]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 14.89984pt on input line 319.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 319.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/lmr/m/n --> TU/latinmodern-math.otf(1)/m/n on input line 319.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 319.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/lmr/bx/n --> TU/latinmodern-math.otf(1)/b/n on input line 319.
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241783038946403.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241783038946403.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241783038946403.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241783038946403.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241783038946403.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'latinmodern-math.otf(2)' created for font
+(fontspec)             'latinmodern-math.otf' with options
+(fontspec)             [Scale=MatchLowercase,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=10.2-},{Size=7.2-10.2,Font=latinmodern-math.otf,Style=MathScript},{Size=-7.2,Font=latinmodern-math.otf,Style=MathScriptScript}},BoldFont={latinmodern-math.otf},ScaleAgain=1.0001,FontAdjustment={\fontdimen
+(fontspec)             8\font =10.08719pt\relax \fontdimen 9\font
+(fontspec)             =5.87054pt\relax \fontdimen 10\font =6.61552pt\relax
+(fontspec)             \fontdimen 11\font =10.2213pt\relax \fontdimen 12\font
+(fontspec)             =5.14044pt\relax \fontdimen 13\font =5.40865pt\relax
+(fontspec)             \fontdimen 14\font =5.40865pt\relax \fontdimen 15\font
+(fontspec)             =4.30606pt\relax \fontdimen 16\font =3.68027pt\relax
+(fontspec)             \fontdimen 17\font =3.68027pt\relax \fontdimen 18\font
+(fontspec)             =3.72496pt\relax \fontdimen 19\font =2.97997pt\relax
+(fontspec)             \fontdimen 22\font =3.72496pt\relax \fontdimen 20\font
+(fontspec)             =0pt\relax \fontdimen 21\font =0pt\relax }].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <10.2->s*[1.241783038946403]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<7.2-10.2>s*[1.241783038946403]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-7.2>s*[1.241783038946403]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1.241783038946403]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+
+LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
+(Font)              `symbols' in the math version `normal' on input line 319.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/lmsy/m/n --> TU/latinmodern-math.otf(2)/m/n on input line 319.
+LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
+(Font)              `symbols' in the math version `bold' on input line 319.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/lmsy/b/n --> TU/latinmodern-math.otf(2)/b/n on input line 319.
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241534707171791.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241534707171791.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241534707171791.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241534707171791.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241658873059097.
+
+
+Package fontspec Info: 
+(fontspec)             latinmodern-math scale = 1.241534707171791.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'latinmodern-math.otf(3)' created for font
+(fontspec)             'latinmodern-math.otf' with options
+(fontspec)             [Scale=MatchLowercase,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=10.2-},{Size=7.2-10.2,Font=latinmodern-math.otf,Style=MathScript},{Size=-7.2,Font=latinmodern-math.otf,Style=MathScriptScript}},BoldFont={latinmodern-math.otf},ScaleAgain=0.9999,FontAdjustment={\fontdimen
+(fontspec)             8\font =0.596pt\relax \fontdimen 9\font
+(fontspec)             =2.97997pt\relax \fontdimen 10\font =2.48827pt\relax
+(fontspec)             \fontdimen 11\font =1.65388pt\relax \fontdimen 12\font
+(fontspec)             =8.93991pt\relax \fontdimen 13\font =0pt\relax }].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <10.2->s*[1.241534707171791]"[latinmodern-math.otf]/OT:script=math;language=dflt;"<7.2-10.2>s*[1.241534707171791]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=0;"<-7.2>s*[1.241534707171791]"[latinmodern-math.otf]/OT:script=math;language=dflt;+ssty=1;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1.241534707171791]"[latinmodern-math.otf]/OT:script=math;language=dflt;"
+
+LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
+(Font)              `largesymbols' in the math version `normal' on input line 319.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/m/n on input line 319.
+LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
+(Font)              `largesymbols' in the math version `bold' on input line 319.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/b/n on input line 319.
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: hyperref package is loaded.
+Package caption Info: End \AtBeginDocument code.
+Package hyperref Info: Link coloring ON on input line 319.
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/capa_fundo.png Graphic file (type bmp)
+<P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/capa_fundo.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_branco.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_branco.pdf>
+LaTeX Font Info:    Font shape `TU/OpenSans-SemiBold(0)/m/n' will be
+(Font)              scaled to size 11.89142pt on input line 324.
+LaTeX Font Info:    Font shape `TU/OpenSans-SemiBold(0)/b/n' will be
+(Font)              scaled to size 11.7638pt on input line 324.
+LaTeX Font Info:    Font shape `TU/OpenSans-SemiBold(0)/b/n' will be
+(Font)              scaled to size 22.54727pt on input line 324.
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/it' will be
+(Font)              scaled to size 12.0pt on input line 324.
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/it' will be
+(Font)              scaled to size 11.0pt on input line 324.
+[1
+
+]
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/b/n' will be
+(Font)              scaled to size 12.0pt on input line 336.
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/canto_padrao.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/canto_padrao.pdf>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 7.5pt on input line 365.
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Bold scale = 0.9803183500359645.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Bold scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Italic scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Italic scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-BoldItalic scale = 0.9803183500359645.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-BoldItalic scale = 1.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'OpenSans(2)' created for font 'OpenSans'
+(fontspec)             with options
+(fontspec)             [Scale=MatchLowercase,Ligatures=TeX,Scale=1,Path=P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/,Extension=.ttf,Ligatures=TeX,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,LetterSpace=18].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[1]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Regular.ttf]/OT:script=latn;language=dflt;letterspace=18;mapping=tex-text;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[1]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Bold.ttf]/OT:script=latn;language=dflt;letterspace=18;mapping=tex-text;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->s*[1]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-Italic.ttf]/OT:script=latn;language=dflt;letterspace=18;mapping=tex-text;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->s*[1]"[P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fontes/OpenSans-BoldItalic.ttf]/OT:script=latn;language=dflt;letterspace=18;mapping=tex-text;"
+
+LaTeX Font Info:    Font shape `TU/OpenSans(2)/m/n' will be
+(Font)              scaled to size 7.5pt on input line 365.
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 10.0pt on input line 365.
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/b/n' will be
+(Font)              scaled to size 10.0pt on input line 365.
+[2
+
+]
+LaTeX Font Info:    Font shape `TU/OpenSans-SemiBold(0)/b/n' will be
+(Font)              scaled to size 27.44885pt on input line 367.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 10.42987pt on input line 369.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 7.44992pt on input line 369.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 369.
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 14.9013pt on input line 369.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 10.4309pt on input line 369.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 7.45065pt on input line 369.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 14.89838pt on input line 369.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 10.42885pt on input line 369.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 7.44919pt on input line 369.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 369.
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 369.
+(c:/Users/arthur/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+Overfull \hbox (0.6186pt too wide) in paragraph at lines 369--382
+[][] 
+ []
+
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png Graphic file (type bmp)
+<P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[3
+
+]
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 10.95pt on input line 387.
+(./RELATORIO_JornadaPequenosNegocios_v3.toc
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/b/n' will be
+(Font)              scaled to size 10.95pt on input line 2.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 13.5961pt on input line 2.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 9.93323pt on input line 2.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 13.59743pt on input line 2.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 9.9342pt on input line 2.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 13.59476pt on input line 2.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 9.93225pt on input line 2.
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png Graphic file (type bmp)
+<P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[4
+
+])
+\tf@toc=\write4
+\openout4 = `RELATORIO_JornadaPequenosNegocios_v3.toc'.
+
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png Graphic file (type bmp)
+<P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[5] (./RELATORIO_JornadaPequenosNegocios_v3.lof)
+\tf@lof=\write5
+\openout5 = `RELATORIO_JornadaPequenosNegocios_v3.lof'.
+
+(./RELATORIO_JornadaPequenosNegocios_v3.loq)
+\tf@loq=\write6
+\openout6 = `RELATORIO_JornadaPequenosNegocios_v3.loq'.
+
+(./RELATORIO_JornadaPequenosNegocios_v3.lot
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png Graphic file (type bmp)
+<P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[6
+
+])
+\tf@lot=\write7
+\openout7 = `RELATORIO_JornadaPequenosNegocios_v3.lot'.
+
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png Graphic file (type bmp)
+<P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_sumario.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[7]
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 16.0pt on input line 402.
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/b/n' will be
+(Font)              scaled to size 16.0pt on input line 402.
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[8
+
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[9
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[10]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[11
+
+]
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 9.0pt on input line 591.
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[12]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[13
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[14]
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 13.0pt on input line 760.
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/b/n' will be
+(Font)              scaled to size 13.0pt on input line 760.
+Package hyperref Info: bookmark level for unknown quadro defaults to 0 on input line 771.
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[15
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[16]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[17]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[18]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[19]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[20]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[21]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[22]
+Overfull \hbox (18.16144pt too wide) in paragraph at lines 1417--1418
+ []\TU/OpenSans(0)/b/n/10 Fundamento 
+ []
+
+
+Overfull \hbox (3.32632pt too wide) in paragraph at lines 1419--1420
+ []\TU/OpenSans(0)/b/n/10 Instrumento 
+ []
+
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[23]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[24]
+LaTeX Font Info:    Font shape `TU/OpenSans(1)/m/n' will be
+(Font)              scaled to size 12.0pt on input line 1543.
+LaTeX Font Info:    Font shape `TU/OpenSans(1)/m/n' will be
+(Font)              scaled to size 8.4pt on input line 1543.
+LaTeX Font Info:    Font shape `TU/OpenSans(1)/m/n' will be
+(Font)              scaled to size 6.0pt on input line 1543.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 12.41653pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 8.69157pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
+(Font)              scaled to size 6.20827pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/OpenSans(1)/m/n' will be
+(Font)              scaled to size 10.0pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/OpenSans(1)/m/n' will be
+(Font)              scaled to size 7.0pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/OpenSans(1)/m/n' will be
+(Font)              scaled to size 5.0pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 12.41776pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 8.69243pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 6.20888pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 12.41531pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 8.69072pt on input line 1570.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 6.20766pt on input line 1570.
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[25
+
+]
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 8.4pt on input line 1608.
+LaTeX Font Info:    Font shape `TU/OpenSans(0)/m/n' will be
+(Font)              scaled to size 6.0pt on input line 1608.
+
+Overfull \hbox (6.25406pt too wide) in paragraph at lines 1607--1613
+[]\TU/OpenSans(1)/m/n/12 Na primeira hipótese, $[][]$ é a mediana de $[][][][] []$
+ []
+
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[26]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[27]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[28]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[29]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[30]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[31]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[32]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[33]
+File: ./IMG/EMP_hist_geral.png Graphic file (type bmp)
+<./IMG/EMP_hist_geral.png>
+File: ./IMG/EMP_hist_setor_simples.png Graphic file (type bmp)
+<./IMG/EMP_hist_setor_simples.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[34
+
+]
+File: ./IMG/EMP_hist_porte.png Graphic file (type bmp)
+<./IMG/EMP_hist_porte.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[35]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[36]
+File: ./IMG/EMP_fig_total.png Graphic file (type bmp)
+<./IMG/EMP_fig_total.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[37
+
+]
+File: ./IMG/EMP_fig_porte.png Graphic file (type bmp)
+<./IMG/EMP_fig_porte.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[38]
+Overfull \hbox (0.10852pt too wide) in alignment at lines 2594--2614
+ [] [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (0.10852pt too wide) in alignment at lines 2614--2632
+ [] [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (0.10852pt too wide) in alignment at lines 2632--2634
+ [] [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (0.10852pt too wide) in alignment at lines 2634--2653
+ [] [] [] [] [] [] [] 
+ []
+
+File: ./IMG/EMP_fig_faixa_impacto.png Graphic file (type bmp)
+<./IMG/EMP_fig_faixa_impacto.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[39]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[40]
+File: ./IMG/EMP_fig_simples.png Graphic file (type bmp)
+<./IMG/EMP_fig_simples.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[41]
+File: ./IMG/EMP_fig_porte_simples.png Graphic file (type bmp)
+<./IMG/EMP_fig_porte_simples.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[42]
+File: ./IMG/EMP_fig_secao.png Graphic file (type bmp)
+<./IMG/EMP_fig_secao.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[43]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[44]
+File: ./IMG/EMP_fig_heat_secao_porte.png Graphic file (type bmp)
+<./IMG/EMP_fig_heat_secao_porte.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[45]
+File: ./IMG/EMP_bolhas_renda_impacto.png Graphic file (type bmp)
+<./IMG/EMP_bolhas_renda_impacto.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[46]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[47]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[48]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[49]
+File: ./IMG/EMP_fig_encargos_porte.png Graphic file (type bmp)
+<./IMG/EMP_fig_encargos_porte.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[50]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[51]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[52]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[53
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[54]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[55]
+File: ./IMG/EMP_fig_cenarios.png Graphic file (type bmp)
+<./IMG/EMP_fig_cenarios.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[56]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[57]
+File: ./IMG/EMP_fig_cenarios_composicao.png Graphic file (type bmp)
+<./IMG/EMP_fig_cenarios_composicao.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[58]
+File: ./IMG/EMP_fig_cenarios_horas.png Graphic file (type bmp)
+<./IMG/EMP_fig_cenarios_horas.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[59]
+File: ./IMG/EMP_fig_cenarios_sensibilidade.png Graphic file (type bmp)
+<./IMG/EMP_fig_cenarios_sensibilidade.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[60]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[61]
+File: ./IMG/EMP_fig_cobertura.png Graphic file (type bmp)
+<./IMG/EMP_fig_cobertura.png>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[62]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[63]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[64]
+Overfull \hbox (28.03568pt too wide) in paragraph at lines 5280--5281
+[][][][][][][][] [][][][][][][][] [][][][][][][][] [][][][][][][][] [][][][][][][][] [][][][][][][][] [][][][][][][][] [][][][][][][][] [][][][][][][][]
+ []
+
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[65]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[66]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[67
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[68]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_referencias.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_referencias.pdf>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[69
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_referencias.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_referencias.pdf>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[70]
+Overfull \hbox (221.25113pt too wide) in paragraph at lines 5539--5541
+[][][][][][][][] [][][][][][][][] [][][][][][][][][][][][][][][] 
+ []
+
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_referencias.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/fundo_referencias.pdf>
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[71]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[72
+
+]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[73]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[74]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[75]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[76]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[77]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[78]
+ignored error: Infinite glue shrinkage found in box being split
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[79
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[80]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/logos_cinza.pdf>
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 0.99999619831129.
+
+
+Package fontspec Info: 
+(fontspec)             OpenSans-Regular scale = 1.
+
+[81
+
+]
+File: P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/contracapa.pdf Graphic file (type pdf)
+<use P:/Desktop/MercadoTrabalho/6X1/RelatorioEmpresas/_extensions/finance/assets/contracapa.pdf>
+[82
+
+] (./RELATORIO_JornadaPequenosNegocios_v3.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-11-14>
+ ***********
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 34397 strings out of 470179
+ 720211 string characters out of 5476423
+ 1500500 words of memory out of 5000000
+ 62425 multiletter control sequences out of 15000+600000
+ 636310 words of font info for 132 fonts, out of 8000000 for 9000
+ 16 hyphenation exceptions out of 8191
+ 98i,10n,128p,3594b,710s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on RELATORIO_JornadaPequenosNegocios_v3.pdf (82 pages).

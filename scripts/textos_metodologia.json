@@ -6,7 +6,8 @@
 "fr": "Retour à la carte",
 "de": "Zurück zur Karte",
 "zh": "返回地图",
-"ja": "地図に戻る"
+"ja": "地図に戻る",
+"ar": "العودة إلى الخريطة"
 },
 {
 "pt": "Como decidimos quem encosta em quem",
@@ -15,7 +16,8 @@
 "fr": "Comment nous avons décidé qui touche qui",
 "de": "Wie wir entschieden haben, wer wen berührt",
 "zh": "我们如何判断谁与谁相接",
-"ja": "どの国どうしが接しているかの決め方"
+"ja": "どの国どうしが接しているかの決め方",
+"ar": "كيف قررنا من يلامس من"
 },
 {
 "pt": "O mapa topológico guarda uma coisa só: quais países fazem fronteira. Parece simples, até aparecerem pedaços de país longe do país, países dentro de países e lugares que dois governos dizem ser seus. Esta página mostra cada escolha.",
@@ -24,7 +26,8 @@
 "fr": "La carte topologique ne garde qu’une chose : quels pays ont une frontière commune. Cela paraît simple, jusqu’à ce qu’apparaissent des morceaux de pays loin du pays, des pays à l’intérieur d’autres pays et des lieux que deux gouvernements disent être à eux. Cette page montre chaque choix.",
 "de": "Die topologische Karte bewahrt nur eines: welche Länder aneinander grenzen. Das klingt einfach, bis Landesteile fern vom Land auftauchen, Länder innerhalb von Ländern und Orte, die zwei Regierungen für sich beanspruchen. Diese Seite zeigt jede Entscheidung.",
 "zh": "拓扑地图只保留一件事：哪些国家彼此接壤。听起来很简单，直到遇到远离本土的领土、位于别国内部的国家，以及两个政府都声称拥有的地方。本页说明每一项选择。",
-"ja": "トポロジカルマップが残すのは、どの国どうしが国境を接しているかという一点だけです。簡単そうに見えますが、本国から離れた領土、別の国の中にある国、二つの政府がともに自国のものとする場所が出てきます。このページでは、その一つ一つの判断を示します。"
+"ja": "トポロジカルマップが残すのは、どの国どうしが国境を接しているかという一点だけです。簡単そうに見えますが、本国から離れた領土、別の国の中にある国、二つの政府がともに自国のものとする場所が出てきます。このページでは、その一つ一つの判断を示します。",
+"ar": "تحتفظ الخريطة الطوبولوجية بشيء واحد فقط: أي الدول تتقاسم حدودًا. يبدو ذلك بسيطًا إلى أن نصادف أجزاءً من دولة بعيدة عنها، ودولًا داخل دول، وأماكن تعدّها حكومتان ملكًا لها. تعرض هذه الصفحة كل خيار اتخذناه."
 },
 {
 "pt": "Seções",
@@ -33,7 +36,8 @@
 "fr": "Sections",
 "de": "Abschnitte",
 "zh": "章节",
-"ja": "目次"
+"ja": "目次",
+"ar": "الأقسام"
 },
 {
 "pt": "O que o mapa guarda",
@@ -42,7 +46,8 @@
 "fr": "Ce que garde la carte",
 "de": "Was die Karte bewahrt",
 "zh": "地图保留了什么",
-"ja": "地図が残すもの"
+"ja": "地図が残すもの",
+"ar": "ما تحتفظ به الخريطة"
 },
 {
 "pt": "Quem entra",
@@ -51,7 +56,8 @@
 "fr": "Qui y figure",
 "de": "Wer dabei ist",
 "zh": "收录哪些国家",
-"ja": "載せる国"
+"ja": "載せる国",
+"ar": "من يدخل الخريطة"
 },
 {
 "pt": "Pedaços separados",
@@ -60,7 +66,8 @@
 "fr": "Morceaux détachés",
 "de": "Getrennte Teile",
 "zh": "分离的领土",
-"ja": "離れた領土"
+"ja": "離れた領土",
+"ar": "الأجزاء المنفصلة"
 },
 {
 "pt": "Países dentro de países",
@@ -69,7 +76,8 @@
 "fr": "Des pays dans des pays",
 "de": "Länder in Ländern",
 "zh": "国中之国",
-"ja": "国の中の国"
+"ja": "国の中の国",
+"ar": "دول داخل دول"
 },
 {
 "pt": "Disputas",
@@ -78,7 +86,8 @@
 "fr": "Litiges",
 "de": "Streitfälle",
 "zh": "争议",
-"ja": "争いのある地域"
+"ja": "争いのある地域",
+"ar": "النزاعات"
 },
 {
 "pt": "Água",
@@ -87,7 +96,8 @@
 "fr": "Eau",
 "de": "Wasser",
 "zh": "水域",
-"ja": "水域"
+"ja": "水域",
+"ar": "الماء"
 },
 {
 "pt": "O que conta como encostar",
@@ -96,7 +106,8 @@
 "fr": "Ce qui compte comme contact",
 "de": "Was als Berührung zählt",
 "zh": "怎样才算相接",
-"ja": "接しているとみなす条件"
+"ja": "接しているとみなす条件",
+"ar": "ما الذي يُعدّ تلامسًا"
 },
 {
 "pt": "O que ficou de fora",
@@ -105,7 +116,8 @@
 "fr": "Ce qui a été écarté",
 "de": "Was wir weggelassen haben",
 "zh": "没有收录的内容",
-"ja": "載せなかったもの"
+"ja": "載せなかったもの",
+"ar": "ما الذي بقي خارجها"
 },
 {
 "pt": "Conferência",
@@ -114,7 +126,8 @@
 "fr": "Vérification",
 "de": "Prüfung",
 "zh": "核对",
-"ja": "確認"
+"ja": "確認",
+"ar": "التحقق"
 },
 {
 "pt": "Desenho",
@@ -123,7 +136,8 @@
 "fr": "Dessin",
 "de": "Zeichnung",
 "zh": "绘制",
-"ja": "描画"
+"ja": "描画",
+"ar": "الرسم"
 },
 {
 "pt": "Outros mapas",
@@ -132,7 +146,8 @@
 "fr": "Autres cartes",
 "de": "Andere Karten",
 "zh": "其他地图",
-"ja": "ほかの地図"
+"ja": "ほかの地図",
+"ar": "خرائط أخرى"
 },
 {
 "pt": "Limites",
@@ -141,7 +156,8 @@
 "fr": "Limites",
 "de": "Grenzen der Methode",
 "zh": "局限",
-"ja": "限界"
+"ja": "限界",
+"ar": "الحدود والقيود"
 },
 {
 "pt": "Primeiro o mundo vira uma rede: cada país é um ponto, cada fronteira é uma linha. Depois a rede ganha um desenho novo, livre da geografia.",
@@ -150,7 +166,8 @@
 "fr": "D’abord, le monde devient un réseau : chaque pays est un point, chaque frontière est une ligne. Puis le réseau reçoit un nouveau dessin, affranchi de la géographie.",
 "de": "Zuerst wird die Welt zu einem Netz: Jedes Land ist ein Punkt, jede Grenze eine Linie. Dann wird das Netz neu gezeichnet, unabhängig von der Geografie.",
 "zh": "首先把世界变成一个网络：每个国家是一个点，每条边界是一条线。然后抛开地理位置，重新画出这个网络。",
-"ja": "まず世界をネットワークに置き換えます。国は点、国境は線です。次に、地理から離れてネットワークを新しく描き直します。"
+"ja": "まず世界をネットワークに置き換えます。国は点、国境は線です。次に、地理から離れてネットワークを新しく描き直します。",
+"ar": "أولًا يصبح العالم شبكة: كل دولة نقطة، وكل حدود خط. ثم تُرسم الشبكة من جديد، متحررة من الجغرافيا."
 },
 {
 "pt": "Continua igual",
@@ -159,7 +176,8 @@
 "fr": "Reste identique",
 "de": "Bleibt gleich",
 "zh": "保持不变",
-"ja": "変わらないもの"
+"ja": "変わらないもの",
+"ar": "يبقى كما هو"
 },
 {
 "pt": "Quem faz fronteira com quem. Quem tem litoral e quem não tem. Quem está dentro de quem.",
@@ -168,7 +186,8 @@
 "fr": "Qui est voisin de qui. Qui a un littoral et qui n’en a pas. Qui se trouve à l’intérieur de qui.",
 "de": "Wer an wen grenzt. Wer eine Küste hat und wer nicht. Wer in wem liegt.",
 "zh": "谁与谁接壤。谁有海岸，谁没有。谁在谁的内部。",
-"ja": "どの国どうしが接しているか。海岸があるかないか。どの国がどの国の中にあるか。"
+"ja": "どの国どうしが接しているか。海岸があるかないか。どの国がどの国の中にあるか。",
+"ar": "من يجاور من. من له ساحل ومن ليس له. من يقع داخل من."
 },
 {
 "pt": "Some",
@@ -177,7 +196,8 @@
 "fr": "Disparaît",
 "de": "Verschwindet",
 "zh": "不再保留",
-"ja": "なくなるもの"
+"ja": "なくなるもの",
+"ar": "يختفي"
 },
 {
 "pt": "Tamanho, forma, distância e comprimento das fronteiras. O Brasil pode ficar menor que o Uruguai.",
@@ -186,7 +206,8 @@
 "fr": "Taille, forme, distance et longueur des frontières. Le Brésil peut être plus petit que l’Uruguay.",
 "de": "Größe, Form, Entfernung und Länge der Grenzen. Brasilien kann kleiner sein als Uruguay.",
 "zh": "大小、形状、距离和边界长度。巴西可能比乌拉圭还小。",
-"ja": "大きさ、形、距離、国境の長さ。ブラジルがウルグアイより小さくなることもあります。"
+"ja": "大きさ、形、距離、国境の長さ。ブラジルがウルグアイより小さくなることもあります。",
+"ar": "الحجم والشكل والمسافة وطول الحدود. قد تصبح البرازيل أصغر من الأوروغواي."
 },
 {
 "pt": "Fica só parecido",
@@ -195,7 +216,8 @@
 "fr": "Reste seulement ressemblant",
 "de": "Bleibt nur ähnlich",
 "zh": "只是大致相似",
-"ja": "だいたい似ているもの"
+"ja": "だいたい似ているもの",
+"ar": "يبقى على وجه التقريب"
 },
 {
 "pt": "A posição. Os continentes ficam em blocos, mas o norte nem sempre está em cima. As ilhas da borda seguem uma ordem aproximada.",
@@ -204,7 +226,8 @@
 "fr": "La position. Les continents forment des blocs, mais le nord n’est pas toujours en haut. Les îles du pourtour suivent un ordre approximatif.",
 "de": "Die Lage. Die Kontinente bleiben als Blöcke zusammen, aber Norden ist nicht immer oben. Die Inseln am Rand folgen einer ungefähren Reihenfolge.",
 "zh": "位置。各大洲仍聚在一起，但上方不一定是北。边缘的岛屿只按大致顺序排列。",
-"ja": "位置です。大陸ごとにまとまっていますが、上が北とは限りません。外周の島々はおおよその順に並べています。"
+"ja": "位置です。大陸ごとにまとまっていますが、上が北とは限りません。外周の島々はおおよその順に並べています。",
+"ar": "الموقع. تبقى القارات كتلًا متماسكة، لكن الشمال ليس دائمًا في الأعلى. والجزر حول الحافة تتبع ترتيبًا تقريبيًا."
 },
 {
 "pt": "O ponto de partida é a lista da ONU: 193 membros e 2 observadores. Entram também três territórios fora da lista, com hachura. Juntos somam 198 países, desenhados em 212 peças.",
@@ -213,7 +236,8 @@
 "fr": "Le point de départ est la liste de l’ONU : 193 membres et 2 observateurs. Trois territoires hors liste y figurent aussi, avec des hachures. Cela fait 198 pays, dessinés en 212 pièces.",
 "de": "Ausgangspunkt ist die UN-Liste: 193 Mitglieder und 2 Beobachter. Dazu kommen drei Gebiete außerhalb der Liste, schraffiert. Zusammen sind das 198 Länder, gezeichnet in 212 Teilen.",
 "zh": "出发点是联合国名单：193个会员国和2个观察员国。另外收录三个不在名单上的地区，并加上斜线。合计198个国家，画成212块。",
-"ja": "出発点は国連のリストで、加盟国193とオブザーバー2です。リスト外の3地域も斜線を付けて載せています。合わせて198か国を、212の部分に分けて描いています。"
+"ja": "出発点は国連のリストで、加盟国193とオブザーバー2です。リスト外の3地域も斜線を付けて載せています。合わせて198か国を、212の部分に分けて描いています。",
+"ar": "نقطة الانطلاق هي قائمة الأمم المتحدة: 193 دولة عضوًا ودولتان مراقبتان. وتدخل أيضًا ثلاثة أقاليم من خارج القائمة، مظللة بخطوط مائلة. يصبح المجموع 198 دولة، مرسومة في 212 قطعة."
 },
 {
 "pt": "países e territórios",
@@ -222,7 +246,8 @@
 "fr": "pays et territoires",
 "de": "Länder und Gebiete",
 "zh": "个国家和地区",
-"ja": "の国と地域"
+"ja": "の国と地域",
+"ar": "دول وأقاليم"
 },
 {
 "pt": "peças desenhadas",
@@ -231,7 +256,8 @@
 "fr": "pièces dessinées",
 "de": "gezeichnete Teile",
 "zh": "块图形",
-"ja": "の部分"
+"ja": "の部分",
+"ar": "قطعة مرسومة"
 },
 {
 "pt": "fronteiras",
@@ -240,7 +266,8 @@
 "fr": "frontières",
 "de": "Grenzen",
 "zh": "条边界",
-"ja": "の国境"
+"ja": "の国境",
+"ar": "حدود"
 },
 {
 "pt": "193 membros da ONU",
@@ -249,7 +276,8 @@
 "fr": "193 membres de l’ONU",
 "de": "193 UN-Mitglieder",
 "zh": "193个联合国会员国",
-"ja": "国連加盟193か国"
+"ja": "国連加盟193か国",
+"ar": "193 دولة عضوًا في الأمم المتحدة"
 },
 {
 "pt": "2 observadores: Vaticano e Palestina",
@@ -258,7 +286,8 @@
 "fr": "2 observateurs : le Vatican et la Palestine",
 "de": "2 Beobachter: Vatikanstadt und Palästina",
 "zh": "2个观察员国：梵蒂冈和巴勒斯坦",
-"ja": "オブザーバー2：バチカンとパレスチナ"
+"ja": "オブザーバー2：バチカンとパレスチナ",
+"ar": "دولتان مراقبتان: الفاتيكان وفلسطين"
 },
 {
 "pt": "3 fora da lista: Kosovo, Taiwan e Saara Ocidental",
@@ -267,7 +296,8 @@
 "fr": "3 hors liste : le Kosovo, Taïwan et le Sahara occidental",
 "de": "3 außerhalb der Liste: Kosovo, Taiwan und Westsahara",
 "zh": "3个不在名单上：科索沃、台湾和西撒哈拉",
-"ja": "リスト外の3：コソボ、台湾、西サハラ"
+"ja": "リスト外の3：コソボ、台湾、西サハラ",
+"ar": "3 من خارج القائمة: كوسوفو وتايوان والصحراء الغربية"
 },
 {
 "pt": "52 territórios da base que não viram país",
@@ -276,7 +306,8 @@
 "fr": "52 territoires de la base qui ne deviennent pas des pays",
 "de": "52 Gebiete der Quelle, die kein eigenes Land werden",
 "zh": "数据中没有单独列为国家的52个地区",
-"ja": "元データにあるが国として扱わない52地域"
+"ja": "元データにあるが国として扱わない52地域",
+"ar": "52 إقليمًا في المصدر لا تصبح دولًا"
 },
 {
 "pt": "Dos 52, quatro aparecem como peça do país a que pertencem, porque criam fronteira: Guiana Francesa, Gibraltar, Saint-Martin e Sint Maarten. Os outros 48, como Porto Rico, Bermudas, Hong Kong e Antártida, não aparecem.",
@@ -285,7 +316,8 @@
 "fr": "Sur les 52, quatre apparaissent comme pièce du pays auquel ils appartiennent, car ils créent une frontière : la Guyane, Gibraltar, Saint-Martin et Sint Maarten. Les 48 autres, comme Porto Rico, les Bermudes, Hong Kong et l’Antarctique, n’apparaissent pas.",
 "de": "Vier der 52 erscheinen als Teil des Landes, zu dem sie gehören, weil durch sie eine Grenze entsteht: Französisch-Guayana, Gibraltar, Saint-Martin und Sint Maarten. Die übrigen 48, etwa Puerto Rico, Bermuda, Hongkong und die Antarktis, erscheinen nicht.",
 "zh": "在这52个地区中，有四个因为带来边界而作为所属国家的一块出现：法属圭亚那、直布罗陀、法属圣马丁和荷属圣马丁。其余48个，如波多黎各、百慕大、香港和南极洲，没有画出。",
-"ja": "52地域のうち四つは、国境を生むため、属する国の一部として描いています。フランス領ギアナ、ジブラルタル、サン・マルタン、シント・マールテンです。プエルトリコ、バミューダ、香港、南極など残りの48は載せていません。"
+"ja": "52地域のうち四つは、国境を生むため、属する国の一部として描いています。フランス領ギアナ、ジブラルタル、サン・マルタン、シント・マールテンです。プエルトリコ、バミューダ、香港、南極など残りの48は載せていません。",
+"ar": "من بين الـ52، تظهر أربعة أقاليم قطعةً من الدولة التي تتبعها لأنها تنشئ حدودًا: غويانا الفرنسية وجبل طارق وسان مارتن وسينت مارتن. أما الـ48 الباقية، مثل بورتوريكو وبرمودا وهونغ كونغ والقارة القطبية الجنوبية، فلا تظهر."
 },
 {
 "pt": "Pedaços separados do país",
@@ -294,7 +326,8 @@
 "fr": "Les morceaux détachés de leur pays",
 "de": "Vom Land getrennte Teile",
 "zh": "与本国分离的领土",
-"ja": "本国から離れた領土"
+"ja": "本国から離れた領土",
+"ar": "أجزاء منفصلة عن دولتها"
 },
 {
 "pt": "Um exclave é um pedaço de país que só se alcança por terra passando por outro país. Há também pedaços separados pelo mar. Desenhar todos encheria o mapa de retalhos, então cada um passa por três perguntas. Se a resposta for não, vale a seguinte.",
@@ -303,7 +336,8 @@
 "fr": "Une exclave est un morceau de pays que l’on n’atteint par voie terrestre qu’en traversant un autre pays. D’autres morceaux sont séparés par la mer. Les dessiner tous couvrirait la carte de fragments ; chacun passe donc par trois questions. Si la réponse est non, on passe à la suivante.",
 "de": "Eine Exklave ist ein Landesteil, den man auf dem Landweg nur durch ein anderes Land erreicht. Andere Teile trennt das Meer. Alle zu zeichnen würde die Karte mit Flicken füllen, deshalb durchläuft jeder Teil drei Fragen. Lautet die Antwort nein, gilt die nächste.",
 "zh": "飞地是指从陆路只能经过别国才能到达的领土。还有一些领土被海洋隔开。全部画出会让地图布满碎片，因此每一处都要经过三个问题。如果回答是“否”，就进入下一个问题。",
-"ja": "飛地とは、陸路では別の国を通らないと行けない領土です。海で隔てられた領土もあります。すべて描くと地図が断片だらけになるため、それぞれを三つの問いにかけます。答えが「いいえ」なら次の問いに進みます。"
+"ja": "飛地とは、陸路では別の国を通らないと行けない領土です。海で隔てられた領土もあります。すべて描くと地図が断片だらけになるため、それぞれを三つの問いにかけます。答えが「いいえ」なら次の問いに進みます。",
+"ar": "الجيب الخارجي جزء من دولة لا يمكن الوصول إليه برًّا إلا عبر دولة أخرى. وهناك أجزاء أخرى يفصلها البحر. لو رُسمت كلها لامتلأت الخريطة بالقصاصات، لذا يمر كل جزء بثلاثة أسئلة. إن كان الجواب «لا»، ننتقل إلى السؤال التالي."
 },
 {
 "pt": "O país faria as mesmas fronteiras sem esse pedaço?",
@@ -312,7 +346,8 @@
 "fr": "Le pays aurait-il les mêmes frontières sans ce morceau ?",
 "de": "Hätte das Land ohne diesen Teil dieselben Grenzen?",
 "zh": "没有这块领土，该国的边界还一样吗？",
-"ja": "その領土がなくても、国境を接する相手は同じか。"
+"ja": "その領土がなくても、国境を接する相手は同じか。",
+"ar": "هل تبقى حدود الدولة كما هي من دون هذا الجزء؟"
 },
 {
 "pt": "Sim",
@@ -321,7 +356,8 @@
 "fr": "Oui",
 "de": "Ja",
 "zh": "是",
-"ja": "はい"
+"ja": "はい",
+"ar": "نعم"
 },
 {
 "pt": "Não é desenhado. <small>Alasca, Havaí, Musandam (Omã), Oecusse (Timor-Leste), Baarle (Bélgica), Llívia (Espanha)</small>",
@@ -330,7 +366,8 @@
 "fr": "Il n’est pas dessiné. <small>Alaska, Hawaï, Musandam (Oman), Oecusse (Timor oriental), Baerle (Belgique), Llívia (Espagne)</small>",
 "de": "Er wird nicht gezeichnet. <small>Alaska, Hawaii, Musandam (Oman), Oecusse (Timor-Leste), Baarle (Belgien), Llívia (Spanien)</small>",
 "zh": "不画出。<small>阿拉斯加、夏威夷、穆桑代姆（阿曼）、欧库西（东帝汶）、巴勒（比利时）、利维亚镇（西班牙）</small>",
-"ja": "描きません。<small>アラスカ、ハワイ、ムサンダム（オマーン）、オエクシ（東ティモール）、バールレ（ベルギー）、リビア（スペイン）</small>"
+"ja": "描きません。<small>アラスカ、ハワイ、ムサンダム（オマーン）、オエクシ（東ティモール）、バールレ（ベルギー）、リビア（スペイン）</small>",
+"ar": "لا يُرسم. <small>ألاسكا، هاواي، مسندم (عُمان)، أوكوسي (تيمور الشرقية)، بارله (بلجيكا)، ييفيا (إسبانيا)</small>"
 },
 {
 "pt": "O mar separa, mas um bloco único resolve?",
@@ -339,7 +376,8 @@
 "fr": "La mer le sépare, mais un seul bloc suffit-il ?",
 "de": "Trennt ihn das Meer, aber ein einziger Block genügt?",
 "zh": "虽有海洋相隔，但画成一整块是否可行？",
-"ja": "海で隔てられているが、一つにまとめても問題ないか。"
+"ja": "海で隔てられているが、一つにまとめても問題ないか。",
+"ar": "هل يفصله البحر، لكن كتلة واحدة تكفي؟"
 },
 {
 "pt": "Fica junto, numa peça só. <small>Malásia Oriental, Irlanda do Norte, os arquipélagos da Indonésia e do Japão</small>",
@@ -348,7 +386,8 @@
 "fr": "Il reste attaché, en une seule pièce. <small>Malaisie orientale, Irlande du Nord, archipels de l’Indonésie et du Japon</small>",
 "de": "Er bleibt verbunden, als ein Teil. <small>Ostmalaysia, Nordirland, die Inselgruppen Indonesiens und Japans</small>",
 "zh": "保持相连，画成一块。<small>东马来西亚、北爱尔兰、印度尼西亚和日本的群岛</small>",
-"ja": "つなげて一つの部分にします。<small>東マレーシア、北アイルランド、インドネシアと日本の島々</small>"
+"ja": "つなげて一つの部分にします。<small>東マレーシア、北アイルランド、インドネシアと日本の島々</small>",
+"ar": "يبقى متصلًا، قطعةً واحدة. <small>ماليزيا الشرقية، أيرلندا الشمالية، أرخبيلا إندونيسيا واليابان</small>"
 },
 {
 "pt": "Sem ele, some uma fronteira ou alguém perde o mar?",
@@ -357,7 +396,8 @@
 "fr": "Sans lui, une frontière disparaît-elle ou quelqu’un perd-il la mer ?",
 "de": "Verschwindet ohne ihn eine Grenze oder verliert jemand das Meer?",
 "zh": "没有它，会不会少一条边界，或有国家失去海岸？",
-"ja": "それがないと、国境が消えたり、海岸を失う国が出たりするか。"
+"ja": "それがないと、国境が消えたり、海岸を失う国が出たりするか。",
+"ar": "من دونه، هل تختفي حدود أو يفقد أحدٌ البحر؟"
 },
 {
 "pt": "Vira peça própria, com o nome do país. <small>As 14 peças abaixo</small>",
@@ -366,7 +406,8 @@
 "fr": "Il devient une pièce à part, au nom du pays. <small>Les 14 pièces ci-dessous</small>",
 "de": "Er wird ein eigenes Teil mit dem Namen des Landes. <small>Die 14 Teile unten</small>",
 "zh": "单独成为一块，标注所属国家的名称。<small>下面的14块</small>",
-"ja": "国名を付けた独立の部分にします。<small>下の14の部分</small>"
+"ja": "国名を付けた独立の部分にします。<small>下の14の部分</small>",
+"ar": "يصبح قطعة مستقلة تحمل اسم الدولة. <small>القطع الـ14 أدناه</small>"
 },
 {
 "pt": "As 14 peças extras",
@@ -375,7 +416,8 @@
 "fr": "Les 14 pièces supplémentaires",
 "de": "Die 14 zusätzlichen Teile",
 "zh": "14个额外的图块",
-"ja": "追加した14の部分"
+"ja": "追加した14の部分",
+"ar": "القطع الإضافية الـ14"
 },
 {
 "pt": "Em cada par, o mundo real fica à esquerda e o mapa topológico à direita. O país dono do pedaço está em destaque. As etiquetas mostram as fronteiras que só existem por causa da peça.",
@@ -384,7 +426,8 @@
 "fr": "Dans chaque paire, le monde réel est à gauche et la carte topologique à droite. Le pays auquel appartient le morceau est mis en évidence. Les étiquettes indiquent les frontières qui n’existent que grâce à cette pièce.",
 "de": "In jedem Paar steht links die wirkliche Welt und rechts die topologische Karte. Das Land, zu dem der Teil gehört, ist hervorgehoben. Die Schilder zeigen die Grenzen, die es nur durch diesen Teil gibt.",
 "zh": "每组图中，左边是真实世界，右边是拓扑地图。拥有该领土的国家以醒目颜色标出。标签列出只因这一块才存在的边界。",
-"ja": "それぞれ左が実際の世界、右がトポロジカルマップです。その領土をもつ国を強調しています。ラベルは、その部分があるからこそ存在する国境です。"
+"ja": "それぞれ左が実際の世界、右がトポロジカルマップです。その領土をもつ国を強調しています。ラベルは、その部分があるからこそ存在する国境です。",
+"ar": "في كل زوج، العالم الحقيقي على اليمين والخريطة الطوبولوجية على اليسار. الدولة صاحبة الجزء مُبرزة. وتُظهر البطاقات الحدودَ التي لا توجد إلا بفضل تلك القطعة."
 },
 {
 "pt": "O caso da Malásia",
@@ -393,7 +436,8 @@
 "fr": "Le cas de la Malaisie",
 "de": "Der Fall Malaysia",
 "zh": "马来西亚的情况",
-"ja": "マレーシアの場合"
+"ja": "マレーシアの場合",
+"ar": "حالة ماليزيا"
 },
 {
 "pt": "A regra tem uma exceção assumida. A Malásia toca a Tailândia no continente, e toca a Indonésia e Brunei só na ilha de Bornéu. Como um bloco único mantém as três fronteiras, ela não foi dividida. O resultado curioso é que a Indonésia, Timor-Leste e Papua-Nova Guiné aparecem ligados à Ásia por terra.",
@@ -402,7 +446,8 @@
 "fr": "La règle a une exception assumée. La Malaisie touche la Thaïlande sur le continent, et ne touche l’Indonésie et le Brunei que sur l’île de Bornéo. Comme un seul bloc conserve les trois frontières, elle n’a pas été divisée. Résultat curieux : l’Indonésie, le Timor oriental et la Papouasie-Nouvelle-Guinée semblent reliés à l’Asie par la terre.",
 "de": "Die Regel hat eine bewusste Ausnahme. Malaysia berührt Thailand auf dem Festland, Indonesien und Brunei dagegen nur auf der Insel Borneo. Da ein einziger Block alle drei Grenzen erhält, wurde es nicht geteilt. Das kuriose Ergebnis: Indonesien, Timor-Leste und Papua-Neuguinea wirken auf dem Landweg mit Asien verbunden.",
 "zh": "这条规则有一个明确的例外。马来西亚在大陆上与泰国接壤，而只在婆罗洲岛上与印度尼西亚和文莱接壤。一整块就能保留这三条边界，所以没有拆分。有趣的结果是，印度尼西亚、东帝汶和巴布亚新几内亚看起来与亚洲陆地相连。",
-"ja": "この規則には、承知のうえでの例外が一つあります。マレーシアは大陸でタイと接し、インドネシアとブルネイとはボルネオ島でだけ接しています。一つにまとめても三つの国境を保てるので、分けませんでした。その結果、インドネシア、東ティモール、パプアニューギニアがアジアと陸続きに見えます。"
+"ja": "この規則には、承知のうえでの例外が一つあります。マレーシアは大陸でタイと接し、インドネシアとブルネイとはボルネオ島でだけ接しています。一つにまとめても三つの国境を保てるので、分けませんでした。その結果、インドネシア、東ティモール、パプアニューギニアがアジアと陸続きに見えます。",
+"ar": "للقاعدة استثناء معلن واحد. تلامس ماليزيا تايلاند في البر الرئيسي، ولا تلامس إندونيسيا وبروناي إلا في جزيرة بورنيو. ولأن كتلة واحدة تحفظ الحدود الثلاثة، لم تُقسم. ومن النتائج الطريفة أن إندونيسيا وتيمور الشرقية وبابوا غينيا الجديدة تبدو متصلة بآسيا برًّا."
 },
 {
 "pt": "Três países têm um vizinho só, que os cerca por todos os lados. Eles são desenhados dentro do vizinho, sem encostar em mais nada.",
@@ -411,7 +456,8 @@
 "fr": "Trois pays n’ont qu’un seul voisin, qui les entoure de tous côtés. Ils sont dessinés à l’intérieur de ce voisin, sans rien toucher d’autre.",
 "de": "Drei Länder haben nur einen Nachbarn, der sie auf allen Seiten umgibt. Sie werden innerhalb dieses Nachbarn gezeichnet und berühren sonst nichts.",
 "zh": "有三个国家只有一个邻国，并被它完全包围。它们画在邻国内部，不与其他任何国家相接。",
-"ja": "隣国が一つだけで、その国に完全に囲まれている国が三つあります。隣国の内側に描き、ほかのどこにも接しません。"
+"ja": "隣国が一つだけで、その国に完全に囲まれている国が三つあります。隣国の内側に描き、ほかのどこにも接しません。",
+"ar": "لثلاث دول جار واحد يحيط بها من كل الجهات. تُرسم داخل ذلك الجار، ولا تلامس شيئًا آخر."
 },
 {
 "pt": "Nenhum mapa do mundo é neutro. A regra aqui é seguir a ONU e não decidir caso a caso. Quando um território fora da lista entra, leva hachura. A hachura diz que existe disputa, não quem tem razão.",
@@ -420,7 +466,8 @@
 "fr": "Aucune carte du monde n’est neutre. La règle est ici de suivre l’ONU et de ne pas trancher au cas par cas. Un territoire hors liste qui figure sur la carte est hachuré. Les hachures disent qu’il y a un litige, pas qui a raison.",
 "de": "Keine Weltkarte ist neutral. Die Regel lautet hier: der UNO folgen und nicht von Fall zu Fall entscheiden. Ein Gebiet außerhalb der Liste wird schraffiert. Die Schraffur sagt, dass es einen Streit gibt, nicht, wer recht hat.",
 "zh": "没有哪张世界地图是中立的。这里的规则是以联合国为准，而不是逐案裁定。收录名单以外的地区时，会加上斜线。斜线表示存在争议，并不表示谁对谁错。",
-"ja": "中立な世界地図はありません。ここでは個別に判断せず、国連に従うことを規則としました。リスト外の地域を載せるときは斜線を付けます。斜線は争いがあることを示すもので、どちらが正しいかを示すものではありません。"
+"ja": "中立な世界地図はありません。ここでは個別に判断せず、国連に従うことを規則としました。リスト外の地域を載せるときは斜線を付けます。斜線は争いがあることを示すもので、どちらが正しいかを示すものではありません。",
+"ar": "لا توجد خريطة للعالم محايدة. القاعدة هنا اتباع الأمم المتحدة بدل الحكم في كل حالة على حدة. وحين يدخل إقليم من خارج القائمة يُظلَّل بخطوط مائلة. التظليل يقول إن هناك نزاعًا، لا من المحق فيه."
 },
 {
 "pt": "E se a escolha fosse outra?",
@@ -429,7 +476,8 @@
 "fr": "Et si nous avions choisi autrement ?",
 "de": "Und wenn wir anders gewählt hätten?",
 "zh": "如果做出另一种选择呢？",
-"ja": "別の選び方をしたら"
+"ja": "別の選び方をしたら",
+"ar": "ماذا لو اخترنا غير ذلك؟"
 },
 {
 "pt": "Para um mapa topológico, muitas disputas não mudam nada: a fronteira existe de qualquer jeito, só passa em outro lugar. A última coluna mostra quais fronteiras apareceriam <span class=\"chip mais\">+</span> ou sumiriam <span class=\"chip menos\">−</span>.",
@@ -438,7 +486,8 @@
 "fr": "Pour une carte topologique, beaucoup de litiges ne changent rien : la frontière existe de toute façon, elle passe seulement ailleurs. La dernière colonne montre quelles frontières apparaîtraient <span class=\"chip mais\">+</span> ou disparaîtraient <span class=\"chip menos\">−</span>.",
 "de": "Für eine topologische Karte ändern viele Streitfälle nichts: Die Grenze gibt es so oder so, sie verläuft nur anderswo. Die letzte Spalte zeigt, welche Grenzen hinzukämen <span class=\"chip mais\">+</span> oder wegfielen <span class=\"chip menos\">−</span>.",
 "zh": "对拓扑地图来说，许多争议不会带来任何变化：边界无论如何都存在，只是位置不同。最后一列列出会增加 <span class=\"chip mais\">+</span> 或消失 <span class=\"chip menos\">−</span> 的边界。",
-"ja": "トポロジカルマップでは、多くの争いは何も変えません。国境は場所が変わるだけで、いずれにせよ存在します。最後の列は、増える国境 <span class=\"chip mais\">+</span> と消える国境 <span class=\"chip menos\">−</span> を示します。"
+"ja": "トポロジカルマップでは、多くの争いは何も変えません。国境は場所が変わるだけで、いずれにせよ存在します。最後の列は、増える国境 <span class=\"chip mais\">+</span> と消える国境 <span class=\"chip menos\">−</span> を示します。",
+"ar": "في الخريطة الطوبولوجية، كثير من النزاعات لا يغيّر شيئًا: الحدود موجودة في الحالتين، وكل ما في الأمر أنها تمر في مكان آخر. يبيّن العمود الأخير الحدود التي كانت ستظهر <span class=\"chip mais\">+</span> أو تختفي <span class=\"chip menos\">−</span>."
 },
 {
 "pt": "Caso",
@@ -447,7 +496,8 @@
 "fr": "Cas",
 "de": "Fall",
 "zh": "情况",
-"ja": "事例"
+"ja": "事例",
+"ar": "الحالة"
 },
 {
 "pt": "No nosso mapa",
@@ -456,7 +506,8 @@
 "fr": "Sur notre carte",
 "de": "Auf unserer Karte",
 "zh": "在本图中",
-"ja": "この地図では"
+"ja": "この地図では",
+"ar": "في خريطتنا"
 },
 {
 "pt": "A outra escolha",
@@ -465,7 +516,8 @@
 "fr": "L’autre choix",
 "de": "Die andere Wahl",
 "zh": "另一种选择",
-"ja": "別の選択"
+"ja": "別の選択",
+"ar": "الخيار الآخر"
 },
 {
 "pt": "O que mudaria",
@@ -474,7 +526,8 @@
 "fr": "Ce qui changerait",
 "de": "Was sich ändern würde",
 "zh": "会有什么变化",
-"ja": "変わること"
+"ja": "変わること",
+"ar": "ما الذي سيتغير"
 },
 {
 "pt": "O mar também faz parte da rede: ter ou não ter litoral é tão importante quanto ter um vizinho.",
@@ -483,7 +536,8 @@
 "fr": "La mer fait aussi partie du réseau : avoir ou non un littoral compte autant que d’avoir un voisin.",
 "de": "Auch das Meer gehört zum Netz: Eine Küste zu haben oder nicht ist so wichtig wie ein Nachbar.",
 "zh": "海洋也是网络的一部分：有没有海岸，与有没有邻国同样重要。",
-"ja": "海もネットワークの一部です。海岸があるかどうかは、隣国があるかどうかと同じくらい重要です。"
+"ja": "海もネットワークの一部です。海岸があるかどうかは、隣国があるかどうかと同じくらい重要です。",
+"ar": "البحر أيضًا جزء من الشبكة: أن يكون للدولة ساحل أو لا يكون مهمٌّ بقدر أن يكون لها جار."
 },
 {
 "pt": "A dois países do mar",
@@ -492,7 +546,8 @@
 "fr": "À deux pays de la mer",
 "de": "Zwei Länder vom Meer entfernt",
 "zh": "与海洋隔着两个国家",
-"ja": "海まで二か国"
+"ja": "海まで二か国",
+"ar": "دولتان بعيدتان عن البحر"
 },
 {
 "pt": "Só dois países são duplamente sem litoral: todos os seus vizinhos também não têm mar. Isso só vale porque o Cáspio conta como lago. Se fosse mar, Cazaquistão e Turcomenistão teriam litoral e o Uzbequistão sairia da lista.",
@@ -501,7 +556,8 @@
 "fr": "Seuls deux pays sont doublement enclavés : aucun de leurs voisins n’a d’accès à la mer. Cela ne vaut que parce que la Caspienne compte comme un lac. Si elle était une mer, le Kazakhstan et le Turkménistan auraient un littoral et l’Ouzbékistan quitterait la liste.",
 "de": "Nur zwei Länder sind doppelte Binnenstaaten: Auch keiner ihrer Nachbarn hat eine Küste. Das gilt nur, weil das Kaspische Meer als See zählt. Wäre es ein Meer, hätten Kasachstan und Turkmenistan eine Küste und Usbekistan fiele aus der Liste.",
 "zh": "只有两个国家是双重内陆国：它们的所有邻国也都没有海岸。这一结论的前提是把里海算作湖泊。如果里海算海，哈萨克斯坦和土库曼斯坦就有了海岸，乌兹别克斯坦也就不在此列。",
-"ja": "二重内陸国は二つだけです。隣国のどれにも海岸がありません。これはカスピ海を湖とみなすからです。海とみなせば、カザフスタンとトルクメニスタンに海岸ができ、ウズベキスタンは外れます。"
+"ja": "二重内陸国は二つだけです。隣国のどれにも海岸がありません。これはカスピ海を湖とみなすからです。海とみなせば、カザフスタンとトルクメニスタンに海岸ができ、ウズベキスタンは外れます。",
+"ar": "دولتان فقط حبيستان مرتين: لا يملك أيٌّ من جيرانهما ساحلًا كذلك. ولا يصح هذا إلا لأن بحر قزوين يُعدّ بحيرة. لو كان بحرًا لصار لكازاخستان وتركمانستان ساحل، ولخرجت أوزبكستان من القائمة."
 },
 {
 "pt": "Contam as fronteiras de terra, rio e lago. Duas peças só são vizinhas se dividem uma linha. Um canto não basta.",
@@ -510,7 +566,8 @@
 "fr": "Les frontières terrestres, fluviales et lacustres comptent. Deux pièces ne sont voisines que si elles partagent une ligne. Un coin ne suffit pas.",
 "de": "Grenzen an Land, in Flüssen und in Seen zählen. Zwei Teile sind nur Nachbarn, wenn sie eine Linie teilen. Eine Ecke genügt nicht.",
 "zh": "陆地、河流和湖泊上的边界都算。两块图形只有共用一条线才算相邻，只碰到一个角不算。",
-"ja": "陸、川、湖の国境を数えます。二つの部分は、線を共有するときだけ隣どうしです。角が触れるだけでは足りません。"
+"ja": "陸、川、湖の国境を数えます。二つの部分は、線を共有するときだけ隣どうしです。角が触れるだけでは足りません。",
+"ar": "تُحسب الحدود البرية والنهرية والبحيرية. لا تكون قطعتان متجاورتين إلا إذا تقاسمتا خطًا. الزاوية لا تكفي."
 },
 {
 "pt": "Como conferimos",
@@ -519,7 +576,8 @@
 "fr": "Comment nous avons vérifié",
 "de": "Wie wir geprüft haben",
 "zh": "我们如何核对",
-"ja": "確認の方法"
+"ja": "確認の方法",
+"ar": "كيف تحققنا"
 },
 {
 "pt": "A lista de fronteiras foi montada antes do desenho. Depois, um programa mede cada desenho e compara com a lista. Cada fonte confere a outra.",
@@ -528,7 +586,8 @@
 "fr": "La liste des frontières a été établie avant le dessin. Ensuite, un programme mesure chaque dessin et le compare à la liste. Chaque source contrôle l’autre.",
 "de": "Die Liste der Grenzen stand vor der Zeichnung fest. Danach misst ein Programm jede Zeichnung und vergleicht sie mit der Liste. Jede Quelle prüft die andere.",
 "zh": "边界清单在绘图之前就已确定。之后由程序测量每张图，并与清单比较。各个来源互相核对。",
-"ja": "国境のリストは描画の前に作りました。その後、プログラムが各図を測り、リストと比べます。出典どうしも互いに照合しています。"
+"ja": "国境のリストは描画の前に作りました。その後、プログラムが各図を測り、リストと比べます。出典どうしも互いに照合しています。",
+"ar": "أُعدت قائمة الحدود قبل الرسم. ثم يقيس برنامج كل رسم ويقارنه بالقائمة. كل مصدر يراجع الآخر."
 },
 {
 "pt": "As duas fronteiras que acrescentamos à base são recentes ou pouco conhecidas: Canadá e Dinamarca, na Ilha Hans, dividida em 2022, e Chipre e Reino Unido, na base militar de Dhekelia. O mapa comum foi corrigido em dois pontos para seguir a mesma regra: o Saara Ocidental aparece inteiro e a Crimeia aparece como Ucrânia.",
@@ -537,7 +596,8 @@
 "fr": "Les deux frontières que nous avons ajoutées à la base sont récentes ou peu connues : Canada et Danemark, sur l’île Hans, partagée en 2022, et Chypre et Royaume-Uni, à la base militaire de Dhekelia. La carte ordinaire a été corrigée sur deux points pour suivre la même règle : le Sahara occidental apparaît en entier et la Crimée apparaît comme ukrainienne.",
 "de": "Die zwei Grenzen, die wir der Quelle hinzugefügt haben, sind neu oder wenig bekannt: Kanada und Dänemark auf der 2022 geteilten Hans-Insel sowie Zypern und das Vereinigte Königreich an der Militärbasis Dekelia. Die gewöhnliche Karte wurde an zwei Stellen nach derselben Regel korrigiert: Westsahara erscheint vollständig und die Krim erscheint als Teil der Ukraine.",
 "zh": "我们在数据中补充的两条边界，要么很新，要么鲜为人知：加拿大与丹麦在2022年划分的汉斯岛上的边界，以及塞浦路斯与英国在德凯利亚军事基地的边界。普通地图按同样的规则修正了两处：西撒哈拉完整显示，克里米亚显示为乌克兰领土。",
-"ja": "元データに加えた二つの国境は、新しいか、あまり知られていないものです。2022年に分割されたハンス島でのカナダとデンマークの国境と、デケリア軍事基地でのキプロスとイギリスの国境です。通常の地図も同じ規則に合わせて2か所を直しました。西サハラは全体を示し、クリミアはウクライナとして示しています。"
+"ja": "元データに加えた二つの国境は、新しいか、あまり知られていないものです。2022年に分割されたハンス島でのカナダとデンマークの国境と、デケリア軍事基地でのキプロスとイギリスの国境です。通常の地図も同じ規則に合わせて2か所を直しました。西サハラは全体を示し、クリミアはウクライナとして示しています。",
+"ar": "الحدّان اللذان أضفناهما إلى المصدر حديثان أو قليلا الشهرة: كندا والدنمارك في جزيرة هانز، المقسومة عام 2022، وقبرص والمملكة المتحدة عند قاعدة ديكيليا العسكرية. وصُحّحت الخريطة المعتادة في موضعين لتتبع القاعدة نفسها: تظهر الصحراء الغربية كاملة، ويظهر القرم ضمن أوكرانيا."
 },
 {
 "pt": "Como os desenhos nascem",
@@ -546,7 +606,8 @@
 "fr": "Comment naissent les dessins",
 "de": "Wie die Zeichnungen entstehen",
 "zh": "图形是怎样产生的",
-"ja": "図ができるまで"
+"ja": "図ができるまで",
+"ar": "كيف تُصنع الرسوم"
 },
 {
 "pt": "<b>Rede</b>As 324 fronteiras viram pontos e linhas.",
@@ -555,7 +616,8 @@
 "fr": "<b>Réseau</b>Les 324 frontières deviennent des points et des lignes.",
 "de": "<b>Netz</b>Aus den 324 Grenzen werden Punkte und Linien.",
 "zh": "<b>网络</b>324条边界变成点和线。",
-"ja": "<b>ネットワーク</b>324の国境を点と線に置き換えます。"
+"ja": "<b>ネットワーク</b>324の国境を点と線に置き換えます。",
+"ar": "<b>الشبكة</b>تتحول الحدود الـ324 إلى نقاط وخطوط."
 },
 {
 "pt": "<b>Primeiro desenho</b>A geografia real entra só como chute inicial, para os continentes ficarem juntos.",
@@ -564,7 +626,8 @@
 "fr": "<b>Premier dessin</b>La géographie réelle ne sert que de point de départ, pour garder les continents groupés.",
 "de": "<b>Erste Zeichnung</b>Die wirkliche Geografie dient nur als Ausgangspunkt, damit die Kontinente zusammenbleiben.",
 "zh": "<b>初始图形</b>真实地理只用作起点，让各大洲聚在一起。",
-"ja": "<b>最初の図</b>実際の地理は、大陸がまとまるように最初の配置としてだけ使います。"
+"ja": "<b>最初の図</b>実際の地理は、大陸がまとまるように最初の配置としてだけ使います。",
+"ar": "<b>الرسم الأول</b>لا تُستعمل الجغرافيا الحقيقية إلا تخمينًا أوليًا، لإبقاء القارات متماسكة."
 },
 {
 "pt": "<b>Ajuste</b>O programa move as linhas aos poucos para deixar os países compactos e legíveis. Todo passo que mudaria um vizinho é recusado.",
@@ -573,7 +636,8 @@
 "fr": "<b>Ajustement</b>Le programme déplace peu à peu les lignes pour rendre les pays compacts et lisibles. Tout déplacement qui changerait un voisin est refusé.",
 "de": "<b>Anpassung</b>Das Programm verschiebt die Linien nach und nach, damit die Länder kompakt und lesbar werden. Jeder Schritt, der einen Nachbarn ändern würde, wird abgelehnt.",
 "zh": "<b>调整</b>程序逐步移动线条，使各国图形紧凑、易读。凡是会改变邻国关系的移动都会被拒绝。",
-"ja": "<b>調整</b>国がまとまった読みやすい形になるよう、プログラムが線を少しずつ動かします。隣国が変わる動きはすべて退けます。"
+"ja": "<b>調整</b>国がまとまった読みやすい形になるよう、プログラムが線を少しずつ動かします。隣国が変わる動きはすべて退けます。",
+"ar": "<b>الضبط</b>يحرّك البرنامج الخطوط شيئًا فشيئًا لتصبح الدول متماسكة وسهلة القراءة. وتُرفض كل خطوة قد تغيّر جارًا."
 },
 {
 "pt": "<b>Conferência</b>Fronteiras, litoral e sobreposição são medidos de novo. Só entra o desenho que acerta tudo.",
@@ -582,7 +646,8 @@
 "fr": "<b>Vérification</b>Frontières, littoraux et superpositions sont mesurés de nouveau. Seul un dessin entièrement juste est retenu.",
 "de": "<b>Prüfung</b>Grenzen, Küsten und Überlappungen werden erneut gemessen. Nur eine fehlerfreie Zeichnung wird übernommen.",
 "zh": "<b>核对</b>再次测量边界、海岸和重叠。只有完全正确的图才会被采用。",
-"ja": "<b>確認</b>国境、海岸、重なりを改めて測ります。すべて正しい図だけを採用します。"
+"ja": "<b>確認</b>国境、海岸、重なりを改めて測ります。すべて正しい図だけを採用します。",
+"ar": "<b>المراجعة</b>تُقاس الحدود والسواحل والتداخلات من جديد. ولا يُقبل إلا رسم يصيب في كل شيء."
 },
 {
 "pt": "O quadrado, o retângulo, o quadrado com diagonais e a versão com mares foram calculados assim. O losango é o quadrado girado 45 graus. O círculo é diferente: parte da disposição criada por Tom Comerford, redesenhada e corrigida. O tamanho de cada país ajuda a caber o nome e os vizinhos, e não tem outro significado. O círculo com mares parte da versão com mares: as junções vão para um disco e cada fronteira vira um arco de círculo. Onde dois arcos se cruzariam, eles ficam mais retos.",
@@ -591,7 +656,8 @@
 "fr": "Le carré, le rectangle, le carré avec diagonales et la version avec mers ont été calculés ainsi. Le losange est le carré tourné de 45 degrés. Le cercle est différent : il part de la disposition créée par Tom Comerford, redessinée et corrigée. La taille de chaque pays aide à loger le nom et les voisins, et n’a pas d’autre sens. Le cercle avec mers part de la version avec mers : les jonctions sont portées dans un disque et chaque frontière devient un arc de cercle. Là où deux arcs se croiseraient, ils sont aplatis.",
 "de": "Das Quadrat, das Rechteck, das Quadrat mit Diagonalen und die Fassung mit Meeren wurden so berechnet. Die Raute ist das um 45 Grad gedrehte Quadrat. Der Kreis ist anders: Er geht von der Anordnung Tom Comerfords aus, neu gezeichnet und korrigiert. Die Größe eines Landes schafft Platz für Namen und Nachbarn und hat sonst keine Bedeutung. Der Kreis mit Meeren geht von der Fassung mit Meeren aus: Die Knotenpunkte werden in eine Kreisscheibe übertragen, und jede Grenze wird zu einem Kreisbogen. Wo sich zwei Bögen kreuzen würden, werden sie flacher.",
 "zh": "正方形、长方形、带斜线的正方形和含海洋的版本都是这样计算出来的。菱形是把正方形旋转45度。圆形不同：它以 Tom Comerford 的布局为基础，经过重绘和修正。每个国家的大小只是为了容纳名称和邻国，没有其他含义。含海洋的圆形以含海洋的版本为基础：把交汇点移到圆盘内，每条边界改画成一段圆弧；两段圆弧会相交的地方就把它们拉直一些。",
-"ja": "正方形、長方形、斜線入りの正方形、海入りの版はこの方法で計算しました。ひし形は正方形を45度回したものです。円は別で、Tom Comerford の配置をもとに描き直し、修正しました。国の大きさは名前と隣国を収めるためのもので、それ以外の意味はありません。海入りの円形は海入りの版をもとにしています。接点を円盤の中に移し、それぞれの国境を円弧として描き直しました。二つの弧が交わってしまう所では、弧を平らにしています。"
+"ja": "正方形、長方形、斜線入りの正方形、海入りの版はこの方法で計算しました。ひし形は正方形を45度回したものです。円は別で、Tom Comerford の配置をもとに描き直し、修正しました。国の大きさは名前と隣国を収めるためのもので、それ以外の意味はありません。海入りの円形は海入りの版をもとにしています。接点を円盤の中に移し、それぞれの国境を円弧として描き直しました。二つの弧が交わってしまう所では、弧を平らにしています。",
+"ar": "حُسب المربع والمستطيل والمربع بأقطار والنسخة ذات البحار بهذه الطريقة. المعيَّن هو المربع مُدارًا 45 درجة. أما الدائرة فمختلفة: تنطلق من التوزيع الذي وضعه توم كومرفورد، بعد إعادة رسمه وتصحيحه. حجم كل دولة يساعد على إدخال اسمها وجيرانها، ولا معنى آخر له. وتنطلق الدائرة ذات البحار من النسخة ذات البحار: تُنقل نقاط الالتقاء إلى قرص، وتصبح كل حدود قوسًا دائريًا. وحيث يتقاطع قوسان يُسطَّح كلاهما."
 },
 {
 "pt": "Outros mapas, outras escolhas",
@@ -600,7 +666,8 @@
 "fr": "Autres cartes, autres choix",
 "de": "Andere Karten, andere Entscheidungen",
 "zh": "其他地图，其他选择",
-"ja": "ほかの地図、ほかの選択"
+"ja": "ほかの地図、ほかの選択",
+"ar": "خرائط أخرى، خيارات أخرى"
 },
 {
 "pt": "Dois mapas feitos antes deste ajudaram a testar as regras: o de Tom Comerford (2020) e o de Fernando Gómez, publicado no Reddit por u/fergomar. As escolhas diferentes não são erros.",
@@ -609,7 +676,8 @@
 "fr": "Deux cartes antérieures ont aidé à tester les règles : celle de Tom Comerford (2020) et celle de Fernando Gómez, publiée sur Reddit par u/fergomar. Des choix différents ne sont pas des erreurs.",
 "de": "Zwei frühere Karten halfen, die Regeln zu prüfen: die von Tom Comerford (2020) und die von Fernando Gómez, auf Reddit veröffentlicht von u/fergomar. Andere Entscheidungen sind keine Fehler.",
 "zh": "两张更早的地图帮助我们检验规则：Tom Comerford 的地图（2020年），以及 Fernando Gómez 的地图（由 u/fergomar 发布在 Reddit 上）。不同的选择并不是错误。",
-"ja": "先に作られた二つの地図が、規則を試すのに役立ちました。Tom Comerford の地図（2020年）と、u/fergomar が Reddit に投稿した Fernando Gómez の地図です。選択が違っても、誤りではありません。"
+"ja": "先に作られた二つの地図が、規則を試すのに役立ちました。Tom Comerford の地図（2020年）と、u/fergomar が Reddit に投稿した Fernando Gómez の地図です。選択が違っても、誤りではありません。",
+"ar": "ساعدت خريطتان سابقتان على اختبار القواعد: خريطة توم كومرفورد (2020) وخريطة فرناندو غوميز التي نشرها u/fergomar على Reddit. الخيارات المختلفة ليست أخطاء."
 },
 {
 "pt": "Decisão",
@@ -618,7 +686,8 @@
 "fr": "Décision",
 "de": "Entscheidung",
 "zh": "决定",
-"ja": "判断"
+"ja": "判断",
+"ar": "القرار"
 },
 {
 "pt": "Comerford, versão revisada",
@@ -627,7 +696,8 @@
 "fr": "Comerford, version révisée",
 "de": "Comerford, überarbeitete Fassung",
 "zh": "Comerford 修订版",
-"ja": "Comerford（改訂版）"
+"ja": "Comerford（改訂版）",
+"ar": "كومرفورد، النسخة المنقحة"
 },
 {
 "pt": "Gómez",
@@ -636,7 +706,8 @@
 "fr": "Gómez",
 "de": "Gómez",
 "zh": "Gómez",
-"ja": "Gómez"
+"ja": "Gómez",
+"ar": "غوميز"
 },
 {
 "pt": "Este mapa",
@@ -645,7 +716,8 @@
 "fr": "Cette carte",
 "de": "Diese Karte",
 "zh": "本图",
-"ja": "この地図"
+"ja": "この地図",
+"ar": "هذه الخريطة"
 },
 {
 "pt": "O que os comentários ensinaram",
@@ -654,7 +726,8 @@
 "fr": "Ce que les commentaires nous ont appris",
 "de": "Was uns die Kommentare gelehrt haben",
 "zh": "评论带来的启发",
-"ja": "コメントから学んだこと"
+"ja": "コメントから学んだこと",
+"ar": "ما تعلمناه من التعليقات"
 },
 {
 "pt": "Leitores do mapa de Gómez apontaram problemas fáceis de cometer. Testamos cada um nos nossos desenhos.",
@@ -663,7 +736,8 @@
 "fr": "Des lecteurs de la carte de Gómez ont signalé des problèmes faciles à commettre. Nous avons testé chacun d’eux sur nos dessins.",
 "de": "Leser der Karte von Gómez wiesen auf Probleme hin, die leicht passieren. Wir haben jedes davon an unseren Zeichnungen geprüft.",
 "zh": "Gómez 地图的读者指出了一些容易出现的问题。我们在自己的图上逐一做了检验。",
-"ja": "Gómez の地図の読者は、起こりやすい問題を指摘しました。私たちの図でも一つずつ確かめました。"
+"ja": "Gómez の地図の読者は、起こりやすい問題を指摘しました。私たちの図でも一つずつ確かめました。",
+"ar": "أشار قراء خريطة غوميز إلى مشكلات يسهل الوقوع فيها. اختبرنا كلًّا منها على رسومنا."
 },
 {
 "pt": "Comentário",
@@ -672,7 +746,8 @@
 "fr": "Commentaire",
 "de": "Kommentar",
 "zh": "评论",
-"ja": "コメント"
+"ja": "コメント",
+"ar": "التعليق"
 },
 {
 "pt": "Por que acontece",
@@ -681,7 +756,8 @@
 "fr": "Pourquoi cela arrive",
 "de": "Warum es passiert",
 "zh": "原因",
-"ja": "起こる理由"
+"ja": "起こる理由",
+"ar": "لماذا يحدث"
 },
 {
 "pt": "Aqui",
@@ -690,7 +766,8 @@
 "fr": "Ici",
 "de": "Hier",
 "zh": "本图的情况",
-"ja": "この地図では"
+"ja": "この地図では",
+"ar": "هنا"
 },
 {
 "pt": "Uma fronteira conta uma vez, mesmo que seja partida. China e Rússia se tocam em dois trechos, um de cada lado da Mongólia, e isso não aparece na contagem.",
@@ -699,7 +776,8 @@
 "fr": "Une frontière compte une fois, même si elle est coupée. La Chine et la Russie se touchent sur deux tronçons, de part et d’autre de la Mongolie, et le décompte ne le montre pas.",
 "de": "Eine Grenze zählt einmal, auch wenn sie unterbrochen ist. China und Russland berühren sich auf zwei Abschnitten, beiderseits der Mongolei, und die Zählung zeigt das nicht.",
 "zh": "一条边界即使断成几段，也只算一次。中国和俄罗斯在蒙古两侧各有一段边界，计数中看不出这一点。",
-"ja": "国境は途中で分かれていても一つと数えます。中国とロシアはモンゴルの両側の二区間で接していますが、数には表れません。"
+"ja": "国境は途中で分かれていても一つと数えます。中国とロシアはモンゴルの両側の二区間で接していますが、数には表れません。",
+"ar": "تُحسب الحدود مرة واحدة حتى لو كانت مقسومة. تتلامس الصين وروسيا في امتدادين، واحد على كل جانب من منغوليا، والعدّ لا يُظهر ذلك."
 },
 {
 "pt": "A ordem dos vizinhos em volta de cada país não foi conferida contra o mundo real.",
@@ -708,7 +786,8 @@
 "fr": "L’ordre des voisins autour de chaque pays n’a pas été comparé au monde réel.",
 "de": "Die Reihenfolge der Nachbarn rund um jedes Land wurde nicht mit der Wirklichkeit verglichen.",
 "zh": "每个国家周围邻国的排列顺序没有与真实世界核对。",
-"ja": "各国のまわりの隣国の並び順は、実際の世界と照合していません。"
+"ja": "各国のまわりの隣国の並び順は、実際の世界と照合していません。",
+"ar": "لم يُقارَن ترتيب الجيران حول كل دولة بالعالم الحقيقي."
 },
 {
 "pt": "No mapa comum, as Colinas de Golã aparecem com Israel, como na base Natural Earth. A ONU considera a área território sírio ocupado. As fronteiras do mapa topológico não mudam com isso.",
@@ -717,7 +796,8 @@
 "fr": "Sur la carte ordinaire, le plateau du Golan apparaît avec Israël, comme dans la base Natural Earth. L’ONU considère la zone comme un territoire syrien occupé. Les frontières de la carte topologique n’en sont pas modifiées.",
 "de": "Auf der gewöhnlichen Karte erscheinen die Golanhöhen bei Israel, wie in der Quelle Natural Earth. Die UNO betrachtet das Gebiet als besetztes syrisches Territorium. An den Grenzen der topologischen Karte ändert das nichts.",
 "zh": "在普通地图上，戈兰高地与 Natural Earth 数据一样归在以色列一侧。联合国认为该地区是被占领的叙利亚领土。这不影响拓扑地图上的边界。",
-"ja": "通常の地図では、Natural Earth のデータと同じく、ゴラン高原をイスラエル側に示しています。国連はこの地域を占領下のシリア領とみなしています。トポロジカルマップの国境には影響しません。"
+"ja": "通常の地図では、Natural Earth のデータと同じく、ゴラン高原をイスラエル側に示しています。国連はこの地域を占領下のシリア領とみなしています。トポロジカルマップの国境には影響しません。",
+"ar": "في الخريطة المعتادة تظهر مرتفعات الجولان مع إسرائيل، كما في مصدر Natural Earth. وتعدّ الأمم المتحدة المنطقة أرضًا سورية محتلة. ولا تتغير حدود الخريطة الطوبولوجية بسبب ذلك."
 },
 {
 "pt": "A Caxemira segue a linha de controle de cada lado, também como na base.",
@@ -726,7 +806,8 @@
 "fr": "Le Cachemire suit la ligne de contrôle de chaque côté, là aussi comme dans la base.",
 "de": "Kaschmir folgt auf beiden Seiten der Kontrolllinie, ebenfalls wie in der Quelle.",
 "zh": "克什米尔两侧都以控制线为界，同样依照数据来源。",
-"ja": "カシミールは、これもデータのとおり、双方とも管理ラインに従っています。"
+"ja": "カシミールは、これもデータのとおり、双方とも管理ラインに従っています。",
+"ar": "تتبع كشمير خط السيطرة على كل جانب، كما في المصدر أيضًا."
 },
 {
 "pt": "Países muito pequenos podem ter o nome difícil de ler, sobretudo no círculo.",
@@ -735,7 +816,8 @@
 "fr": "Le nom des très petits pays peut être difficile à lire, surtout sur le cercle.",
 "de": "Die Namen sehr kleiner Länder sind mitunter schwer zu lesen, vor allem im Kreis.",
 "zh": "很小的国家，名称可能难以辨认，在圆形地图上尤其如此。",
-"ja": "とても小さな国の名前は、特に円の地図で読みにくいことがあります。"
+"ja": "とても小さな国の名前は、特に円の地図で読みにくいことがあります。",
+"ar": "قد يصعب قراءة أسماء الدول الصغيرة جدًا، خصوصًا في الدائرة."
 },
 {
 "pt": "Os nomes e textos em outros idiomas ainda não foram revisados por falantes nativos.",
@@ -744,7 +826,8 @@
 "fr": "Les noms et les textes dans les langues autres que le portugais n’ont pas encore été relus par des locuteurs natifs.",
 "de": "Die Namen und Texte in anderen Sprachen als Portugiesisch wurden noch nicht von Muttersprachlern geprüft.",
 "zh": "葡萄牙语以外的名称和文字尚未经母语者审校。",
-"ja": "ポルトガル語以外の名称と文章は、まだ母語話者の確認を受けていません。"
+"ja": "ポルトガル語以外の名称と文章は、まだ母語話者の確認を受けていません。",
+"ar": "لم يراجع متحدثون أصليون بعد الأسماء والنصوص في اللغات غير البرتغالية."
 },
 {
 "pt": "Mundo real",
@@ -753,7 +836,8 @@
 "fr": "Monde réel",
 "de": "Wirkliche Welt",
 "zh": "真实世界",
-"ja": "実際の世界"
+"ja": "実際の世界",
+"ar": "العالم الحقيقي"
 },
 {
 "pt": "O mundo real: América do Sul.",
@@ -762,7 +846,8 @@
 "fr": "Le monde réel : l’Amérique du Sud.",
 "de": "Die wirkliche Welt: Südamerika.",
 "zh": "真实世界：南美洲。",
-"ja": "実際の世界：南アメリカ。"
+"ja": "実際の世界：南アメリカ。",
+"ar": "العالم الحقيقي: أمريكا الجنوبية."
 },
 {
 "pt": "A rede: 12 países e 23 fronteiras entre eles. A Guiana Francesa entra depois, como peça da França.",
@@ -771,7 +856,8 @@
 "fr": "Le réseau : 12 pays et 23 frontières entre eux. La Guyane vient ensuite, comme pièce de la France.",
 "de": "Das Netz: 12 Länder und 23 Grenzen zwischen ihnen. Französisch-Guayana kommt später hinzu, als Teil Frankreichs.",
 "zh": "网络：12个国家，彼此之间有23条边界。法属圭亚那随后作为法国的一块加入。",
-"ja": "ネットワーク：12か国と、その間の23の国境。フランス領ギアナは、あとからフランスの一部として加わります。"
+"ja": "ネットワーク：12か国と、その間の23の国境。フランス領ギアナは、あとからフランスの一部として加わります。",
+"ar": "الشبكة: 12 دولة و23 حدًّا بينها. تأتي غويانا الفرنسية لاحقًا، قطعةً من فرنسا."
 },
 {
 "pt": "No mapa",
@@ -780,7 +866,8 @@
 "fr": "Sur la carte",
 "de": "Auf der Karte",
 "zh": "在地图上",
-"ja": "この地図"
+"ja": "この地図",
+"ar": "في الخريطة"
 },
 {
 "pt": "O mapa topológico: outra forma, as mesmas fronteiras.",
@@ -789,7 +876,8 @@
 "fr": "La carte topologique : une autre forme, les mêmes frontières.",
 "de": "Die topologische Karte: andere Form, dieselben Grenzen.",
 "zh": "拓扑地图：形状不同，边界相同。",
-"ja": "トポロジカルマップ：形は違っても、国境は同じです。"
+"ja": "トポロジカルマップ：形は違っても、国境は同じです。",
+"ar": "الخريطة الطوبولوجية: شكل آخر، والحدود نفسها."
 },
 {
 "pt": "Enclave.",
@@ -798,7 +886,8 @@
 "fr": "Enclave.",
 "de": "Enklave.",
 "zh": "国中之国。",
-"ja": "包領。"
+"ja": "包領。",
+"ar": "جيب."
 },
 {
 "pt": "B está todo dentro de A. Lesoto, San Marino e Vaticano.",
@@ -807,7 +896,8 @@
 "fr": "B est entièrement à l’intérieur de A. Lesotho, Saint-Marin et Vatican.",
 "de": "B liegt ganz in A. Lesotho, San Marino und Vatikanstadt.",
 "zh": "B 完全位于 A 的内部。莱索托、圣马力诺和梵蒂冈。",
-"ja": "BはAの中にすっぽり入っています。レソト、サンマリノ、バチカンです。"
+"ja": "BはAの中にすっぽり入っています。レソト、サンマリノ、バチカンです。",
+"ar": "تقع B كلها داخل A. ليسوتو وسان مارينو والفاتيكان."
 },
 {
 "pt": "Quase enclave.",
@@ -816,7 +906,8 @@
 "fr": "Quasi-enclave.",
 "de": "Beinahe-Enklave.",
 "zh": "半包围。",
-"ja": "準包領。"
+"ja": "準包領。",
+"ar": "شبه جيب."
 },
 {
 "pt": "B tem um vizinho só, mas chega ao mar. Gâmbia, Mônaco e Brunei ficam na borda do vizinho.",
@@ -825,7 +916,8 @@
 "fr": "B n’a qu’un seul voisin, mais atteint la mer. La Gambie, Monaco et le Brunei sont au bord de leur voisin.",
 "de": "B hat nur einen Nachbarn, reicht aber ans Meer. Gambia, Monaco und Brunei liegen am Rand ihres Nachbarn.",
 "zh": "B 只有一个邻国，但通向海洋。冈比亚、摩纳哥和文莱位于邻国的边缘。",
-"ja": "Bの隣国は一つだけですが、海に面しています。ガンビア、モナコ、ブルネイは隣国の端にあります。"
+"ja": "Bの隣国は一つだけですが、海に面しています。ガンビア、モナコ、ブルネイは隣国の端にあります。",
+"ar": "لـB جار واحد لكنها تصل إلى البحر. غامبيا وموناكو وبروناي على حافة جارها."
 },
 {
 "pt": "Exclave.",
@@ -834,7 +926,8 @@
 "fr": "Exclave.",
 "de": "Exklave.",
 "zh": "飞地。",
-"ja": "飛地。"
+"ja": "飛地。",
+"ar": "جيب خارجي."
 },
 {
 "pt": "O pedaço b pertence a B, mas há outro país no caminho. É o caso de Kaliningrado.",
@@ -843,7 +936,8 @@
 "fr": "Le morceau b appartient à B, mais un autre pays se trouve entre les deux. C’est le cas de Kaliningrad.",
 "de": "Der Teil b gehört zu B, aber ein anderes Land liegt dazwischen. So ist es bei Kaliningrad.",
 "zh": "b 属于 B，但中间隔着另一个国家。加里宁格勒就是这样。",
-"ja": "bはBの一部ですが、間に別の国があります。カリーニングラードがその例です。"
+"ja": "bはBの一部ですが、間に別の国があります。カリーニングラードがその例です。",
+"ar": "الجزء b تابع لـB، لكن دولة أخرى تقع بينهما. هذه حالة كالينينغراد."
 },
 {
 "pt": "Kaliningrado, Rússia",
@@ -852,7 +946,8 @@
 "fr": "Kaliningrad, Russie",
 "de": "Kaliningrad, Russland",
 "zh": "加里宁格勒（俄罗斯）",
-"ja": "カリーニングラード（ロシア）"
+"ja": "カリーニングラード（ロシア）",
+"ar": "كالينينغراد، روسيا"
 },
 {
 "pt": "Sem a peça, a Rússia não tocaria a Polônia nem a Lituânia.",
@@ -861,7 +956,8 @@
 "fr": "Sans cette pièce, la Russie ne toucherait ni la Pologne ni la Lituanie.",
 "de": "Ohne diesen Teil würde Russland weder Polen noch Litauen berühren.",
 "zh": "没有这一块，俄罗斯就不会与波兰和立陶宛接壤。",
-"ja": "この部分がないと、ロシアはポーランドともリトアニアとも接しません。"
+"ja": "この部分がないと、ロシアはポーランドともリトアニアとも接しません。",
+"ar": "من دون هذه القطعة لما لامست روسيا بولندا ولا ليتوانيا."
 },
 {
 "pt": "Cabinda, Angola",
@@ -870,7 +966,8 @@
 "fr": "Cabinda, Angola",
 "de": "Cabinda, Angola",
 "zh": "卡宾达（安哥拉）",
-"ja": "カビンダ（アンゴラ）"
+"ja": "カビンダ（アンゴラ）",
+"ar": "كابيندا، أنغولا"
 },
 {
 "pt": "Separa a República do Congo da República Democrática do Congo no litoral. Cabinda toca os dois.",
@@ -879,7 +976,8 @@
 "fr": "Il sépare la république du Congo de la république démocratique du Congo sur la côte. Le Cabinda touche les deux.",
 "de": "Es trennt an der Küste die Republik Kongo von der Demokratischen Republik Kongo. Cabinda berührt beide.",
 "zh": "它在海岸上把刚果共和国与刚果民主共和国隔开，并与两国都接壤。",
-"ja": "海岸でコンゴ共和国とコンゴ民主共和国を隔て、その両方に接しています。"
+"ja": "海岸でコンゴ共和国とコンゴ民主共和国を隔て、その両方に接しています。",
+"ar": "تفصل جمهورية الكونغو عن جمهورية الكونغو الديمقراطية على الساحل. وتلامس كابيندا كلتيهما."
 },
 {
 "pt": "Nakhchivan, Azerbaijão",
@@ -888,7 +986,8 @@
 "fr": "Nakhitchevan, Azerbaïdjan",
 "de": "Nachitschewan, Aserbaidschan",
 "zh": "纳希切万（阿塞拜疆）",
-"ja": "ナヒチェヴァン（アゼルバイジャン）"
+"ja": "ナヒチェヴァン（アゼルバイジャン）",
+"ar": "نخجوان، أذربيجان"
 },
 {
 "pt": "A Armênia corta o Azerbaijão em dois. O pedaço menor tem uma fronteira curta com a Turquia.",
@@ -897,7 +996,8 @@
 "fr": "L’Arménie coupe l’Azerbaïdjan en deux. Le plus petit morceau a une courte frontière avec la Turquie.",
 "de": "Armenien teilt Aserbaidschan in zwei. Der kleinere Teil hat eine kurze Grenze zur Türkei.",
 "zh": "亚美尼亚把阿塞拜疆分成两部分。较小的一部分与土耳其有一段很短的边界。",
-"ja": "アルメニアがアゼルバイジャンを二つに分けています。小さいほうはトルコと短い国境で接しています。"
+"ja": "アルメニアがアゼルバイジャンを二つに分けています。小さいほうはトルコと短い国境で接しています。",
+"ar": "تقسم أرمينيا أذربيجان إلى قسمين. وللقسم الأصغر حدود قصيرة مع تركيا."
 },
 {
 "pt": "Guiana Francesa, França",
@@ -906,7 +1006,8 @@
 "fr": "Guyane, France",
 "de": "Französisch-Guayana, Frankreich",
 "zh": "法属圭亚那（法国）",
-"ja": "フランス領ギアナ（フランス）"
+"ja": "フランス領ギアナ（フランス）",
+"ar": "غويانا الفرنسية، فرنسا"
 },
 {
 "pt": "É parte da França, não uma colônia. Por isso a França faz fronteira com o Brasil.",
@@ -915,7 +1016,8 @@
 "fr": "Elle fait partie de la France, ce n’est pas une colonie. C’est pourquoi la France a une frontière avec le Brésil.",
 "de": "Es ist Teil Frankreichs, keine Kolonie. Deshalb grenzt Frankreich an Brasilien.",
 "zh": "它是法国的一部分，不是殖民地。因此法国与巴西接壤。",
-"ja": "植民地ではなく、フランスの一部です。そのためフランスはブラジルと国境を接しています。"
+"ja": "植民地ではなく、フランスの一部です。そのためフランスはブラジルと国境を接しています。",
+"ar": "هي جزء من فرنسا لا مستعمرة. لذلك تجاور فرنسا البرازيل."
 },
 {
 "pt": "Gaza, Palestina",
@@ -924,7 +1026,8 @@
 "fr": "Gaza, Palestine",
 "de": "Gaza, Palästina",
 "zh": "加沙（巴勒斯坦）",
-"ja": "ガザ（パレスチナ）"
+"ja": "ガザ（パレスチナ）",
+"ar": "غزة، فلسطين"
 },
 {
 "pt": "A Cisjordânia toca Israel e Jordânia. Gaza dá à Palestina a fronteira com o Egito e o mar.",
@@ -933,7 +1036,8 @@
 "fr": "La Cisjordanie touche Israël et la Jordanie. Gaza donne à la Palestine sa frontière avec l’Égypte et son littoral.",
 "de": "Das Westjordanland berührt Israel und Jordanien. Gaza gibt Palästina die Grenze zu Ägypten und die Küste.",
 "zh": "约旦河西岸与以色列和约旦接壤。加沙使巴勒斯坦与埃及接壤，并拥有海岸。",
-"ja": "ヨルダン川西岸はイスラエルとヨルダンに接しています。ガザがあるので、パレスチナはエジプトと海に接します。"
+"ja": "ヨルダン川西岸はイスラエルとヨルダンに接しています。ガザがあるので、パレスチナはエジプトと海に接します。",
+"ar": "تلامس الضفة الغربية إسرائيل والأردن. وتمنح غزة فلسطين حدودها مع مصر وساحلها."
 },
 {
 "pt": "Trácia Oriental, Turquia",
@@ -942,7 +1046,8 @@
 "fr": "Thrace orientale, Turquie",
 "de": "Ostthrakien, Türkei",
 "zh": "东色雷斯（土耳其）",
-"ja": "東トラキア（トルコ）"
+"ja": "東トラキア（トルコ）",
+"ar": "تراقيا الشرقية، تركيا"
 },
 {
 "pt": "O lado europeu da Turquia fica do outro lado do Bósforo. Separá-lo também liga o mar Negro ao Mediterrâneo.",
@@ -951,7 +1056,8 @@
 "fr": "Le côté européen de la Turquie se trouve de l’autre côté du Bosphore. Le séparer relie aussi la mer Noire à la Méditerranée.",
 "de": "Die europäische Seite der Türkei liegt jenseits des Bosporus. Ihre Trennung verbindet auch das Schwarze Meer mit dem Mittelmeer.",
 "zh": "土耳其的欧洲部分在博斯普鲁斯海峡的另一侧。把它分开，也让黑海与地中海相通。",
-"ja": "トルコのヨーロッパ側はボスポラス海峡の対岸です。分けることで、黒海が地中海とつながります。"
+"ja": "トルコのヨーロッパ側はボスポラス海峡の対岸です。分けることで、黒海が地中海とつながります。",
+"ar": "يقع الجانب الأوروبي من تركيا عبر البوسفور. وفصله يصل أيضًا البحر الأسود بالبحر المتوسط."
 },
 {
 "pt": "Dubrovnik, Croácia",
@@ -960,7 +1066,8 @@
 "fr": "Dubrovnik, Croatie",
 "de": "Dubrovnik, Kroatien",
 "zh": "杜布罗夫尼克（克罗地亚）",
-"ja": "ドゥブロヴニク（クロアチア）"
+"ja": "ドゥブロヴニク（クロアチア）",
+"ar": "دوبروفنيك، كرواتيا"
 },
 {
 "pt": "A Bósnia e Herzegovina chega ao mar por uma faixa estreita que corta a Croácia. Sem a divisão, a Bósnia perderia o litoral.",
@@ -969,7 +1076,8 @@
 "fr": "La Bosnie-Herzégovine atteint la mer par une bande étroite qui coupe la Croatie. Sans cette division, la Bosnie perdrait son littoral.",
 "de": "Bosnien und Herzegowina erreicht das Meer über einen schmalen Streifen, der Kroatien teilt. Ohne die Teilung verlöre Bosnien die Küste.",
 "zh": "波黑通过一条狭长地带到达海边，这条地带把克罗地亚切断。如果不拆分，波黑就会失去海岸。",
-"ja": "ボスニア・ヘルツェゴビナは、クロアチアを断ち切る細い土地で海に出ます。分けないと、ボスニアは海岸を失います。"
+"ja": "ボスニア・ヘルツェゴビナは、クロアチアを断ち切る細い土地で海に出ます。分けないと、ボスニアは海岸を失います。",
+"ar": "تصل البوسنة والهرسك إلى البحر عبر شريط ضيق يقطع كرواتيا. ومن دون الفصل تفقد البوسنة ساحلها."
 },
 {
 "pt": "Ceuta e Melilla, Espanha",
@@ -978,7 +1086,8 @@
 "fr": "Ceuta et Melilla, Espagne",
 "de": "Ceuta und Melilla, Spanien",
 "zh": "休达和梅利利亚（西班牙）",
-"ja": "セウタとメリリャ（スペイン）"
+"ja": "セウタとメリリャ（スペイン）",
+"ar": "سبتة ومليلية، إسبانيا"
 },
 {
 "pt": "Duas cidades espanholas na costa africana, reunidas numa peça só.",
@@ -987,7 +1096,8 @@
 "fr": "Deux villes espagnoles sur la côte africaine, réunies en une seule pièce.",
 "de": "Zwei spanische Städte an der afrikanischen Küste, zu einem Teil zusammengefasst.",
 "zh": "非洲海岸上的两座西班牙城市，合并为一块。",
-"ja": "アフリカの海岸にある二つのスペインの都市を、一つの部分にまとめました。"
+"ja": "アフリカの海岸にある二つのスペインの都市を、一つの部分にまとめました。",
+"ar": "مدينتان إسبانيتان على الساحل الأفريقي، مجموعتان في قطعة واحدة."
 },
 {
 "pt": "Gibraltar, Reino Unido",
@@ -996,7 +1106,8 @@
 "fr": "Gibraltar, Royaume-Uni",
 "de": "Gibraltar, Vereinigtes Königreich",
 "zh": "直布罗陀（英国）",
-"ja": "ジブラルタル（イギリス）"
+"ja": "ジブラルタル（イギリス）",
+"ar": "جبل طارق، المملكة المتحدة"
 },
 {
 "pt": "Território britânico ligado à Espanha por pouco mais de um quilômetro.",
@@ -1005,7 +1116,8 @@
 "fr": "Un territoire britannique relié à l’Espagne sur un peu plus d’un kilomètre.",
 "de": "Ein britisches Gebiet, mit Spanien auf wenig mehr als einem Kilometer verbunden.",
 "zh": "英国领土，与西班牙的陆地边界只有一公里多。",
-"ja": "スペインと1キロメートル余りの国境で接するイギリス領です。"
+"ja": "スペインと1キロメートル余りの国境で接するイギリス領です。",
+"ar": "إقليم بريطاني متصل بإسبانيا بما يزيد قليلًا على كيلومتر واحد."
 },
 {
 "pt": "Dhekelia, Reino Unido",
@@ -1014,7 +1126,8 @@
 "fr": "Dhekelia, Royaume-Uni",
 "de": "Dekelia, Vereinigtes Königreich",
 "zh": "德凯利亚（英国）",
-"ja": "デケリア（イギリス）"
+"ja": "デケリア（イギリス）",
+"ar": "ديكيليا، المملكة المتحدة"
 },
 {
 "pt": "Base militar sob soberania britânica na ilha de Chipre. A outra base, Akrotiri, não cria fronteira nova.",
@@ -1023,7 +1136,8 @@
 "fr": "Une base militaire sous souveraineté britannique sur l’île de Chypre. L’autre base, Akrotiri, ne crée pas de nouvelle frontière.",
 "de": "Eine Militärbasis unter britischer Hoheit auf der Insel Zypern. Die andere Basis, Akrotiri, schafft keine neue Grenze.",
 "zh": "塞浦路斯岛上由英国拥有主权的军事基地。另一个基地阿克罗蒂里不会带来新的边界。",
-"ja": "キプロス島にある、イギリスが主権をもつ軍事基地です。もう一つの基地アクロティリは、新しい国境を生みません。"
+"ja": "キプロス島にある、イギリスが主権をもつ軍事基地です。もう一つの基地アクロティリは、新しい国境を生みません。",
+"ar": "قاعدة عسكرية تحت السيادة البريطانية في جزيرة قبرص. أما القاعدة الأخرى، أكروتيري، فلا تنشئ حدودًا جديدة."
 },
 {
 "pt": "Saint-Martin, França e Países Baixos",
@@ -1032,7 +1146,8 @@
 "fr": "Saint-Martin, France et Pays-Bas",
 "de": "Saint-Martin, Frankreich und Niederlande",
 "zh": "圣马丁岛（法国和荷兰）",
-"ja": "サン・マルタン島（フランスとオランダ）"
+"ja": "サン・マルタン島（フランスとオランダ）",
+"ar": "سان مارتن، فرنسا وهولندا"
 },
 {
 "pt": "Uma ilha do Caribe dividida em duas. É o único lugar onde França e Países Baixos se tocam. São duas peças.",
@@ -1041,7 +1156,8 @@
 "fr": "Une île des Caraïbes partagée en deux. C’est le seul endroit où la France et les Pays-Bas se touchent. Ce sont deux pièces.",
 "de": "Eine geteilte Karibikinsel. Nur hier berühren sich Frankreich und die Niederlande. Es sind zwei Teile.",
 "zh": "加勒比海上一分为二的岛屿。这是法国与荷兰唯一接壤的地方，画成两块。",
-"ja": "二つに分かれたカリブ海の島です。フランスとオランダが接する唯一の場所で、二つの部分にしています。"
+"ja": "二つに分かれたカリブ海の島です。フランスとオランダが接する唯一の場所で、二つの部分にしています。",
+"ar": "جزيرة كاريبية مقسومة إلى قسمين. وهي المكان الوحيد الذي تتلامس فيه فرنسا وهولندا. وهما قطعتان."
 },
 {
 "pt": "Ilha Hans, Canadá e Dinamarca",
@@ -1050,7 +1166,8 @@
 "fr": "Île Hans, Canada et Danemark",
 "de": "Hans-Insel, Kanada und Dänemark",
 "zh": "汉斯岛（加拿大和丹麦）",
-"ja": "ハンス島（カナダとデンマーク）"
+"ja": "ハンス島（カナダとデンマーク）",
+"ar": "جزيرة هانز، كندا والدنمارك"
 },
 {
 "pt": "Uma rocha entre o Canadá e a Groenlândia, dividida por acordo em 2022. São duas peças.",
@@ -1059,7 +1176,8 @@
 "fr": "Un rocher entre le Canada et le Groenland, partagé par un accord en 2022. Ce sont deux pièces.",
 "de": "Ein Felsen zwischen Kanada und Grönland, 2022 durch ein Abkommen geteilt. Es sind zwei Teile.",
 "zh": "加拿大与格陵兰之间的一块岩石，2022年经协议划分，画成两块。",
-"ja": "カナダとグリーンランドの間の岩の島で、2022年に合意により分割されました。二つの部分にしています。"
+"ja": "カナダとグリーンランドの間の岩の島で、2022年に合意により分割されました。二つの部分にしています。",
+"ar": "صخرة بين كندا وغرينلاند، قُسمت باتفاق عام 2022. وهما قطعتان."
 },
 {
 "pt": "A ONU o lista como território não autônomo. Marrocos controla a maior parte. Como aparece separado, Marrocos não toca a Mauritânia.",
@@ -1068,7 +1186,8 @@
 "fr": "L’ONU le classe parmi les territoires non autonomes. Le Maroc en contrôle la plus grande partie. Comme il apparaît séparément, le Maroc ne touche pas la Mauritanie.",
 "de": "Die UNO führt es als Hoheitsgebiet ohne Selbstregierung. Marokko kontrolliert den größten Teil. Weil es getrennt erscheint, berührt Marokko Mauretanien nicht.",
 "zh": "联合国将其列为非自治领土，摩洛哥控制其大部分地区。由于单独画出，摩洛哥与毛里塔尼亚不接壤。",
-"ja": "国連は非自治地域としています。大部分はモロッコが支配しています。別に示すため、モロッコはモーリタニアと接しません。"
+"ja": "国連は非自治地域としています。大部分はモロッコが支配しています。別に示すため、モロッコはモーリタニアと接しません。",
+"ar": "تُدرجها الأمم المتحدة إقليمًا غير متمتع بالحكم الذاتي. ويسيطر المغرب على معظمها. ولأنها تظهر منفصلة، لا يلامس المغرب موريتانيا."
 },
 {
 "pt": "Reconhecido por parte dos membros da ONU. Como aparece separado, a Sérvia não toca a Albânia.",
@@ -1077,7 +1196,8 @@
 "fr": "Reconnu par une partie des membres de l’ONU. Comme il apparaît séparément, la Serbie ne touche pas l’Albanie.",
 "de": "Von einem Teil der UN-Mitglieder anerkannt. Weil es getrennt erscheint, berührt Serbien Albanien nicht.",
 "zh": "得到部分联合国会员国的承认。由于单独画出，塞尔维亚与阿尔巴尼亚不接壤。",
-"ja": "国連加盟国の一部が承認しています。別に示すため、セルビアはアルバニアと接しません。"
+"ja": "国連加盟国の一部が承認しています。別に示すため、セルビアはアルバニアと接しません。",
+"ar": "تعترف بها بعض الدول الأعضاء في الأمم المتحدة. ولأنها تظهر منفصلة، لا تلامس صربيا ألبانيا."
 },
 {
 "pt": "É observadora na ONU, por isso entra como país, sem hachura. São duas peças: Cisjordânia e Gaza.",
@@ -1086,7 +1206,8 @@
 "fr": "Elle est observatrice à l’ONU et figure donc comme pays, sans hachures. Elle forme deux pièces : la Cisjordanie et Gaza.",
 "de": "Es ist UN-Beobachter und gilt deshalb als Land, ohne Schraffur. Es besteht aus zwei Teilen: Westjordanland und Gaza.",
 "zh": "它是联合国观察员国，因此作为国家收录，不加斜线。分为两块：约旦河西岸和加沙。",
-"ja": "国連のオブザーバーなので、斜線なしの国として載せています。ヨルダン川西岸とガザの二つの部分です。"
+"ja": "国連のオブザーバーなので、斜線なしの国として載せています。ヨルダン川西岸とガザの二つの部分です。",
+"ar": "هي دولة مراقبة في الأمم المتحدة، لذا تدخل دولةً، من دون تظليل. ولها قطعتان: الضفة الغربية وغزة."
 },
 {
 "pt": "Somalilândia",
@@ -1095,7 +1216,8 @@
 "fr": "Somaliland",
 "de": "Somaliland",
 "zh": "索马里兰",
-"ja": "ソマリランド"
+"ja": "ソマリランド",
+"ar": "أرض الصومال"
 },
 {
 "pt": "Governa a si mesma desde 1991, mas não está na lista da ONU. Fica dentro da Somália. O círculo marca a região.",
@@ -1104,7 +1226,8 @@
 "fr": "Il se gouverne lui-même depuis 1991, mais n’est pas sur la liste de l’ONU. Il reste dans la Somalie. Le cercle indique la région.",
 "de": "Es regiert sich seit 1991 selbst, steht aber nicht auf der UN-Liste. Es bleibt in Somalia. Der Kreis markiert die Region.",
 "zh": "自1991年起自行管理，但不在联合国名单上，因此归在索马里境内。圆圈标出该地区。",
-"ja": "1991年から自ら統治していますが、国連のリストにはありません。ソマリアの中に含めています。円がその地域です。"
+"ja": "1991年から自ら統治していますが、国連のリストにはありません。ソマリアの中に含めています。円がその地域です。",
+"ar": "تحكم نفسها منذ 1991 لكنها ليست في قائمة الأمم المتحدة. تبقى داخل الصومال. وتحدد الدائرة المنطقة."
 },
 {
 "pt": "Nada. É uma ilha sem fronteira de terra.",
@@ -1113,7 +1236,8 @@
 "fr": "Rien. C’est une île sans frontière terrestre.",
 "de": "Nichts. Es ist eine Insel ohne Landgrenze.",
 "zh": "没有变化。它是没有陆地边界的岛屿。",
-"ja": "なし。陸の国境のない島です。"
+"ja": "なし。陸の国境のない島です。",
+"ar": "لا شيء. هي جزيرة بلا حدود برية."
 },
 {
 "pt": "Abecásia",
@@ -1122,7 +1246,8 @@
 "fr": "Abkhazie",
 "de": "Abchasien",
 "zh": "阿布哈兹",
-"ja": "アブハジア"
+"ja": "アブハジア",
+"ar": "أبخازيا"
 },
 {
 "pt": "Ossétia do Sul",
@@ -1131,7 +1256,8 @@
 "fr": "Ossétie du Sud",
 "de": "Südossetien",
 "zh": "南奥塞梯",
-"ja": "南オセチア"
+"ja": "南オセチア",
+"ar": "أوسيتيا الجنوبية"
 },
 {
 "pt": "Transnístria",
@@ -1140,7 +1266,8 @@
 "fr": "Transnistrie",
 "de": "Transnistrien",
 "zh": "德涅斯特河沿岸",
-"ja": "トランスニストリア"
+"ja": "トランスニストリア",
+"ar": "ترانسنيستريا"
 },
 {
 "pt": "Chipre do Norte",
@@ -1149,7 +1276,8 @@
 "fr": "Chypre du Nord",
 "de": "Nordzypern",
 "zh": "北塞浦路斯",
-"ja": "北キプロス"
+"ja": "北キプロス",
+"ar": "شمال قبرص"
 },
 {
 "pt": "Nada. Rússia e Ucrânia já se tocam.",
@@ -1158,7 +1286,8 @@
 "fr": "Rien. La Russie et l’Ukraine se touchent déjà.",
 "de": "Nichts. Russland und die Ukraine berühren sich bereits.",
 "zh": "没有变化。俄罗斯与乌克兰本来就接壤。",
-"ja": "なし。ロシアとウクライナはすでに接しています。"
+"ja": "なし。ロシアとウクライナはすでに接しています。",
+"ar": "لا شيء. روسيا وأوكرانيا متلامستان أصلًا."
 },
 {
 "pt": "Nada. Os dois já se tocam.",
@@ -1167,7 +1296,8 @@
 "fr": "Rien. Les deux se touchent déjà.",
 "de": "Nichts. Die beiden berühren sich bereits.",
 "zh": "没有变化。两国本来就接壤。",
-"ja": "なし。両国はすでに接しています。"
+"ja": "なし。両国はすでに接しています。",
+"ar": "لا شيء. الاثنتان متلامستان أصلًا."
 },
 {
 "pt": "Separado, com hachura",
@@ -1176,7 +1306,8 @@
 "fr": "Séparé, avec hachures",
 "de": "Getrennt, schraffiert",
 "zh": "单独画出，加斜线",
-"ja": "別に示し、斜線を付ける"
+"ja": "別に示し、斜線を付ける",
+"ar": "منفصل، مظلل"
 },
 {
 "pt": "Parte da Sérvia",
@@ -1185,7 +1316,8 @@
 "fr": "Partie de la Serbie",
 "de": "Teil Serbiens",
 "zh": "塞尔维亚的一部分",
-"ja": "セルビアの一部"
+"ja": "セルビアの一部",
+"ar": "جزء من صربيا"
 },
 {
 "pt": "Parte de Marrocos",
@@ -1194,7 +1326,8 @@
 "fr": "Partie du Maroc",
 "de": "Teil Marokkos",
 "zh": "摩洛哥的一部分",
-"ja": "モロッコの一部"
+"ja": "モロッコの一部",
+"ar": "جزء من المغرب"
 },
 {
 "pt": "Separado, com hachura, entre as ilhas",
@@ -1203,7 +1336,8 @@
 "fr": "Séparé, avec hachures, parmi les îles",
 "de": "Getrennt, schraffiert, bei den Inseln",
 "zh": "单独画出，加斜线，列在岛屿中",
-"ja": "別に示し、斜線を付けて島々に並べる"
+"ja": "別に示し、斜線を付けて島々に並べる",
+"ar": "منفصل، مظلل، بين الجزر"
 },
 {
 "pt": "Parte da China",
@@ -1212,7 +1346,8 @@
 "fr": "Partie de la Chine",
 "de": "Teil Chinas",
 "zh": "中国的一部分",
-"ja": "中国の一部"
+"ja": "中国の一部",
+"ar": "جزء من الصين"
 },
 {
 "pt": "País, em duas peças",
@@ -1221,7 +1356,8 @@
 "fr": "Pays, en deux pièces",
 "de": "Land, in zwei Teilen",
 "zh": "作为国家，分为两块",
-"ja": "国として、二つの部分で"
+"ja": "国として、二つの部分で",
+"ar": "دولة، في قطعتين"
 },
 {
 "pt": "Fora do mapa",
@@ -1230,7 +1366,8 @@
 "fr": "Hors de la carte",
 "de": "Nicht auf der Karte",
 "zh": "不收录",
-"ja": "載せない"
+"ja": "載せない",
+"ar": "ليس في الخريطة"
 },
 {
 "pt": "Dentro da Somália",
@@ -1239,7 +1376,8 @@
 "fr": "Dans la Somalie",
 "de": "In Somalia",
 "zh": "归在索马里境内",
-"ja": "ソマリアの中"
+"ja": "ソマリアの中",
+"ar": "داخل الصومال"
 },
 {
 "pt": "País separado",
@@ -1248,7 +1386,8 @@
 "fr": "Pays séparé",
 "de": "Eigenes Land",
 "zh": "单独的国家",
-"ja": "別の国"
+"ja": "別の国",
+"ar": "دولة منفصلة"
 },
 {
 "pt": "Abecásia e Ossétia do Sul",
@@ -1257,7 +1396,8 @@
 "fr": "Abkhazie et Ossétie du Sud",
 "de": "Abchasien und Südossetien",
 "zh": "阿布哈兹和南奥塞梯",
-"ja": "アブハジアと南オセチア"
+"ja": "アブハジアと南オセチア",
+"ar": "أبخازيا وأوسيتيا الجنوبية"
 },
 {
 "pt": "Dentro da Geórgia",
@@ -1266,7 +1406,8 @@
 "fr": "Dans la Géorgie",
 "de": "In Georgien",
 "zh": "归在格鲁吉亚境内",
-"ja": "ジョージアの中"
+"ja": "ジョージアの中",
+"ar": "داخل جورجيا"
 },
 {
 "pt": "Países separados",
@@ -1275,7 +1416,8 @@
 "fr": "Pays séparés",
 "de": "Eigene Länder",
 "zh": "单独的国家",
-"ja": "別の国"
+"ja": "別の国",
+"ar": "دولتان منفصلتان"
 },
 {
 "pt": "Dentro da Moldávia",
@@ -1284,7 +1426,8 @@
 "fr": "Dans la Moldavie",
 "de": "In Moldau",
 "zh": "归在摩尔多瓦境内",
-"ja": "モルドバの中"
+"ja": "モルドバの中",
+"ar": "داخل مولدوفا"
 },
 {
 "pt": "Dentro de Chipre",
@@ -1293,7 +1436,8 @@
 "fr": "Dans Chypre",
 "de": "In Zypern",
 "zh": "归在塞浦路斯境内",
-"ja": "キプロスの中"
+"ja": "キプロスの中",
+"ar": "داخل قبرص"
 },
 {
 "pt": "Crimeia e leste da Ucrânia",
@@ -1302,7 +1446,8 @@
 "fr": "Crimée et est de l’Ukraine",
 "de": "Krim und Osten der Ukraine",
 "zh": "克里米亚和乌克兰东部",
-"ja": "クリミアとウクライナ東部"
+"ja": "クリミアとウクライナ東部",
+"ar": "القرم وشرق أوكرانيا"
 },
 {
 "pt": "Dentro da Ucrânia",
@@ -1311,7 +1456,8 @@
 "fr": "Dans l’Ukraine",
 "de": "In der Ukraine",
 "zh": "归在乌克兰境内",
-"ja": "ウクライナの中"
+"ja": "ウクライナの中",
+"ar": "داخل أوكرانيا"
 },
 {
 "pt": "Parte da Rússia",
@@ -1320,7 +1466,8 @@
 "fr": "Partie de la Russie",
 "de": "Teil Russlands",
 "zh": "俄罗斯的一部分",
-"ja": "ロシアの一部"
+"ja": "ロシアの一部",
+"ar": "جزء من روسيا"
 },
 {
 "pt": "Colinas de Golã",
@@ -1329,7 +1476,8 @@
 "fr": "Plateau du Golan",
 "de": "Golanhöhen",
 "zh": "戈兰高地",
-"ja": "ゴラン高原"
+"ja": "ゴラン高原",
+"ar": "مرتفعات الجولان"
 },
 {
 "pt": "Não aparecem",
@@ -1338,7 +1486,8 @@
 "fr": "N’apparaissent pas",
 "de": "Nicht dargestellt",
 "zh": "没有画出",
-"ja": "示していない"
+"ja": "示していない",
+"ar": "لا تظهر"
 },
 {
 "pt": "Síria ou Israel",
@@ -1347,7 +1496,8 @@
 "fr": "Syrie ou Israël",
 "de": "Syrien oder Israel",
 "zh": "叙利亚或以色列",
-"ja": "シリアかイスラエル"
+"ja": "シリアかイスラエル",
+"ar": "سوريا أو إسرائيل"
 },
 {
 "pt": "Caxemira",
@@ -1356,7 +1506,8 @@
 "fr": "Cachemire",
 "de": "Kaschmir",
 "zh": "克什米尔",
-"ja": "カシミール"
+"ja": "カシミール",
+"ar": "كشمير"
 },
 {
 "pt": "Linha de controle",
@@ -1365,7 +1516,8 @@
 "fr": "Ligne de contrôle",
 "de": "Kontrolllinie",
 "zh": "以控制线为界",
-"ja": "管理ライン"
+"ja": "管理ライン",
+"ar": "خط السيطرة"
 },
 {
 "pt": "Toda da Índia",
@@ -1374,7 +1526,8 @@
 "fr": "Entièrement à l’Inde",
 "de": "Ganz bei Indien",
 "zh": "全部归印度",
-"ja": "すべてインド"
+"ja": "すべてインド",
+"ar": "كلها في الهند"
 },
 {
 "pt": "Arunachal Pradesh e Aksai Chin",
@@ -1383,7 +1536,8 @@
 "fr": "Arunachal Pradesh et Aksai Chin",
 "de": "Arunachal Pradesh und Aksai Chin",
 "zh": "阿鲁纳恰尔邦和阿克赛钦",
-"ja": "アルナーチャル・プラデーシュとアクサイチン"
+"ja": "アルナーチャル・プラデーシュとアクサイチン",
+"ar": "أروناتشال براديش وأكساي تشين"
 },
 {
 "pt": "Índia ou China",
@@ -1392,7 +1546,8 @@
 "fr": "Inde ou Chine",
 "de": "Indien oder China",
 "zh": "印度或中国",
-"ja": "インドか中国"
+"ja": "インドか中国",
+"ar": "الهند أو الصين"
 },
 {
 "pt": "Triângulo de Hala’ib e Bir Tawil",
@@ -1401,7 +1556,8 @@
 "fr": "Triangle de Hala’ib et Bir Tawil",
 "de": "Hala’ib-Dreieck und Bir Tawil",
 "zh": "哈拉伊卜三角区和比尔泰维勒",
-"ja": "ハライブ・トライアングルとビル・タウィール"
+"ja": "ハライブ・トライアングルとビル・タウィール",
+"ar": "مثلث حلايب وبئر طويل"
 },
 {
 "pt": "Egito ou Sudão",
@@ -1410,7 +1566,8 @@
 "fr": "Égypte ou Soudan",
 "de": "Ägypten oder Sudan",
 "zh": "埃及或苏丹",
-"ja": "エジプトかスーダン"
+"ja": "エジプトかスーダン",
+"ar": "مصر أو السودان"
 },
 {
 "pt": "Baía de Guantánamo",
@@ -1419,7 +1576,8 @@
 "fr": "Baie de Guantánamo",
 "de": "Bucht von Guantánamo",
 "zh": "关塔那摩湾",
-"ja": "グアンタナモ湾"
+"ja": "グアンタナモ湾",
+"ar": "خليج غوانتانامو"
 },
 {
 "pt": "Dentro de Cuba",
@@ -1428,7 +1586,8 @@
 "fr": "Dans Cuba",
 "de": "In Kuba",
 "zh": "归在古巴境内",
-"ja": "キューバの中"
+"ja": "キューバの中",
+"ar": "داخل كوبا"
 },
 {
 "pt": "Contar a base como território dos Estados Unidos",
@@ -1437,7 +1596,8 @@
 "fr": "Compter la base comme territoire des États-Unis",
 "de": "Die Basis als Gebiet der Vereinigten Staaten zählen",
 "zh": "把该基地算作美国领土",
-"ja": "基地をアメリカの領土と数える"
+"ja": "基地をアメリカの領土と数える",
+"ar": "احتساب القاعدة أرضًا للولايات المتحدة"
 },
 {
 "pt": "Cáspio: lago",
@@ -1446,7 +1606,8 @@
 "fr": "La Caspienne : un lac",
 "de": "Kaspisches Meer: ein See",
 "zh": "里海：湖泊",
-"ja": "カスピ海：湖"
+"ja": "カスピ海：湖",
+"ar": "بحر قزوين: بحيرة"
 },
 {
 "pt": "Tem cor própria, porque não se liga ao oceano. Cinco países chegam à margem: Azerbaijão, Irã, Cazaquistão, Rússia e Turcomenistão. Estar na margem não dá litoral.",
@@ -1455,7 +1616,8 @@
 "fr": "Elle a sa propre couleur, car elle n’est pas reliée à l’océan. Cinq pays atteignent sa rive : l’Azerbaïdjan, l’Iran, le Kazakhstan, la Russie et le Turkménistan. Être sur sa rive ne donne pas de littoral.",
 "de": "Es hat eine eigene Farbe, weil es nicht mit dem Ozean verbunden ist. Fünf Länder liegen an seinem Ufer: Aserbaidschan, Iran, Kasachstan, Russland und Turkmenistan. Dieses Ufer zählt nicht als Küste.",
 "zh": "它不与大洋相通，因此使用单独的颜色。有五个国家临里海：阿塞拜疆、伊朗、哈萨克斯坦、俄罗斯和土库曼斯坦。临里海不算有海岸。",
-"ja": "大洋につながっていないので、別の色にしています。アゼルバイジャン、イラン、カザフスタン、ロシア、トルクメニスタンの5か国が面しています。カスピ海に面していても、海岸があるとは数えません。"
+"ja": "大洋につながっていないので、別の色にしています。アゼルバイジャン、イラン、カザフスタン、ロシア、トルクメニスタンの5か国が面しています。カスピ海に面していても、海岸があるとは数えません。",
+"ar": "له لونه الخاص لأنه غير متصل بالمحيط. تطل عليه خمس دول: أذربيجان وإيران وكازاخستان وروسيا وتركمانستان. والإطلال عليه لا يُعدّ ساحلًا."
 },
 {
 "pt": "Mar Negro: mar",
@@ -1464,7 +1626,8 @@
 "fr": "La mer Noire : une mer",
 "de": "Schwarzes Meer: ein Meer",
 "zh": "黑海：海",
-"ja": "黒海：海"
+"ja": "黒海：海",
+"ar": "البحر الأسود: بحر"
 },
 {
 "pt": "Liga-se ao Mediterrâneo pelo Bósforo, que corta a Turquia em duas peças. Romênia, Bulgária, Ucrânia e Geórgia têm litoral de verdade.",
@@ -1473,7 +1636,8 @@
 "fr": "Elle rejoint la Méditerranée par le Bosphore, qui coupe la Turquie en deux pièces. La Roumanie, la Bulgarie, l’Ukraine et la Géorgie ont un vrai littoral.",
 "de": "Es ist über den Bosporus, der die Türkei in zwei Teile trennt, mit dem Mittelmeer verbunden. Rumänien, Bulgarien, die Ukraine und Georgien haben eine echte Küste.",
 "zh": "它经博斯普鲁斯海峡与地中海相通，海峡把土耳其分成两块。罗马尼亚、保加利亚、乌克兰和格鲁吉亚都有真正的海岸。",
-"ja": "トルコを二つに分けるボスポラス海峡で地中海とつながっています。ルーマニア、ブルガリア、ウクライナ、ジョージアには本当の海岸があります。"
+"ja": "トルコを二つに分けるボスポラス海峡で地中海とつながっています。ルーマニア、ブルガリア、ウクライナ、ジョージアには本当の海岸があります。",
+"ar": "يتصل بالبحر المتوسط عبر البوسفور الذي يقسم تركيا إلى قطعتين. ولرومانيا وبلغاريا وأوكرانيا وجورجيا ساحل حقيقي."
 },
 {
 "pt": "outros países, depois o mar",
@@ -1482,7 +1646,8 @@
 "fr": "d’autres pays, puis la mer",
 "de": "andere Länder, dann das Meer",
 "zh": "其他国家，然后才是海洋",
-"ja": "ほかの国々、その先に海"
+"ja": "ほかの国々、その先に海",
+"ar": "دول أخرى، ثم البحر"
 },
 {
 "pt": "Linha: conta.",
@@ -1491,7 +1656,8 @@
 "fr": "Une ligne : compte.",
 "de": "Eine Linie: zählt.",
 "zh": "一条线：算。",
-"ja": "線：数える。"
+"ja": "線：数える。",
+"ar": "خط: يُحسب."
 },
 {
 "pt": "Mesmo curta. Botsuana e Zâmbia dividem cerca de 150 metros em Kazungula.",
@@ -1500,7 +1666,8 @@
 "fr": "Même courte. Le Botswana et la Zambie partagent environ 150 mètres à Kazungula.",
 "de": "Auch eine kurze. Botswana und Sambia teilen bei Kazungula rund 150 Meter.",
 "zh": "再短也算。博茨瓦纳和赞比亚在卡宗古拉只有约150米的共同边界。",
-"ja": "短くても数えます。ボツワナとザンビアはカズングラで約150メートル接しています。"
+"ja": "短くても数えます。ボツワナとザンビアはカズングラで約150メートル接しています。",
+"ar": "حتى لو كان قصيرًا. تتقاسم بوتسوانا وزامبيا نحو 150 مترًا عند كازونغولا."
 },
 {
 "pt": "Canto: não conta.",
@@ -1509,7 +1676,8 @@
 "fr": "Un coin : ne compte pas.",
 "de": "Eine Ecke: zählt nicht.",
 "zh": "一个角：不算。",
-"ja": "角：数えない。"
+"ja": "角：数えない。",
+"ar": "زاوية: لا تُحسب."
 },
 {
 "pt": "Namíbia e Zimbábue quase se encontram no mesmo lugar, mas não têm fronteira.",
@@ -1518,7 +1686,8 @@
 "fr": "La Namibie et le Zimbabwe se rejoignent presque au même endroit, mais n’ont pas de frontière commune.",
 "de": "Namibia und Simbabwe treffen sich beinahe an derselben Stelle, haben aber keine gemeinsame Grenze.",
 "zh": "纳米比亚和津巴布韦在同一地点几乎相遇，但没有共同边界。",
-"ja": "ナミビアとジンバブエは同じ場所でほとんど出会いますが、国境は接していません。"
+"ja": "ナミビアとジンバブエは同じ場所でほとんど出会いますが、国境は接していません。",
+"ar": "تكاد ناميبيا وزيمبابوي تلتقيان في المكان نفسه، لكنهما لا تتقاسمان حدودًا."
 },
 {
 "pt": "Rio ou lago: conta.",
@@ -1527,7 +1696,8 @@
 "fr": "Un fleuve ou un lac : compte.",
 "de": "Fluss oder See: zählt.",
 "zh": "河流或湖泊：算。",
-"ja": "川や湖：数える。"
+"ja": "川や湖：数える。",
+"ar": "نهر أو بحيرة: يُحسب."
 },
 {
 "pt": "Se os países dividiram a água. A fronteira entre a República Democrática do Congo e a Tanzânia corre toda no lago Tanganica.",
@@ -1536,7 +1706,8 @@
 "fr": "Si les pays se sont partagé l’eau. La frontière entre la république démocratique du Congo et la Tanzanie passe entièrement dans le lac Tanganyika.",
 "de": "Wenn die Länder das Wasser aufgeteilt haben. Die Grenze zwischen der Demokratischen Republik Kongo und Tansania verläuft ganz im Tanganjikasee.",
 "zh": "前提是两国划分了水域。刚果民主共和国与坦桑尼亚的边界全部位于坦噶尼喀湖中。",
-"ja": "両国が水域を分けている場合です。コンゴ民主共和国とタンザニアの国境は、すべてタンガニーカ湖の中を通ります。"
+"ja": "両国が水域を分けている場合です。コンゴ民主共和国とタンザニアの国境は、すべてタンガニーカ湖の中を通ります。",
+"ar": "إذا كانت الدولتان قد قسمتا الماء. فالحدود بين جمهورية الكونغو الديمقراطية وتنزانيا تمر كلها في بحيرة تنجانيقا."
 },
 {
 "pt": "Ponte ou túnel: não conta.",
@@ -1545,7 +1716,8 @@
 "fr": "Un pont ou un tunnel : ne compte pas.",
 "de": "Brücke oder Tunnel: zählt nicht.",
 "zh": "桥梁或隧道：不算。",
-"ja": "橋やトンネル：数えない。"
+"ja": "橋やトンネル：数えない。",
+"ar": "جسر أو نفق: لا يُحسب."
 },
 {
 "pt": "França e Reino Unido, Suécia e Dinamarca, Arábia Saudita e Bahrein, Malásia e Singapura.",
@@ -1554,7 +1726,8 @@
 "fr": "France et Royaume-Uni, Suède et Danemark, Arabie saoudite et Bahreïn, Malaisie et Singapour.",
 "de": "Frankreich und das Vereinigte Königreich, Schweden und Dänemark, Saudi-Arabien und Bahrain, Malaysia und Singapur.",
 "zh": "法国和英国、瑞典和丹麦、沙特阿拉伯和巴林、马来西亚和新加坡。",
-"ja": "フランスとイギリス、スウェーデンとデンマーク、サウジアラビアとバーレーン、マレーシアとシンガポール。"
+"ja": "フランスとイギリス、スウェーデンとデンマーク、サウジアラビアとバーレーン、マレーシアとシンガポール。",
+"ar": "فرنسا والمملكة المتحدة، السويد والدنمارك، السعودية والبحرين، ماليزيا وسنغافورة."
 },
 {
 "pt": "Fronteiras no mar.",
@@ -1563,7 +1736,8 @@
 "fr": "Les frontières en mer.",
 "de": "Grenzen im Meer.",
 "zh": "海上边界。",
-"ja": "海上の境界。"
+"ja": "海上の境界。",
+"ar": "الحدود البحرية."
 },
 {
 "pt": "Quase todo país costeiro teria novos vizinhos. Seria outro mapa.",
@@ -1572,7 +1746,8 @@
 "fr": "Presque tous les pays côtiers auraient de nouveaux voisins. Ce serait une autre carte.",
 "de": "Fast jedes Küstenland bekäme neue Nachbarn. Es wäre eine andere Karte.",
 "zh": "几乎每个沿海国家都会多出新的邻国，那将是另一张地图。",
-"ja": "ほとんどの沿岸国に新しい隣国ができ、別の地図になってしまいます。"
+"ja": "ほとんどの沿岸国に新しい隣国ができ、別の地図になってしまいます。",
+"ar": "لكانت كل دولة ساحلية تقريبًا ستكسب جيرانًا جددًا. ستكون خريطة أخرى."
 },
 {
 "pt": "Antártida",
@@ -1581,7 +1756,8 @@
 "fr": "Antarctique",
 "de": "Antarktis",
 "zh": "南极洲",
-"ja": "南極"
+"ja": "南極",
+"ar": "القارة القطبية الجنوبية"
 },
 {
 "pt": "Antártida.",
@@ -1590,7 +1766,8 @@
 "fr": "L’Antarctique.",
 "de": "Antarktis.",
 "zh": "南极洲。",
-"ja": "南極。"
+"ja": "南極。",
+"ar": "القارة القطبية الجنوبية."
 },
 {
 "pt": "Não é país, e as reivindicações estão suspensas por tratado.",
@@ -1599,7 +1776,8 @@
 "fr": "Ce n’est pas un pays, et les revendications sont suspendues par un traité.",
 "de": "Sie ist kein Land, und die Ansprüche ruhen durch einen Vertrag.",
 "zh": "它不是国家，对它的领土主张已被条约冻结。",
-"ja": "国ではなく、領有権の主張は条約で凍結されています。"
+"ja": "国ではなく、領有権の主張は条約で凍結されています。",
+"ar": "ليست دولة، والمطالبات بها معلّقة بموجب معاهدة."
 },
 {
 "pt": "Territórios sem fronteira nova.",
@@ -1608,7 +1786,8 @@
 "fr": "Les territoires sans nouvelle frontière.",
 "de": "Gebiete ohne neue Grenze.",
 "zh": "不带来新边界的领土。",
-"ja": "新しい国境を生まない領土。"
+"ja": "新しい国境を生まない領土。",
+"ar": "أقاليم لا تنشئ حدودًا جديدة."
 },
 {
 "pt": "Hong Kong e Macau só tocam a China. Porto Rico e Bermudas estão cercados de mar. Da Groenlândia, só entra a Ilha Hans.",
@@ -1617,7 +1796,8 @@
 "fr": "Hong Kong et Macao ne touchent que la Chine. Porto Rico et les Bermudes sont entourés par la mer. Du Groenland, seule l’île Hans figure sur la carte.",
 "de": "Hongkong und Macau berühren nur China. Puerto Rico und Bermuda sind vom Meer umgeben. Von Grönland ist nur die Hans-Insel dabei.",
 "zh": "香港和澳门只与中国内地相接。波多黎各和百慕大四面环海。格陵兰只收录了汉斯岛。",
-"ja": "香港とマカオは中国本土にしか接していません。プエルトリコとバミューダは海に囲まれています。グリーンランドはハンス島だけを載せています。"
+"ja": "香港とマカオは中国本土にしか接していません。プエルトリコとバミューダは海に囲まれています。グリーンランドはハンス島だけを載せています。",
+"ar": "هونغ كونغ وماكاو لا تلامسان إلا الصين. وبورتوريكو وبرمودا يحيط بهما البحر. ومن غرينلاند لا تدخل إلا جزيرة هانز."
 },
 {
 "pt": "Estados de fato fora da ONU.",
@@ -1626,7 +1806,8 @@
 "fr": "Les États de fait hors de l’ONU.",
 "de": "De-facto-Staaten außerhalb der UNO.",
 "zh": "联合国以外的事实国家。",
-"ja": "国連に入っていない事実上の国家。"
+"ja": "国連に入っていない事実上の国家。",
+"ar": "دول أمر واقع خارج الأمم المتحدة."
 },
 {
 "pt": "Abecásia, Ossétia do Sul, Transnístria, Chipre do Norte e Somalilândia ficam dentro do país que os reivindica.",
@@ -1635,7 +1816,8 @@
 "fr": "L’Abkhazie, l’Ossétie du Sud, la Transnistrie, Chypre du Nord et le Somaliland restent dans le pays qui les revendique.",
 "de": "Abchasien, Südossetien, Transnistrien, Nordzypern und Somaliland bleiben in dem Land, das sie beansprucht.",
 "zh": "阿布哈兹、南奥塞梯、德涅斯特河沿岸、北塞浦路斯和索马里兰，都归在对其主张主权的国家境内。",
-"ja": "アブハジア、南オセチア、トランスニストリア、北キプロス、ソマリランドは、領有を主張する国の中に含めています。"
+"ja": "アブハジア、南オセチア、トランスニストリア、北キプロス、ソマリランドは、領有を主張する国の中に含めています。",
+"ar": "تبقى أبخازيا وأوسيتيا الجنوبية وترانسنيستريا وشمال قبرص وأرض الصومال داخل الدولة التي تطالب بها."
 },
 {
 "pt": "Canais artificiais.",
@@ -1644,7 +1826,8 @@
 "fr": "Les canaux artificiels.",
 "de": "Künstliche Kanäle.",
 "zh": "人工运河。",
-"ja": "人工の運河。"
+"ja": "人工の運河。",
+"ar": "القنوات الاصطناعية."
 },
 {
 "pt": "Suez e Panamá não cortam o Egito nem o Panamá em dois. Nas versões com mares, aparecem como linha pontilhada azul.",
@@ -1653,7 +1836,8 @@
 "fr": "Suez et Panama ne coupent en deux ni l’Égypte ni le Panama. Dans les versions avec mers, ils apparaissent en pointillés bleus.",
 "de": "Suez- und Panamakanal teilen weder Ägypten noch Panama. In den Fassungen mit Meeren erscheinen sie als blaue gepunktete Linie.",
 "zh": "苏伊士运河和巴拿马运河没有把埃及和巴拿马一分为二。在含海洋的版本中，它们以蓝色点线表示。",
-"ja": "スエズ運河とパナマ運河は、エジプトとパナマを二つに分けるものとはしていません。海のある版では、青い点線で示しています。"
+"ja": "スエズ運河とパナマ運河は、エジプトとパナマを二つに分けるものとはしていません。海のある版では、青い点線で示しています。",
+"ar": "لا تقسم قناتا السويس وبنما مصر أو بنما إلى قسمين. وفي النسختين ذواتي البحار تظهران خطًا منقطًا أزرق."
 },
 {
 "pt": "Bases alugadas e embaixadas.",
@@ -1662,7 +1846,8 @@
 "fr": "Les bases louées et les ambassades.",
 "de": "Gepachtete Basen und Botschaften.",
 "zh": "租用的基地和使馆。",
-"ja": "租借した基地と大使館。"
+"ja": "租借した基地と大使館。",
+"ar": "القواعد المؤجرة والسفارات."
 },
 {
 "pt": "Guantánamo continua sendo Cuba. Dhekelia entra porque o Reino Unido tem a soberania, não um aluguel.",
@@ -1671,7 +1856,8 @@
 "fr": "Guantánamo reste cubain. Dhekelia figure sur la carte parce que le Royaume-Uni y exerce la souveraineté, et non un bail.",
 "de": "Guantánamo bleibt Kuba. Dekelia ist dabei, weil das Vereinigte Königreich dort die Hoheit hat und keinen Pachtvertrag.",
 "zh": "关塔那摩仍是古巴领土。收录德凯利亚，是因为英国对它拥有主权，而不是租用。",
-"ja": "グアンタナモはキューバのままです。デケリアを載せたのは、イギリスがもつのが賃借権ではなく主権だからです。"
+"ja": "グアンタナモはキューバのままです。デケリアを載せたのは、イギリスがもつのが賃借権ではなく主権だからです。",
+"ar": "غوانتانامو ما زالت كوبا. وتدخل ديكيليا لأن للمملكة المتحدة السيادة عليها، لا مجرد إيجار."
 },
 {
 "pt": "Retalhos na fronteira.",
@@ -1680,7 +1866,8 @@
 "fr": "Les fragments à la frontière.",
 "de": "Flicken an der Grenze.",
 "zh": "边界上的零碎地块。",
-"ja": "国境の細かな飛び地。"
+"ja": "国境の細かな飛び地。",
+"ar": "الحدود المرقّعة."
 },
 {
 "pt": "Baarle, entre Bélgica e Países Baixos, tem mais de vinte. Nenhum cria vizinho novo.",
@@ -1689,7 +1876,8 @@
 "fr": "Baerle, entre la Belgique et les Pays-Bas, en compte plus de vingt. Aucun ne crée de nouveau voisin.",
 "de": "Baarle, zwischen Belgien und den Niederlanden, hat über zwanzig. Keiner schafft einen neuen Nachbarn.",
 "zh": "比利时与荷兰之间的巴勒有二十多块，但没有一块带来新的邻国。",
-"ja": "ベルギーとオランダの間のバールレには20以上ありますが、新しい隣国を生むものはありません。"
+"ja": "ベルギーとオランダの間のバールレには20以上ありますが、新しい隣国を生むものはありません。",
+"ar": "في بارله، بين بلجيكا وهولندا، أكثر من عشرين قطعة أرض. ولا تنشئ أيٌّ منها جارًا جديدًا."
 },
 {
 "pt": "Comprimento.",
@@ -1698,7 +1886,8 @@
 "fr": "La longueur.",
 "de": "Länge.",
 "zh": "长度。",
-"ja": "長さ。"
+"ja": "長さ。",
+"ar": "الطول."
 },
 {
 "pt": "Uma fronteira de 150 metros vale o mesmo que uma de 7 mil quilômetros.",
@@ -1707,7 +1896,8 @@
 "fr": "Une frontière de 150 mètres vaut autant qu’une frontière de 7 000 kilomètres.",
 "de": "Eine Grenze von 150 Metern zählt so viel wie eine von 7000 Kilometern.",
 "zh": "150米的边界与7000公里的边界同等对待。",
-"ja": "150メートルの国境も7000キロメートルの国境も、同じ重みです。"
+"ja": "150メートルの国境も7000キロメートルの国境も、同じ重みです。",
+"ar": "حدود طولها 150 مترًا تساوي حدودًا طولها 7000 كيلومتر."
 },
 {
 "pt": "base mledoze, nas regras",
@@ -1716,7 +1906,8 @@
 "fr": "base mledoze, selon les règles",
 "de": "Quelle mledoze, nach den Regeln",
 "zh": "mledoze 数据，按本图规则",
-"ja": "mledoze のデータ（規則適用後）"
+"ja": "mledoze のデータ（規則適用後）",
+"ar": "مصدر mledoze، بقواعدنا"
 },
 {
 "pt": "acrescentadas por nós",
@@ -1725,7 +1916,8 @@
 "fr": "ajoutées par nous",
 "de": "von uns ergänzt",
 "zh": "由我们补充",
-"ja": "私たちが追加"
+"ja": "私たちが追加",
+"ar": "أضفناها نحن"
 },
 {
 "pt": "lista de fronteiras",
@@ -1734,7 +1926,8 @@
 "fr": "liste des frontières",
 "de": "Liste der Grenzen",
 "zh": "边界清单",
-"ja": "国境のリスト"
+"ja": "国境のリスト",
+"ar": "قائمة الحدود"
 },
 {
 "pt": "em cada um dos 7 desenhos",
@@ -1743,7 +1936,8 @@
 "fr": "dans chacun des 7 dessins",
 "de": "in jeder der 7 Zeichnungen",
 "zh": "7张图中的每一张",
-"ja": "7つの図それぞれで"
+"ja": "7つの図それぞれで",
+"ar": "في كل رسم من الرسوم السبعة"
 },
 {
 "pt": "no mapa comum",
@@ -1752,7 +1946,8 @@
 "fr": "sur la carte ordinaire",
 "de": "auf der gewöhnlichen Karte",
 "zh": "普通地图",
-"ja": "通常の地図で"
+"ja": "通常の地図で",
+"ar": "في الخريطة المعتادة"
 },
 {
 "pt": "geodatasource",
@@ -1761,7 +1956,8 @@
 "fr": "geodatasource",
 "de": "geodatasource",
 "zh": "geodatasource",
-"ja": "geodatasource"
+"ja": "geodatasource",
+"ar": "geodatasource"
 },
 {
 "pt": "Só difere no Kosovo, que ela não separa.",
@@ -1770,7 +1966,8 @@
 "fr": "Ne diffère que sur le Kosovo, non séparé.",
 "de": "Weicht nur beim Kosovo ab (nicht getrennt).",
 "zh": "只有科索沃不同：它没有单独列出。",
-"ja": "違いはコソボだけ（分けていない）。"
+"ja": "違いはコソボだけ（分けていない）。",
+"ar": "يختلف في كوسوفو فقط، إذ لا يفصلها."
 },
 {
 "pt": "Nenhuma a mais. As 5 que faltam",
@@ -1779,7 +1976,8 @@
 "fr": "Aucune en trop. Les 5 manquantes",
 "de": "Keine zu viel. Die 5 fehlenden",
 "zh": "没有多余的。缺少的5条",
-"ja": "余分はなし。足りない5つは"
+"ja": "余分はなし。足りない5つは",
+"ar": "لا زيادة. والخمسة الناقصة"
 },
 {
 "pt": "são pequenas demais para a escala.",
@@ -1788,7 +1986,8 @@
 "fr": "sont trop petites pour l’échelle.",
 "de": "sind für den Maßstab zu klein.",
 "zh": "在这个比例下太小。",
-"ja": "この縮尺では小さすぎます。"
+"ja": "この縮尺では小さすぎます。",
+"ar": "صغيرة جدًا على هذا المقياس."
 },
 {
 "pt": "Separado",
@@ -1797,7 +1996,8 @@
 "fr": "Séparé",
 "de": "Getrennt",
 "zh": "单独画出",
-"ja": "別に示す"
+"ja": "別に示す",
+"ar": "منفصلة"
 },
 {
 "pt": "Taiwan e Saara Ocidental",
@@ -1806,7 +2006,8 @@
 "fr": "Taïwan et Sahara occidental",
 "de": "Taiwan und Westsahara",
 "zh": "台湾和西撒哈拉",
-"ja": "台湾と西サハラ"
+"ja": "台湾と西サハラ",
+"ar": "تايوان والصحراء الغربية"
 },
 {
 "pt": "Separados",
@@ -1815,7 +2016,8 @@
 "fr": "Séparés",
 "de": "Getrennt",
 "zh": "单独画出",
-"ja": "別に示す"
+"ja": "別に示す",
+"ar": "منفصلتان"
 },
 {
 "pt": "Separados, com hachura",
@@ -1824,7 +2026,8 @@
 "fr": "Séparés, avec hachures",
 "de": "Getrennt, schraffiert",
 "zh": "单独画出，加斜线",
-"ja": "別に示し、斜線を付ける"
+"ja": "別に示し、斜線を付ける",
+"ar": "منفصلتان، مظللتان"
 },
 {
 "pt": "Separada",
@@ -1833,7 +2036,8 @@
 "fr": "Séparé",
 "de": "Getrennt",
 "zh": "单独画出",
-"ja": "別に示す"
+"ja": "別に示す",
+"ar": "منفصلة"
 },
 {
 "pt": "Não aparece",
@@ -1842,7 +2046,8 @@
 "fr": "N’apparaît pas",
 "de": "Nicht dargestellt",
 "zh": "没有画出",
-"ja": "示していない"
+"ja": "示していない",
+"ar": "لا تظهر"
 },
 {
 "pt": "Aparece",
@@ -1851,7 +2056,8 @@
 "fr": "Apparaît",
 "de": "Dargestellt",
 "zh": "画出",
-"ja": "示す"
+"ja": "示す",
+"ar": "تظهر"
 },
 {
 "pt": "Só a Guiana Francesa",
@@ -1860,7 +2066,8 @@
 "fr": "Seulement la Guyane",
 "de": "Nur Französisch-Guayana",
 "zh": "只有法属圭亚那",
-"ja": "フランス領ギアナだけ"
+"ja": "フランス領ギアナだけ",
+"ar": "غويانا الفرنسية فقط"
 },
 {
 "pt": "Quase os mesmos que aqui",
@@ -1869,7 +2076,8 @@
 "fr": "Presque les mêmes qu’ici",
 "de": "Fast dieselben wie hier",
 "zh": "与本图几乎相同",
-"ja": "この地図とほぼ同じ"
+"ja": "この地図とほぼ同じ",
+"ar": "تقريبًا كما هنا"
 },
 {
 "pt": "14 peças",
@@ -1878,7 +2086,8 @@
 "fr": "14 pièces",
 "de": "14 Teile",
 "zh": "14块",
-"ja": "14の部分"
+"ja": "14の部分",
+"ar": "14 قطعة"
 },
 {
 "pt": "Saída da Bósnia para o mar",
@@ -1887,7 +2096,8 @@
 "fr": "Accès de la Bosnie à la mer",
 "de": "Bosniens Zugang zum Meer",
 "zh": "波黑的出海口",
-"ja": "ボスニアの海への出口"
+"ja": "ボスニアの海への出口",
+"ar": "منفذ البوسنة إلى البحر"
 },
 {
 "pt": "Não separa Dubrovnik",
@@ -1896,7 +2106,8 @@
 "fr": "Ne sépare pas Dubrovnik",
 "de": "Trennt Dubrovnik nicht ab",
 "zh": "没有分开杜布罗夫尼克",
-"ja": "ドゥブロヴニクを分けない"
+"ja": "ドゥブロヴニクを分けない",
+"ar": "لا يفصل دوبروفنيك"
 },
 {
 "pt": "Separa Dubrovnik",
@@ -1905,7 +2116,8 @@
 "fr": "Sépare Dubrovnik",
 "de": "Trennt Dubrovnik ab",
 "zh": "分开杜布罗夫尼克",
-"ja": "ドゥブロヴニクを分ける"
+"ja": "ドゥブロヴニクを分ける",
+"ar": "يفصل دوبروفنيك"
 },
 {
 "pt": "Mar Negro",
@@ -1914,7 +2126,8 @@
 "fr": "Mer Noire",
 "de": "Schwarzes Meer",
 "zh": "黑海",
-"ja": "黒海"
+"ja": "黒海",
+"ar": "البحر الأسود"
 },
 {
 "pt": "Fechado",
@@ -1923,7 +2136,8 @@
 "fr": "Fermée",
 "de": "Geschlossen",
 "zh": "封闭",
-"ja": "閉じている"
+"ja": "閉じている",
+"ar": "مغلق"
 },
 {
 "pt": "Ligado ao Mediterrâneo",
@@ -1932,7 +2146,8 @@
 "fr": "Reliée à la Méditerranée",
 "de": "Mit dem Mittelmeer verbunden",
 "zh": "与地中海相通",
-"ja": "地中海とつながる"
+"ja": "地中海とつながる",
+"ar": "متصل بالبحر المتوسط"
 },
 {
 "pt": "Cáspio",
@@ -1941,7 +2156,8 @@
 "fr": "Caspienne",
 "de": "Kaspisches Meer",
 "zh": "里海",
-"ja": "カスピ海"
+"ja": "カスピ海",
+"ar": "بحر قزوين"
 },
 {
 "pt": "Igual ao mar",
@@ -1950,7 +2166,8 @@
 "fr": "Comme la mer",
 "de": "Wie das Meer",
 "zh": "与海洋相同",
-"ja": "海と同じ"
+"ja": "海と同じ",
+"ar": "مثل البحر"
 },
 {
 "pt": "Lago, com cor própria",
@@ -1959,7 +2176,8 @@
 "fr": "Lac, avec sa propre couleur",
 "de": "See, mit eigener Farbe",
 "zh": "湖泊，单独的颜色",
-"ja": "湖として別の色"
+"ja": "湖として別の色",
+"ar": "بحيرة، بلونها الخاص"
 },
 {
 "pt": "Pontes e túneis",
@@ -1968,7 +2186,8 @@
 "fr": "Ponts et tunnels",
 "de": "Brücken und Tunnel",
 "zh": "桥梁和隧道",
-"ja": "橋とトンネル"
+"ja": "橋とトンネル",
+"ar": "الجسور والأنفاق"
 },
 {
 "pt": "Contam",
@@ -1977,7 +2196,8 @@
 "fr": "Comptent",
 "de": "Zählen",
 "zh": "算",
-"ja": "数える"
+"ja": "数える",
+"ar": "تُحسب"
 },
 {
 "pt": "Não contam",
@@ -1986,7 +2206,8 @@
 "fr": "Ne comptent pas",
 "de": "Zählen nicht",
 "zh": "不算",
-"ja": "数えない"
+"ja": "数えない",
+"ar": "لا تُحسب"
 },
 {
 "pt": "A República Centro-Africana não toca o Gabão.",
@@ -1995,7 +2216,8 @@
 "fr": "La République centrafricaine ne touche pas le Gabon.",
 "de": "Die Zentralafrikanische Republik berührt Gabun nicht.",
 "zh": "中非与加蓬并不接壤。",
-"ja": "中央アフリカ共和国はガボンと接していない。"
+"ja": "中央アフリカ共和国はガボンと接していない。",
+"ar": "لا تلامس جمهورية أفريقيا الوسطى الغابون."
 },
 {
 "pt": "Na disposição em retângulos, um país largo alcança um vizinho a mais.",
@@ -2004,7 +2226,8 @@
 "fr": "Dans une disposition en rectangles, un pays large atteint un voisin de trop.",
 "de": "In einer Anordnung aus Rechtecken erreicht ein breites Land einen Nachbarn zu viel.",
 "zh": "在由长方形组成的布局中，较宽的国家会多碰到一个邻国。",
-"ja": "長方形の配置では、幅の広い国が余分な隣国に届いてしまう。"
+"ja": "長方形の配置では、幅の広い国が余分な隣国に届いてしまう。",
+"ar": "في توزيع من المستطيلات، تصل دولة عريضة إلى جار زائد."
 },
 {
 "pt": "Não se tocam. O programa acusa fronteira sobrando.",
@@ -2013,7 +2236,8 @@
 "fr": "Ils ne se touchent pas. Le programme signale toute frontière en trop.",
 "de": "Sie berühren sich nicht. Das Programm meldet jede überzählige Grenze.",
 "zh": "两国不相接。程序会标出多余的边界。",
-"ja": "接していません。余分な国境はプログラムが知らせます。"
+"ja": "接していません。余分な国境はプログラムが知らせます。",
+"ar": "لا تتلامسان. ويُنبّه البرنامج إلى أي حدود زائدة."
 },
 {
 "pt": "O canto da Coreia do Sul encosta na China.",
@@ -2022,7 +2246,8 @@
 "fr": "Le coin de la Corée du Sud touche la Chine.",
 "de": "Die Ecke Südkoreas berührt China.",
 "zh": "韩国的一角碰到了中国。",
-"ja": "韓国の角が中国に触れている。"
+"ja": "韓国の角が中国に触れている。",
+"ar": "زاوية كوريا الجنوبية تلامس الصين."
 },
 {
 "pt": "Retângulos alinhados se encontram nos cantos.",
@@ -2031,7 +2256,8 @@
 "fr": "Des rectangles alignés se rejoignent aux coins.",
 "de": "Ausgerichtete Rechtecke treffen sich an den Ecken.",
 "zh": "对齐的长方形会在角上相遇。",
-"ja": "そろえた長方形は角で出会う。"
+"ja": "そろえた長方形は角で出会う。",
+"ar": "المستطيلات المصفوفة تلتقي عند زواياها."
 },
 {
 "pt": "Não se tocam. A Coreia do Sul só toca a do Norte.",
@@ -2040,7 +2266,8 @@
 "fr": "Elles ne se touchent pas. La Corée du Sud ne touche que celle du Nord.",
 "de": "Sie berühren sich nicht. Südkorea berührt nur Nordkorea.",
 "zh": "两国不相接。韩国只与朝鲜相接。",
-"ja": "接していません。韓国が接するのは北朝鮮だけです。"
+"ja": "接していません。韓国が接するのは北朝鮮だけです。",
+"ar": "لا تتلامسان. كوريا الجنوبية لا تلامس إلا كوريا الشمالية."
 },
 {
 "pt": "O Uzbequistão deixou de ser duplamente sem litoral.",
@@ -2049,7 +2276,8 @@
 "fr": "L’Ouzbékistan n’est plus doublement enclavé.",
 "de": "Usbekistan ist kein doppelter Binnenstaat mehr.",
 "zh": "乌兹别克斯坦不再是双重内陆国。",
-"ja": "ウズベキスタンが二重内陸国でなくなっている。"
+"ja": "ウズベキスタンが二重内陸国でなくなっている。",
+"ar": "لم تعد أوزبكستان حبيسة مرتين."
 },
 {
 "pt": "O Cáspio foi desenhado como mar.",
@@ -2058,7 +2286,8 @@
 "fr": "La Caspienne a été dessinée comme une mer.",
 "de": "Das Kaspische Meer wurde als Meer gezeichnet.",
 "zh": "里海被画成了海。",
-"ja": "カスピ海が海として描かれた。"
+"ja": "カスピ海が海として描かれた。",
+"ar": "رُسم بحر قزوين بحرًا."
 },
 {
 "pt": "Continua sendo, porque o Cáspio é lago.",
@@ -2067,7 +2296,8 @@
 "fr": "Il l’est toujours, car la Caspienne est un lac.",
 "de": "Usbekistan bleibt es, weil das Kaspische Meer ein See ist.",
 "zh": "它仍然是，因为里海是湖泊。",
-"ja": "二重内陸国のままです。カスピ海は湖だからです。"
+"ja": "二重内陸国のままです。カスピ海は湖だからです。",
+"ar": "ما زالت كذلك، لأن قزوين بحيرة."
 },
 {
 "pt": "O mar Negro não é um lago.",
@@ -2076,7 +2306,8 @@
 "fr": "La mer Noire n’est pas un lac.",
 "de": "Das Schwarze Meer ist kein See.",
 "zh": "黑海不是湖泊。",
-"ja": "黒海は湖ではない。"
+"ja": "黒海は湖ではない。",
+"ar": "البحر الأسود ليس بحيرة."
 },
 {
 "pt": "A Turquia em bloco único fecha a passagem.",
@@ -2085,7 +2316,8 @@
 "fr": "La Turquie en un seul bloc ferme le passage.",
 "de": "Die Türkei als ein Block schließt die Durchfahrt.",
 "zh": "土耳其画成一整块，就封住了通道。",
-"ja": "トルコを一つにまとめると通り道がふさがる。"
+"ja": "トルコを一つにまとめると通り道がふさがる。",
+"ar": "تركيا كتلةً واحدة تغلق الممر."
 },
 {
 "pt": "Aberto pelo Bósforo, com a Trácia separada.",
@@ -2094,7 +2326,8 @@
 "fr": "Ouverte par le Bosphore, avec la Thrace séparée.",
 "de": "Über den Bosporus offen, mit getrenntem Thrakien.",
 "zh": "经博斯普鲁斯海峡相通，色雷斯单独画出。",
-"ja": "トラキアを分け、ボスポラス海峡で開いています。"
+"ja": "トラキアを分け、ボスポラス海峡で開いています。",
+"ar": "مفتوح عبر البوسفور، مع فصل تراقيا."
 },
 {
 "pt": "Por que há três retângulos para Croácia e Bósnia?",
@@ -2103,7 +2336,8 @@
 "fr": "Pourquoi y a-t-il trois rectangles pour la Croatie et la Bosnie ?",
 "de": "Warum gibt es drei Rechtecke für Kroatien und Bosnien?",
 "zh": "为什么克罗地亚和波黑有三个长方形？",
-"ja": "クロアチアとボスニアに長方形が三つあるのはなぜか。"
+"ja": "クロアチアとボスニアに長方形が三つあるのはなぜか。",
+"ar": "لماذا ثلاثة مستطيلات لكرواتيا والبوسنة؟"
 },
 {
 "pt": "A Bósnia precisa chegar ao mar.",
@@ -2112,7 +2346,8 @@
 "fr": "La Bosnie doit atteindre la mer.",
 "de": "Bosnien muss das Meer erreichen.",
 "zh": "波黑需要通到海边。",
-"ja": "ボスニアが海に出る必要がある。"
+"ja": "ボスニアが海に出る必要がある。",
+"ar": "البوسنة تحتاج إلى الوصول إلى البحر."
 },
 {
 "pt": "Mesma solução, com a peça identificada como Dubrovnik.",
@@ -2121,7 +2356,8 @@
 "fr": "Même solution, avec la pièce identifiée comme Dubrovnik.",
 "de": "Dieselbe Lösung, das Teil ist als Dubrovnik benannt.",
 "zh": "同样的办法，并标明该块是杜布罗夫尼克。",
-"ja": "同じ解決法で、その部分をドゥブロヴニクと示しています。"
+"ja": "同じ解決法で、その部分をドゥブロヴニクと示しています。",
+"ar": "الحل نفسه، مع تسمية القطعة دوبروفنيك."
 },
 {
 "pt": "Por que dividir o Reino Unido e não a Indonésia?",
@@ -2130,7 +2366,8 @@
 "fr": "Pourquoi diviser le Royaume-Uni et pas l’Indonésie ?",
 "de": "Warum wird das Vereinigte Königreich geteilt und Indonesien nicht?",
 "zh": "为什么拆分英国，却不拆分印度尼西亚？",
-"ja": "イギリスを分けて、インドネシアを分けないのはなぜか。"
+"ja": "イギリスを分けて、インドネシアを分けないのはなぜか。",
+"ar": "لماذا تُقسم المملكة المتحدة ولا تُقسم إندونيسيا؟"
 },
 {
 "pt": "Só se divide quando um bloco único não resolve.",
@@ -2139,7 +2376,8 @@
 "fr": "On ne divise que lorsqu’un seul bloc ne suffit pas.",
 "de": "Geteilt wird nur, wenn ein einziger Block nicht genügt.",
 "zh": "只有在一整块行不通时才拆分。",
-"ja": "一つにまとめられないときだけ分ける。"
+"ja": "一つにまとめられないときだけ分ける。",
+"ar": "لا تُقسم الدولة إلا حين لا تكفي كتلة واحدة."
 },
 {
 "pt": "Mesma regra, explicada acima.",
@@ -2148,7 +2386,8 @@
 "fr": "Même règle, expliquée plus haut.",
 "de": "Dieselbe Regel, oben erklärt.",
 "zh": "同样的规则，见上文。",
-"ja": "同じ規則です。上で説明しています。"
+"ja": "同じ規則です。上で説明しています。",
+"ar": "القاعدة نفسها، مشروحة أعلاه."
 },
 {
 "pt": "Metodologia do mapa topológico",
@@ -2157,7 +2396,8 @@
 "fr": "Méthodologie de la carte topologique",
 "de": "Methodik der topologischen Karte",
 "zh": "拓扑地图的制图方法",
-"ja": "トポロジカルマップの作成方法"
+"ja": "トポロジカルマップの作成方法",
+"ar": "منهجية الخريطة الطوبولوجية"
 },
 {
 "pt": "Península e Bornéu viram um bloco só.",
@@ -2166,7 +2406,8 @@
 "fr": "La péninsule et Bornéo forment un seul bloc.",
 "de": "Halbinsel und Borneo werden ein einziger Block.",
 "zh": "马来半岛和婆罗洲合并为一块。",
-"ja": "半島部とボルネオを一つにまとめています。"
+"ja": "半島部とボルネオを一つにまとめています。",
+"ar": "تصبح شبه الجزيرة وبورنيو كتلة واحدة."
 },
 {
 "pt": "Cercado pela África do Sul.",
@@ -2175,7 +2416,8 @@
 "fr": "Entouré par l’Afrique du Sud.",
 "de": "Von Südafrika umgeben.",
 "zh": "被南非包围。",
-"ja": "南アフリカに囲まれています。"
+"ja": "南アフリカに囲まれています。",
+"ar": "تحيط بها جنوب أفريقيا."
 },
 {
 "pt": "San Marino e Vaticano",
@@ -2184,7 +2426,8 @@
 "fr": "Saint-Marin et le Vatican",
 "de": "San Marino und Vatikanstadt",
 "zh": "圣马力诺和梵蒂冈",
-"ja": "サンマリノとバチカン"
+"ja": "サンマリノとバチカン",
+"ar": "سان مارينو والفاتيكان"
 },
 {
 "pt": "Os dois dentro da Itália.",
@@ -2193,7 +2436,8 @@
 "fr": "Tous deux à l’intérieur de l’Italie.",
 "de": "Beide in Italien.",
 "zh": "两国都在意大利境内。",
-"ja": "どちらもイタリアの中にあります。"
+"ja": "どちらもイタリアの中にあります。",
+"ar": "كلتاهما داخل إيطاليا."
 },
 {
 "pt": "2ª base",
@@ -2202,7 +2446,8 @@
 "fr": "2e base",
 "de": "2. Quelle",
 "zh": "第二数据源",
-"ja": "第2の出典"
+"ja": "第2の出典",
+"ar": "المصدر الثاني"
 },
 {
 "pt": "E se o mar também fosse peça?",
@@ -2211,7 +2456,8 @@
 "fr": "Et si la mer était aussi une pièce ?",
 "de": "Und wenn auch das Meer ein Teil wäre?",
 "zh": "如果海洋也是图块呢？",
-"ja": "海も一つの部分だとしたら"
+"ja": "海も一つの部分だとしたら",
+"ar": "ماذا لو كان البحر قطعة أيضًا؟"
 },
 {
 "pt": "As duas versões com mares e oceanos são uma experiência. Nelas, 24 mares e oceanos viram peças com nome. Além de quem faz fronteira com quem, elas mostram quem tem costa em qual mar: são 236 pares de país e mar e 35 encontros entre mares. A Rússia é quem toca mais mares: sete.",
@@ -2220,7 +2466,8 @@
 "fr": "Les deux versions avec mers et océans sont une expérience. 24 mers et océans y deviennent des pièces nommées. En plus de qui est voisin de qui, elles montrent qui a un littoral sur quelle mer : 236 paires pays-mer et 35 contacts entre mers. La Russie en touche le plus : sept.",
 "de": "Die beiden Fassungen mit Meeren und Ozeanen sind ein Experiment. Darin werden 24 Meere und Ozeane zu benannten Teilen. Sie zeigen nicht nur, wer an wen grenzt, sondern auch, wer an welchem Meer eine Küste hat: 236 Paare aus Land und Meer und 35 Berührungen zwischen Meeren. Russland berührt die meisten: sieben.",
 "zh": "两个含海洋的版本是一次尝试。其中24个海和洋成为有名称的图块。除了谁与谁接壤，它们还显示谁在哪片海有海岸：共有236对国家与海域、35处海域相接。俄罗斯接触的海域最多，有七个。",
-"ja": "海と大洋入りの2つの版は実験です。24の海と大洋を、名前のある部分にしました。どの国どうしが接しているかに加えて、どの国がどの海に面しているかも示します。国と海の組み合わせは236、海どうしの接触は35です。最も多くの海に面しているのはロシアで、七つです。"
+"ja": "海と大洋入りの2つの版は実験です。24の海と大洋を、名前のある部分にしました。どの国どうしが接しているかに加えて、どの国がどの海に面しているかも示します。国と海の組み合わせは236、海どうしの接触は35です。最も多くの海に面しているのはロシアで、七つです。",
+"ar": "النسختان ذواتا البحار والمحيطات تجربة. فيهما يصبح 24 بحرًا ومحيطًا قطعًا مسماة. وإلى جانب من يجاور من، تُظهران من له ساحل على أي بحر: هناك 236 زوجًا من دولة وبحر و35 التقاء بين البحار. وروسيا هي الأكثر تلامسًا: سبعة."
 },
 {
 "pt": "Do Mediterrâneo ao mar Negro",
@@ -2229,7 +2476,8 @@
 "fr": "De la Méditerranée à la mer Noire",
 "de": "Vom Mittelmeer zum Schwarzen Meer",
 "zh": "从地中海到黑海",
-"ja": "地中海から黒海まで"
+"ja": "地中海から黒海まで",
+"ar": "من البحر المتوسط إلى البحر الأسود"
 },
 {
 "pt": "O Adriático e o Egeu tocam o Mediterrâneo. O mar Negro só toca o Egeu, pelos estreitos da Turquia.",
@@ -2238,7 +2486,8 @@
 "fr": "L’Adriatique et l’Égée touchent la Méditerranée. La mer Noire ne touche que l’Égée, par les détroits turcs.",
 "de": "Adria und Ägäis berühren das Mittelmeer. Das Schwarze Meer berührt nur die Ägäis, über die türkischen Meerengen.",
 "zh": "亚得里亚海和爱琴海与地中海相接。黑海只经土耳其海峡与爱琴海相接。",
-"ja": "アドリア海とエーゲ海は地中海に接しています。黒海が接するのは、トルコの海峡を通じたエーゲ海だけです。"
+"ja": "アドリア海とエーゲ海は地中海に接しています。黒海が接するのは、トルコの海峡を通じたエーゲ海だけです。",
+"ar": "يلامس البحران الأدرياتيكي وإيجه البحر المتوسط. ولا يلامس البحر الأسود إلا بحر إيجه، عبر المضائق التركية."
 },
 {
 "pt": "<b>O Pacífico fica em volta de tudo.</b> Vistos do lado oposto do globo, os outros mares e continentes cabem dentro dele, e nenhum precisa ser cortado na borda do mapa.",
@@ -2247,7 +2496,8 @@
 "fr": "<b>Le Pacifique entoure tout.</b> Vus du côté opposé du globe, les autres mers et les continents tiennent à l’intérieur, et rien n’est coupé au bord de la carte.",
 "de": "<b>Der Pazifik umgibt alles.</b> Von der gegenüberliegenden Seite des Globus aus gesehen passen die übrigen Meere und die Kontinente hinein, und nichts muss am Kartenrand durchgeschnitten werden.",
 "zh": "<b>太平洋环绕一切。</b>从地球的另一侧看，其他海洋和各大洲都在它的内部，没有哪一个需要在地图边缘被切断。",
-"ja": "<b>太平洋がすべてを囲みます。</b>地球の反対側から見ると、ほかの海と大陸はその内側に収まり、地図の端で切れるものはありません。"
+"ja": "<b>太平洋がすべてを囲みます。</b>地球の反対側から見ると、ほかの海と大陸はその内側に収まり、地図の端で切れるものはありません。",
+"ar": "<b>المحيط الهادئ يحيط بكل شيء.</b> عند النظر من الجهة المقابلة للكرة الأرضية، تتسع داخله البحار الأخرى والقارات، ولا يُقطع أيٌّ منها عند حافة الخريطة."
 },
 {
 "pt": "<b>Nada é ligado por cima da água.</b> Com o mar desenhado, seis partes ganham peça própria: Alasca, Irlanda do Norte, Malásia Peninsular, Kalimantan, Timor Ocidental e Papua. A parte dinamarquesa da Ilha Hans se junta à Groenlândia.",
@@ -2256,7 +2506,8 @@
 "fr": "<b>Rien n’est relié par-dessus l’eau.</b> La mer étant dessinée, six morceaux deviennent des pièces à part : l’Alaska, l’Irlande du Nord, la Malaisie péninsulaire, Kalimantan, le Timor occidental et la Nouvelle-Guinée occidentale. La partie danoise de l’île Hans est réunie au Groenland.",
 "de": "<b>Nichts ist über das Wasser hinweg verbunden.</b> Da das Meer gezeichnet ist, werden sechs Landesteile eigene Teile: Alaska, Nordirland, Westmalaysia, Kalimantan, Westtimor und Westneuguinea. Der dänische Teil der Hans-Insel ist mit Grönland vereint.",
 "zh": "<b>不跨海相连。</b>画出海洋后，有六处领土单独成块：阿拉斯加、北爱尔兰、马来西亚半岛、加里曼丹、西帝汶和西新几内亚。汉斯岛的丹麦部分并入格陵兰。",
-"ja": "<b>海をまたいでつなげません。</b>海を描くので、六つの領土が独立の部分になります。アラスカ、北アイルランド、マレー半島部、カリマンタン、西ティモール、ニューギニア島西部です。ハンス島のデンマーク側はグリーンランドと一つにしました。"
+"ja": "<b>海をまたいでつなげません。</b>海を描くので、六つの領土が独立の部分になります。アラスカ、北アイルランド、マレー半島部、カリマンタン、西ティモール、ニューギニア島西部です。ハンス島のデンマーク側はグリーンランドと一つにしました。",
+"ar": "<b>لا شيء يُوصَل عبر الماء.</b> حين يُرسم البحر تحصل ستة أجزاء على قطعة خاصة بها: ألاسكا وأيرلندا الشمالية وماليزيا البرية وكاليمانتان وتيمور الغربية وغينيا الجديدة الغربية. ويُضم الجزء الدنماركي من جزيرة هانز إلى غرينلاند."
 },
 {
 "pt": "<b>Dividir o mar também é uma escolha.</b> Os limites seguem a base Natural Earth, com mares menores reunidos nos maiores: o golfo de Bótnia está no Báltico, o mar da Irlanda está no Atlântico. Outra divisão daria outros contatos.",
@@ -2265,7 +2516,8 @@
 "fr": "<b>Découper la mer est aussi un choix.</b> Les limites suivent la base Natural Earth, les petites mers étant réunies aux plus grandes : le golfe de Botnie est dans la Baltique, la mer d’Irlande dans l’Atlantique. Un autre découpage donnerait d’autres contacts.",
 "de": "<b>Auch die Aufteilung des Meeres ist eine Entscheidung.</b> Die Grenzen folgen der Quelle Natural Earth, kleinere Meere sind den größeren zugeschlagen: der Bottnische Meerbusen der Ostsee, die Irische See dem Atlantik. Eine andere Aufteilung ergäbe andere Berührungen.",
 "zh": "<b>如何划分海洋也是一种选择。</b>界线依据 Natural Earth 数据，较小的海并入较大的海：波的尼亚湾归入波罗的海，爱尔兰海归入大西洋。换一种划分，相接关系也会不同。",
-"ja": "<b>海の分け方も一つの選択です。</b>範囲は Natural Earth のデータに従い、小さな海は大きな海にまとめました。ボスニア湾はバルト海に、アイリッシュ海は大西洋に含めています。分け方が違えば、接触も変わります。"
+"ja": "<b>海の分け方も一つの選択です。</b>範囲は Natural Earth のデータに従い、小さな海は大きな海にまとめました。ボスニア湾はバルト海に、アイリッシュ海は大西洋に含めています。分け方が違えば、接触も変わります。",
+"ar": "<b>تقسيم البحر خيار أيضًا.</b> تتبع الحدود مصدر Natural Earth، مع ضم البحار الصغيرة إلى الكبيرة: خليج بوثنيا ضمن البلطيق، والبحر الأيرلندي ضمن الأطلسي. وتقسيم آخر سيعطي تلامسات أخرى."
 },
 {
 "pt": "<b>Ilhas menores não contam.</b> Cada país aparece pela maior ilha ou massa de terra, mais as peças separadas. Costas que só existem em ilhas menores ficam de fora. O oceano Antártico só toca outros oceanos, porque a Antártida não aparece.",
@@ -2274,7 +2526,8 @@
 "fr": "<b>Les petites îles ne comptent pas.</b> Chaque pays est représenté par sa plus grande île ou masse terrestre, plus les pièces séparées. Les littoraux qui n’existent que sur des îles plus petites sont écartés. L’océan Austral ne touche que d’autres océans, car l’Antarctique n’apparaît pas.",
 "de": "<b>Kleinere Inseln zählen nicht.</b> Jedes Land erscheint mit seiner größten Insel oder Landmasse und den getrennten Teilen. Küsten, die es nur auf kleineren Inseln gibt, fehlen. Der Südliche Ozean berührt nur andere Ozeane, weil die Antarktis nicht dargestellt ist.",
 "zh": "<b>较小的岛屿不计入。</b>每个国家以其最大的岛屿或陆块表示，另加单独的图块。只存在于较小岛屿上的海岸没有收录。由于没有画出南极洲，南大洋只与其他大洋相接。",
-"ja": "<b>小さな島は数えません。</b>各国は最大の島または陸地と、別に描いた部分で表します。小さな島にしかない海岸は含めていません。南極を載せていないため、南極海が接するのはほかの大洋だけです。"
+"ja": "<b>小さな島は数えません。</b>各国は最大の島または陸地と、別に描いた部分で表します。小さな島にしかない海岸は含めていません。南極を載せていないため、南極海が接するのはほかの大洋だけです。",
+"ar": "<b>الجزر الأصغر لا تُحسب.</b> تظهر كل دولة بأكبر جزيرة أو كتلة برية لها، إضافة إلى القطع المنفصلة. والسواحل التي لا توجد إلا في جزر أصغر تُستبعد. ولا يلامس المحيط الجنوبي إلا محيطات أخرى، لأن القارة القطبية الجنوبية لا تظهر."
 },
 {
 "pt": "São 324 fronteiras nos sete desenhos. Nas versões com mares, o programa também confere cada contato com a água.",
@@ -2283,7 +2536,8 @@
 "fr": "Les sept dessins ont les mêmes 324 frontières. Dans les versions avec mers, le programme vérifie aussi chaque contact avec l’eau.",
 "de": "Alle sieben Zeichnungen haben dieselben 324 Grenzen. In den Fassungen mit Meeren prüft das Programm auch jede Berührung mit dem Wasser.",
 "zh": "七张图都有同样的324条边界。在含海洋的版本中，程序还会核对每一处与水域的相接。",
-"ja": "七つの図すべてに同じ324の国境があります。海入りの版では、水域との接触もすべてプログラムで確認しています。"
+"ja": "七つの図すべてに同じ324の国境があります。海入りの版では、水域との接触もすべてプログラムで確認しています。",
+"ar": "للرسوم السبعة كلها الحدود الـ324 نفسها. وفي النسخ ذوات البحار يراجع البرنامج أيضًا كل تلامس مع الماء."
 },
 {
 "pt": "Fontes e referências",
@@ -2292,7 +2546,8 @@
 "fr": "Sources et références",
 "de": "Quellen und Verweise",
 "zh": "资料来源与参考",
-"ja": "出典と参考文献"
+"ja": "出典と参考文献",
+"ar": "المصادر والمراجع"
 },
 {
 "pt": "Fontes",
@@ -2301,7 +2556,8 @@
 "fr": "Sources",
 "de": "Quellen",
 "zh": "来源",
-"ja": "出典"
+"ja": "出典",
+"ar": "المصادر"
 },
 {
 "pt": "Fronteiras",
@@ -2310,7 +2566,8 @@
 "fr": "Frontières",
 "de": "Grenzen",
 "zh": "边界",
-"ja": "国境"
+"ja": "国境",
+"ar": "الحدود"
 },
 {
 "pt": "Segunda fonte, para conferir",
@@ -2319,7 +2576,8 @@
 "fr": "Seconde source, pour vérifier",
 "de": "Zweite Quelle, zur Kontrolle",
 "zh": "用于核对的第二来源",
-"ja": "照合用の第二の出典"
+"ja": "照合用の第二の出典",
+"ar": "مصدر ثانٍ للتحقق"
 },
 {
 "pt": "Geografia, limites dos mares e mapa comum",
@@ -2328,7 +2586,8 @@
 "fr": "Géographie, limites des mers et carte ordinaire",
 "de": "Geografie, Meeresgrenzen und gewöhnliche Karte",
 "zh": "地理、海域界线和普通地图",
-"ja": "地理、海域の境界、通常の地図"
+"ja": "地理、海域の境界、通常の地図",
+"ar": "الجغرافيا وحدود البحار والخريطة المعتادة"
 },
 {
 "pt": "domínio público",
@@ -2337,7 +2596,8 @@
 "fr": "domaine public",
 "de": "gemeinfrei",
 "zh": "公有领域",
-"ja": "パブリックドメイン"
+"ja": "パブリックドメイン",
+"ar": "ملكية عامة"
 },
 {
 "pt": "Lista de países",
@@ -2346,7 +2606,8 @@
 "fr": "Liste des pays",
 "de": "Länderliste",
 "zh": "国家名单",
-"ja": "国のリスト"
+"ja": "国のリスト",
+"ar": "قائمة الدول"
 },
 {
 "pt": "Estados-membros da ONU",
@@ -2355,7 +2616,8 @@
 "fr": "États membres de l’ONU",
 "de": "UN-Mitgliedstaaten",
 "zh": "联合国会员国",
-"ja": "国連加盟国"
+"ja": "国連加盟国",
+"ar": "الدول الأعضاء في الأمم المتحدة"
 },
 {
 "pt": "Estados observadores",
@@ -2364,7 +2626,8 @@
 "fr": "États observateurs",
 "de": "Beobachterstaaten",
 "zh": "观察员国",
-"ja": "オブザーバー国家"
+"ja": "オブザーバー国家",
+"ar": "الدول المراقبة"
 },
 {
 "pt": "Ideia original",
@@ -2373,7 +2636,8 @@
 "fr": "Idée originale",
 "de": "Ursprüngliche Idee",
 "zh": "最初构想",
-"ja": "元のアイデア"
+"ja": "元のアイデア",
+"ar": "الفكرة الأصلية"
 },
 {
 "pt": "ver também",
@@ -2382,7 +2646,8 @@
 "fr": "voir aussi",
 "de": "siehe auch",
 "zh": "另见",
-"ja": "参照"
+"ja": "参照",
+"ar": "انظر أيضًا"
 },
 {
 "pt": "Inspiração de Comerford",
@@ -2391,7 +2656,8 @@
 "fr": "Inspiration de Comerford",
 "de": "Comerfords Vorbild",
 "zh": "Comerford 的灵感来源",
-"ja": "Comerford が参考にした地図"
+"ja": "Comerford が参考にした地図",
+"ar": "مصدر إلهام كومرفورد"
 },
 {
 "pt": "mapa topológico dos Estados Unidos",
@@ -2400,7 +2666,8 @@
 "fr": "carte topologique des États-Unis",
 "de": "topologische Karte der USA",
 "zh": "美国拓扑地图",
-"ja": "アメリカ合衆国のトポロジカルマップ"
+"ja": "アメリカ合衆国のトポロジカルマップ",
+"ar": "خريطة طوبولوجية للولايات المتحدة"
 },
 {
 "pt": "Mapa de Fernando Gómez e comentários",
@@ -2409,7 +2676,8 @@
 "fr": "Carte de Fernando Gómez et commentaires",
 "de": "Karte von Fernando Gómez und Kommentare",
 "zh": "Fernando Gómez 的地图及评论",
-"ja": "Fernando Gómez の地図とコメント"
+"ja": "Fernando Gómez の地図とコメント",
+"ar": "خريطة فرناندو غوميز والتعليقات"
 },
 {
 "pt": "Projeções do mapa comum",
@@ -2418,7 +2686,8 @@
 "fr": "Projections de la carte ordinaire",
 "de": "Projektionen der gewöhnlichen Karte",
 "zh": "普通地图的投影",
-"ja": "通常の地図の図法"
+"ja": "通常の地図の図法",
+"ar": "إسقاطات الخريطة المعتادة"
 },
 {
 "pt": "e",
@@ -2427,7 +2696,8 @@
 "fr": "et",
 "de": "und",
 "zh": "和",
-"ja": "と"
+"ja": "と",
+"ar": "و"
 },
 {
 "pt": "O mapa comum pode ser visto em seis projeções. Nenhuma é neutra: todas deformam áreas, ângulos ou distâncias, ou cortam o globo. A Goode homolosina abre por padrão porque mantém as áreas e deforma pouco os continentes. No lugar do AuthaGraph, que não tem versão aberta, entra a Imago, inspirada nele.",
@@ -2436,7 +2706,8 @@
 "fr": "La carte ordinaire peut s’afficher dans six projections. Aucune n’est neutre : toutes déforment les surfaces, les angles ou les distances, ou découpent le globe. La Goode homolosine s’ouvre par défaut, car elle conserve les surfaces et déforme peu les continents. À la place de l’AuthaGraph, qui n’a pas de version libre, on utilise l’Imago, qui s’en inspire.",
 "de": "Die gewöhnliche Karte lässt sich in sechs Projektionen zeigen. Keine ist neutral: Jede verzerrt Flächen, Winkel oder Strecken oder schneidet den Globus auf. Goode-Homolosine ist voreingestellt, weil sie flächentreu ist und die Kontinente wenig verzerrt. Statt der AuthaGraph, die es nicht in offener Fassung gibt, wird die von ihr inspirierte Imago verwendet.",
 "zh": "普通地图可以用六种投影显示。没有一种是中立的：每一种都会扭曲面积、角度或距离，或者把地球切开。默认使用古德等积断裂投影，因为它保持面积真实，大陆变形也小。AuthaGraph 没有开放版本，因此改用受其启发的 Imago 投影。",
-"ja": "通常の地図は六つの図法で表示できます。中立な図法はありません。どれも面積・角度・距離のいずれかをゆがめるか、地球を切り開きます。既定はグード図法で、面積が正しく、大陸のゆがみも小さいためです。オーサグラフには公開版がないため、それに着想を得たイマゴ図法を使っています。"
+"ja": "通常の地図は六つの図法で表示できます。中立な図法はありません。どれも面積・角度・距離のいずれかをゆがめるか、地球を切り開きます。既定はグード図法で、面積が正しく、大陸のゆがみも小さいためです。オーサグラフには公開版がないため、それに着想を得たイマゴ図法を使っています。",
+"ar": "يمكن عرض الخريطة المعتادة بستة إسقاطات. لا شيء منها محايد: كلٌّ يشوه المساحات أو الزوايا أو المسافات، أو يقطع الكرة الأرضية. يُفتح إسقاط غود المتجانس افتراضيًا لأنه يحفظ المساحات ويشوه القارات قليلًا. وبدل AuthaGraph، الذي لا نسخة مفتوحة له، تستعمل الخريطة إسقاط إيماغو المستوحى منه."
 },
 {
 "pt": "Achou um erro?",
@@ -2445,7 +2716,8 @@
 "fr": "Une erreur ?",
 "de": "Fehler gefunden?",
 "zh": "发现错误？",
-"ja": "誤りを報告"
+"ja": "誤りを報告",
+"ar": "وجدت خطأ؟"
 },
 {
 "pt": "Fronteiras tracejadas",
@@ -2454,7 +2726,8 @@
 "fr": "Frontières en tirets",
 "de": "Gestrichelte Grenzen",
 "zh": "虚线边界",
-"ja": "破線の国境"
+"ja": "破線の国境",
+"ar": "الحدود المتقطعة"
 },
 {
 "pt": "A linha tracejada marca as fronteiras que a Esri desenha como disputadas nos seus mapas-base vetoriais. A tabela da Esri tem 98 linhas; delas saem 28 pares de países vizinhos no nosso mapa. Num mapa topológico a fronteira entre dois países é uma linha só, então ela fica tracejada inteira, mesmo quando só um trecho está em disputa. As outras linhas da Esri ficam dentro de um país do mapa (Caxemira, Abecásia, Ossétia do Sul, Chipre do Norte, Nagorno-Karabakh, Hong Kong e Macau) ou não criam fronteira (Guantánamo).",
@@ -2463,7 +2736,8 @@
 "fr": "La ligne en tirets marque les frontières qu’Esri dessine comme contestées dans ses fonds de carte vectoriels. Le tableau d’Esri compte 98 lignes ; elles donnent 28 paires de pays voisins sur notre carte. Sur une carte topologique, la frontière entre deux pays est une seule ligne : elle est donc entièrement en tirets, même si seul un tronçon est contesté. Les autres lignes d’Esri restent à l’intérieur d’un pays de la carte (Cachemire, Abkhazie, Ossétie du Sud, Chypre du Nord, Haut-Karabakh, Hong Kong et Macao) ou ne créent pas de frontière (Guantánamo).",
 "de": "Die gestrichelte Linie markiert die Grenzen, die Esri in seinen Vektor-Basiskarten als umstritten zeichnet. Die Tabelle von Esri hat 98 Zeilen; daraus ergeben sich 28 Paare benachbarter Länder auf unserer Karte. Auf einer topologischen Karte ist die Grenze zwischen zwei Ländern eine einzige Linie, deshalb ist sie ganz gestrichelt, auch wenn nur ein Abschnitt umstritten ist. Die übrigen Linien von Esri liegen innerhalb eines Landes der Karte (Kaschmir, Abchasien, Südossetien, Nordzypern, Bergkarabach, Hongkong und Macau) oder schaffen keine Grenze (Guantánamo).",
 "zh": "虚线标出 Esri 在其矢量底图中画为有争议的边界。Esri 的表格共有98行，对应我们地图上28对相邻国家。在拓扑地图中，两国之间的边界只是一条线，因此即使只有一段有争议，整条边界也画成虚线。Esri 的其余线条位于地图上某一国家内部（克什米尔、阿布哈兹、南奥塞梯、北塞浦路斯、纳戈尔诺-卡拉巴赫、香港和澳门），或不构成边界（关塔那摩）。",
-"ja": "破線は、Esri がベクター ベースマップで係争中として描いている国境を示します。Esri の表は98行あり、そこから私たちの地図で隣り合う28組の国が得られます。トポロジー地図では2国間の国境は1本の線なので、一部区間だけが係争中でも全体を破線にしています。Esri の残りの線は地図上のある国の内部にあるか（カシミール、アブハジア、南オセチア、北キプロス、ナゴルノ・カラバフ、香港、マカオ）、国境を生みません（グアンタナモ）。"
+"ja": "破線は、Esri がベクター ベースマップで係争中として描いている国境を示します。Esri の表は98行あり、そこから私たちの地図で隣り合う28組の国が得られます。トポロジー地図では2国間の国境は1本の線なので、一部区間だけが係争中でも全体を破線にしています。Esri の残りの線は地図上のある国の内部にあるか（カシミール、アブハジア、南オセチア、北キプロス、ナゴルノ・カラバフ、香港、マカオ）、国境を生みません（グアンタナモ）。",
+"ar": "يحدد الخط المتقطع الحدود التي ترسمها Esri متنازعًا عليها في خرائطها الأساسية المتجهية. في جدول Esri 98 سطرًا، تعطي 28 زوجًا من الدول المتجاورة في خريطتنا. وفي الخريطة الطوبولوجية تكون الحدود بين دولتين خطًا واحدًا، لذا يُرسم كله متقطعًا حتى لو كان النزاع على جزء منه فقط. أما خطوط Esri الأخرى فتقع داخل دولة واحدة من الخريطة (كشمير، أبخازيا، أوسيتيا الجنوبية، شمال قبرص، ناغورنو كاراباخ، هونغ كونغ وماكاو) أو لا تنشئ حدودًا (غوانتانامو)."
 },
 {
 "pt": "Índia e China: a fronteira disputada fica tracejada. Cada lado cobre o traço sólido com a sua cor.",
@@ -2472,7 +2746,8 @@
 "fr": "Inde et Chine : la frontière contestée est en tirets. Chaque côté couvre le trait plein de sa couleur.",
 "de": "Indien und China: Die umstrittene Grenze ist gestrichelt. Jede Seite deckt den durchgehenden Strich mit ihrer Farbe ab.",
 "zh": "印度和中国：有争议的边界画成虚线。两侧各用自己的颜色盖住实线。",
-"ja": "インドと中国：係争中の国境は破線になります。両側がそれぞれ自分の色で実線を覆います。"
+"ja": "インドと中国：係争中の国境は破線になります。両側がそれぞれ自分の色で実線を覆います。",
+"ar": "الهند والصين: الحدود المتنازع عليها متقطعة. ويغطي كل جانب الخط المتصل بلونه."
 },
 {
 "pt": "<b>Pontes, túneis e canais aparecem pontilhados.</b> Nas duas versões com mares, uma linha cinza pontilhada liga os países unidos por ponte ou túnel (Eurotúnel, Øresund, Rei Fahd e Johor), e uma azul atravessa Panamá e Egito, nos canais. Nenhuma delas conta como fronteira.",
@@ -2481,7 +2756,8 @@
 "fr": "<b>Ponts, tunnels et canaux sont en pointillés.</b> Sur les deux versions avec mers, une ligne grise en pointillés relie les pays unis par un pont ou un tunnel (tunnel sous la Manche, Øresund, Roi-Fahd et Johor), et une bleue traverse le Panama et l’Égypte au niveau des canaux. Aucune ne compte comme frontière.",
 "de": "<b>Brücken, Tunnel und Kanäle sind gepunktet.</b> In beiden Versionen mit Meeren verbindet eine graue gepunktete Linie Länder, die eine Brücke oder ein Tunnel verbindet (Eurotunnel, Øresund, König Fahd und Johor), und eine blaue quert Panama und Ägypten an den Kanälen. Keine davon zählt als Grenze.",
 "zh": "<b>桥梁、隧道和运河用点线表示。</b>在两个带海洋的版本中，灰色点线连接由桥梁或隧道相连的国家（英法海底隧道、厄勒海峡大桥、法赫德国王大桥和柔佛长堤），蓝色点线在运河处穿过巴拿马和埃及。它们都不算边界。",
-"ja": "<b>橋・トンネル・運河は点線です。</b>海のある2つの版では、橋やトンネルで結ばれた国を灰色の点線がつなぎ（英仏海峡トンネル、エーレスンド、キング・ファハド、ジョホール）、青い点線が運河のところでパナマとエジプトを横切ります。どれも国境には数えません。"
+"ja": "<b>橋・トンネル・運河は点線です。</b>海のある2つの版では、橋やトンネルで結ばれた国を灰色の点線がつなぎ（英仏海峡トンネル、エーレスンド、キング・ファハド、ジョホール）、青い点線が運河のところでパナマとエジプトを横切ります。どれも国境には数えません。",
+"ar": "<b>الجسور والأنفاق والقنوات منقطة.</b> في النسختين ذواتي البحار، يصل خط منقط رمادي بين الدول المرتبطة بجسر أو نفق (نفق المانش، أوريسند، جسر الملك فهد، جوهور)، ويعبر خط أزرق بنما ومصر عند القناتين. ولا يُحسب أيٌّ منها حدودًا."
 },
 {
 "pt": "Fronteiras disputadas",
@@ -2490,7 +2766,8 @@
 "fr": "Frontières contestées",
 "de": "Umstrittene Grenzen",
 "zh": "有争议的边界",
-"ja": "係争中の国境"
+"ja": "係争中の国境",
+"ar": "الحدود المتنازع عليها"
 },
 {
 "pt": "documento de referência",
@@ -2499,7 +2776,8 @@
 "fr": "document de référence",
 "de": "Referenzdokument",
 "zh": "参考文档",
-"ja": "リファレンス文書"
+"ja": "リファレンス文書",
+"ar": "وثيقة مرجعية"
 },
 {
 "pt": "Saída da Bolívia para o mar",
@@ -2508,7 +2786,8 @@
 "fr": "Accès de la Bolivie à la mer",
 "de": "Boliviens Zugang zum Meer",
 "zh": "玻利维亚的出海口",
-"ja": "ボリビアの海への出口"
+"ja": "ボリビアの海への出口",
+"ar": "منفذ بوليفيا إلى البحر"
 },
 {
 "pt": "Sem litoral",
@@ -2517,7 +2796,8 @@
 "fr": "Sans littoral",
 "de": "Ohne Küste",
 "zh": "内陆国",
-"ja": "内陸国"
+"ja": "内陸国",
+"ar": "بلا ساحل"
 },
 {
 "pt": "Corredor até o Pacífico",
@@ -2526,7 +2806,8 @@
 "fr": "Corridor jusqu’au Pacifique",
 "de": "Korridor zum Pazifik",
 "zh": "通往太平洋的走廊",
-"ja": "太平洋への回廊"
+"ja": "太平洋への回廊",
+"ar": "ممر إلى المحيط الهادئ"
 },
 {
 "pt": "Oceano Pacífico",
@@ -2535,7 +2816,8 @@
 "fr": "Océan Pacifique",
 "de": "Pazifischer Ozean",
 "zh": "太平洋",
-"ja": "太平洋"
+"ja": "太平洋",
+"ar": "المحيط الهادئ"
 },
 {
 "pt": "Além da tabela da Esri, tracejamos a fronteira entre Rússia e Ucrânia: a Rússia ocupa e diz ter anexado a Crimeia e parte do leste da Ucrânia. No nosso mapa essas regiões continuam na Ucrânia.",
@@ -2544,7 +2826,8 @@
 "fr": "En plus du tableau d’Esri, nous mettons en tirets la frontière entre la Russie et l’Ukraine : la Russie occupe, et dit avoir annexé, la Crimée et une partie de l’est de l’Ukraine. Sur notre carte, ces régions restent en Ukraine.",
 "de": "Über die Tabelle von Esri hinaus stricheln wir die Grenze zwischen Russland und der Ukraine: Russland besetzt die Krim und einen Teil der Ostukraine und erklärt sie für annektiert. Auf unserer Karte bleiben diese Gebiete bei der Ukraine.",
 "zh": "除 Esri 的表格外，我们也把俄罗斯和乌克兰之间的边界画成虚线：俄罗斯占领并宣称吞并了克里米亚和乌克兰东部部分地区。在我们的地图上，这些地区仍属于乌克兰。",
-"ja": "Esri の表に加えて、ロシアとウクライナの国境も破線にしています。ロシアはクリミアとウクライナ東部の一部を占領し、併合したと主張しています。私たちの地図では、これらの地域はウクライナのままです。"
+"ja": "Esri の表に加えて、ロシアとウクライナの国境も破線にしています。ロシアはクリミアとウクライナ東部の一部を占領し、併合したと主張しています。私たちの地図では、これらの地域はウクライナのままです。",
+"ar": "إضافة إلى جدول Esri، نرسم الحدود بين روسيا وأوكرانيا متقطعة: تحتل روسيا القرم وجزءًا من شرق أوكرانيا، وتزعم أنها ضمتهما. وفي خريطتنا تبقى هاتان المنطقتان ضمن أوكرانيا."
 },
 {
 "pt": "Alguns dados (seletor do mapa)",
@@ -2553,7 +2836,8 @@
 "fr": "Quelques données (sélecteur de la carte)",
 "de": "Einige Daten (Auswahl auf der Karte)",
 "zh": "一些数据（地图选择器）",
-"ja": "いくつかのデータ（地図の選択欄）"
+"ja": "いくつかのデータ（地図の選択欄）",
+"ar": "بعض البيانات (أداة الاختيار في الخريطة)"
 },
 {
 "pt": "IDH",
@@ -2562,7 +2846,8 @@
 "fr": "IDH",
 "de": "HDI",
 "zh": "人类发展指数",
-"ja": "人間開発指数"
+"ja": "人間開発指数",
+"ar": "مؤشر التنمية البشرية"
 },
 {
 "pt": "casamento entre pessoas do mesmo sexo",
@@ -2571,7 +2856,8 @@
 "fr": "mariage entre personnes de même sexe",
 "de": "gleichgeschlechtliche Ehe",
 "zh": "同性婚姻",
-"ja": "同性婚"
+"ja": "同性婚",
+"ar": "زواج المثليين"
 },
 {
 "pt": "mão de direção",
@@ -2580,7 +2866,8 @@
 "fr": "sens de circulation",
 "de": "Fahrtrichtung",
 "zh": "行车方向",
-"ja": "通行区分"
+"ja": "通行区分",
+"ar": "اتجاه السير"
 },
 {
 "pt": "línguas oficiais",
@@ -2589,6 +2876,7 @@
 "fr": "langues officielles",
 "de": "Amtssprachen",
 "zh": "官方语言",
-"ja": "公用語"
+"ja": "公用語",
+"ar": "اللغات الرسمية"
 }
 ]

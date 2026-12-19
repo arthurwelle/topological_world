@@ -1,4 +1,4 @@
-"""Methodology page in seven languages: every choice shown with pieces cut from the real data.
+"""Methodology page in eight languages (Arabic right to left): every choice shown with pieces cut from the real data.
 
 Run after 09 and 14: python scripts/12_metodologia.py
 Reads mapa_ligado_diagonais.html, Natural Earth and the border list; writes metodologia.html.
@@ -9,7 +9,7 @@ import shapely
 from shapely.affinity import affine_transform
 from shapely.geometry import Polygon, box
 sys.path.insert(0, "scripts")
-from idiomas import HTML_LANG, IDIOMAS, LUGARES, nomes, quebras
+from idiomas import HTML_LANG, IDIOMAS, LUGARES, RTL, nomes, quebras
 from mares import MARES, NOMES_MARES
 from paises import CONT, HACHURADOS, NOMES
 P = importlib.import_module("11_pagina_unica")
@@ -421,7 +421,7 @@ def main():
                 "CONFERE": checks(), "COMPARA": compare(), "COMENTARIOS": comments()}.items():
             assert t.count(f"%{k}%") == 1, k
             t = t.replace(f"%{k}%", v)
-        body.append(f'<article lang="{HTML_LANG.get(lang, lang)}" data-l="{lang}"{"" if lang == "pt" else " hidden"}>{t}</article>')
+        body.append(f'<article lang="{HTML_LANG.get(lang, lang)}" dir="{"rtl" if lang in RTL else "ltr"}" data-l="{lang}"{"" if lang == "pt" else " hidden"}>{t}</article>')
     for k, v in {"PALETAS": "\n".join(css) + "\n.vazio{fill:none}", "NOMESPALETAS": json.dumps(list(pal)),
                  "FORMAS": "".join(f'<g id="{i}">{x}</g>' for x, i in SHAPES.items()),
                  "IDIOMAS": "".join(f'<option value="{k}" lang="{HTML_LANG.get(k, k)}">{v}</option>' for k, v in IDIOMAS.items()),

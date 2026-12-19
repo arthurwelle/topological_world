@@ -9,7 +9,7 @@ poster of the shape, palette and language in its address, ready to save as PDF.
 import html, importlib, json, re, sys
 
 sys.path.insert(0, "scripts")
-from idiomas import HTML_LANG, TEXTOS
+from idiomas import HTML_LANG, RTL, TEXTOS
 
 P11 = importlib.import_module("11_pagina_unica")
 G = P11.G
@@ -73,9 +73,9 @@ def methodology(lang):
     src = open("metodologia.html", encoding="utf8").read()
     css = re.search(r"<style>(.*?)</style>", src, re.S).group(1)
     css = "\n".join(l for l in css.split("\n") if "--mar:" not in l)           # colours come from the poster
-    css = css.replace(":root:lang(ja)", ":host(:lang(ja))").replace(":root", ":host")
+    css = css.replace(":root:lang(ja)", ":host(:lang(ja))").replace(":root:lang(ar)", ":host(:lang(ar))").replace(":root", ":host")
     defs = re.search(r'<svg aria-hidden="true" style="position:absolute;width:0;height:0">.*?</svg>', src, re.S).group()
-    art = re.search(rf'<article lang="[^"]+" data-l="{lang}"[^>]*>(.*?)</article>', src, re.S).group(1)
+    art = re.search(rf'<article lang="[^"]+"[^>]* data-l="{lang}"[^>]*>(.*?)</article>', src, re.S).group(1)
     art = art[art.index("</nav>") + 6:]                                       # the poster has its own title
     art = re.sub(r'<a class="erro".*?</a>', "", art)
     extra = """
@@ -97,6 +97,7 @@ CSS = """@page{size:841mm 1189mm;margin:0}
 *{box-sizing:border-box}html,body{margin:0;background:var(--mar)}
 :root{--fonte:Arial,Helvetica,"Liberation Sans","Microsoft YaHei","Noto Sans SC",sans-serif;--borda:color-mix(in srgb,var(--texto) 45%,var(--mar))}
 :root:lang(ja){--fonte:Arial,Helvetica,"Yu Gothic","Noto Sans JP",sans-serif}
+:root:lang(ar){--fonte:"Segoe UI",Tahoma,Arial,"Noto Sans Arabic",sans-serif}
 .poster{width:841mm;height:1189mm;overflow:hidden;padding:96px 104px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:72px;background:var(--mar);color:var(--texto);font-family:var(--fonte)}
 .alto{display:grid;grid-template-columns:2250px minmax(0,1fr);gap:96px;align-items:start}
 .topo{display:block;width:100%;height:auto}
@@ -112,6 +113,8 @@ CSS = """@page{size:841mm 1189mm;margin:0}
 .baixo{position:relative;min-height:0;min-width:0;overflow:hidden;border-top:3px solid var(--texto);padding-top:36px}
 .baixo>h2{font-size:52px;margin:0 0 26px}
 #met{display:block;transform-origin:0 0}
+[dir=rtl] #met{transform-origin:100% 0;margin-left:auto}
+:root:lang(ar) .nomes .agua,:root:lang(ar) .nomes .ilha,:root:lang(ar) .nomes .nomemar{font-style:normal}
 .pais{stroke:var(--linha);stroke-linejoin:round;stroke-width:1.3}.lago,.mar{stroke:var(--linha)}
 .mar{stroke:color-mix(in srgb,var(--texto) 45%,var(--mar))}.lago{fill:var(--lago);stroke-width:1.3}
 .retas .pais,.retas .lago,.retas .mar{stroke-width:2.4;stroke-linejoin:miter}
@@ -205,7 +208,7 @@ const $=s=>document.getElementById(s),raiz=document.documentElement;
 const h=decodeURIComponent(location.hash.slice(1)).split('/').map(x=>x==='daltonismo'?'contraste':x);
 const forma=h.find(x=>$('t-'+x))||'diagonais',pal=h.find(x=>PALS.includes(x))||'modernista';
 const lang=(h.find(x=>x.startsWith('lang=')&&T[x.slice(5)])||'lang=en').slice(5),t=T[lang];
-raiz.lang=t.html;raiz.classList.add('p-'+pal);
+raiz.lang=t.html;raiz.dir=t.rtl?'rtl':'ltr';raiz.classList.add('p-'+pal);
 document.title=t.titulo+' — '+t['f_'+forma];
 const svg=$('t-'+forma).content.firstElementChild.cloneNode(true);
 const esc=s=>s.replace(/&(?!amp;|lt;|gt;)/g,'&amp;');
@@ -255,7 +258,7 @@ def site():
     arts = ""
     src = open("metodologia.html", encoding="utf8").read()
     for lang in IDIOMAS:
-        art = re.search(rf'<article lang="[^"]+" data-l="{lang}"[^>]*>(.*?)</article>', src, re.S).group(1)
+        art = re.search(rf'<article lang="[^"]+"[^>]* data-l="{lang}"[^>]*>(.*?)</article>', src, re.S).group(1)
         art = re.sub(r'<a class="erro".*?</a>', "", art[art.index("</nav>") + 6:])
         arts += f'<template id="m-{lang}">{art}</template>'
     T = {}
@@ -264,7 +267,7 @@ def site():
         leg = "".join(f'<span><i style="background:var(--{k})"></i>{html.escape(t[k])}</span>' for k in ("asia", "europa", "africa", "americas", "oceania"))
         leg += f'<span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 2px,var(--asia) 2px 7px)"></i>{html.escape(t["fora"])}</span>'
         leg += f'<span><i style="background:var(--lago)"></i>{html.escape(t["caspio"])}</span>' + strokes(t)
-        T[lang] = dict(html=HTML_LANG.get(lang, lang), titulo=t["titulo"], sub=" ".join(re.split(r"(?<=[.。])\s*", t["intro"])[:2]),
+        T[lang] = dict(html=HTML_LANG.get(lang, lang), rtl=lang in RTL, titulo=t["titulo"], sub=" ".join(re.split(r"(?<=[.。])\s*", t["intro"])[:2]),
                        proj={k: t["pj_" + k] + ": " + t["pn_" + k] for k in PROJS}, metodo=t["metodo"], regras=t["regras"], ilhas=t["ilhas"],
                        ilhas_mares=t["ilhas_mares"], cred_circulo=t["cred_circulo"], cred_proprio=t["cred_proprio"], leg=leg,
                        poster_pdf=t["poster_pdf"], poster_dica=t["poster_dica"], voltar=t["voltar"], **{"f_" + k: t["f_" + k] for k in keys})

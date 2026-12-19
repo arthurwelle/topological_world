@@ -10,7 +10,7 @@ Um mapa em que só importa quem faz fronteira com quem. Tamanho, forma e distân
 
 Ou baixe o repositório e abra no navegador:
 
-- **`mapa_topologico.html`**: todas as versões numa página só, ligadas a um mapa comum. Tem busca, 6 formatos, 7 paletas e 7 idiomas. Funciona sem internet.
+- **`mapa_topologico.html`**: todas as versões numa página só, ligadas a um mapa comum. Tem busca, 6 formatos, 7 paletas e 8 idiomas (inclui árabe). Funciona sem internet.
 - **`metodologia.html`**: as regras e os casos difíceis, em diagramas: exclaves, enclaves, disputas e água.
 - **`topo_mundo*.svg`**: cada versão como imagem vetorial.
 

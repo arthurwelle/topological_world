@@ -79,7 +79,7 @@ WIKI = {
     "MW TZ": "Malawi–Tanzania border", "RS XK": "Political status of Kosovo", "SD SS": "Abyei",
     "RU UA": "Russian occupation of Ukraine",
 }
-LANGS = ("pt", "es", "fr", "de", "zh", "ja")
+LANGS = ("pt", "es", "fr", "de", "zh", "ja", "ar")
 
 
 def ask(params):
