@@ -2446,5 +2446,59 @@
 "de": "Fehler gefunden?",
 "zh": "发现错误？",
 "ja": "誤りを報告"
+},
+{
+"pt": "Fronteiras tracejadas",
+"en": "Dashed borders",
+"es": "Fronteras discontinuas",
+"fr": "Frontières en tirets",
+"de": "Gestrichelte Grenzen",
+"zh": "虚线边界",
+"ja": "破線の国境"
+},
+{
+"pt": "A linha tracejada marca as fronteiras que a Esri desenha como disputadas nos seus mapas-base vetoriais. A tabela da Esri tem 98 linhas; delas saem 28 pares de países vizinhos no nosso mapa. Num mapa topológico a fronteira entre dois países é uma linha só, então ela fica tracejada inteira, mesmo quando só um trecho está em disputa. As outras linhas da Esri ficam dentro de um país do mapa (Caxemira, Abecásia, Ossétia do Sul, Chipre do Norte, Nagorno-Karabakh, Hong Kong e Macau) ou não criam fronteira (Guantánamo).",
+"en": "The dashed line marks the borders that Esri draws as disputed in its vector basemaps. Esri's table has 98 lines; they give 28 pairs of neighbouring countries on our map. On a topological map the border between two countries is a single line, so the whole of it is dashed, even when only a stretch is in dispute. The other Esri lines fall inside one country of the map (Kashmir, Abkhazia, South Ossetia, Northern Cyprus, Nagorno-Karabakh, Hong Kong and Macau) or create no border (Guantánamo).",
+"es": "La línea discontinua marca las fronteras que Esri dibuja como disputadas en sus mapas base vectoriales. La tabla de Esri tiene 98 líneas; de ellas salen 28 pares de países vecinos en nuestro mapa. En un mapa topológico la frontera entre dos países es una sola línea, así que queda discontinua entera, aunque solo un tramo esté en disputa. Las demás líneas de Esri quedan dentro de un país del mapa (Cachemira, Abjasia, Osetia del Sur, Chipre del Norte, Nagorno Karabaj, Hong Kong y Macao) o no crean frontera (Guantánamo).",
+"fr": "La ligne en tirets marque les frontières qu’Esri dessine comme contestées dans ses fonds de carte vectoriels. Le tableau d’Esri compte 98 lignes ; elles donnent 28 paires de pays voisins sur notre carte. Sur une carte topologique, la frontière entre deux pays est une seule ligne : elle est donc entièrement en tirets, même si seul un tronçon est contesté. Les autres lignes d’Esri restent à l’intérieur d’un pays de la carte (Cachemire, Abkhazie, Ossétie du Sud, Chypre du Nord, Haut-Karabakh, Hong Kong et Macao) ou ne créent pas de frontière (Guantánamo).",
+"de": "Die gestrichelte Linie markiert die Grenzen, die Esri in seinen Vektor-Basiskarten als umstritten zeichnet. Die Tabelle von Esri hat 98 Zeilen; daraus ergeben sich 28 Paare benachbarter Länder auf unserer Karte. Auf einer topologischen Karte ist die Grenze zwischen zwei Ländern eine einzige Linie, deshalb ist sie ganz gestrichelt, auch wenn nur ein Abschnitt umstritten ist. Die übrigen Linien von Esri liegen innerhalb eines Landes der Karte (Kaschmir, Abchasien, Südossetien, Nordzypern, Bergkarabach, Hongkong und Macau) oder schaffen keine Grenze (Guantánamo).",
+"zh": "虚线标出 Esri 在其矢量底图中画为有争议的边界。Esri 的表格共有98行，对应我们地图上28对相邻国家。在拓扑地图中，两国之间的边界只是一条线，因此即使只有一段有争议，整条边界也画成虚线。Esri 的其余线条位于地图上某一国家内部（克什米尔、阿布哈兹、南奥塞梯、北塞浦路斯、纳戈尔诺-卡拉巴赫、香港和澳门），或不构成边界（关塔那摩）。",
+"ja": "破線は、Esri がベクター ベースマップで係争中として描いている国境を示します。Esri の表は98行あり、そこから私たちの地図で隣り合う28組の国が得られます。トポロジー地図では2国間の国境は1本の線なので、一部区間だけが係争中でも全体を破線にしています。Esri の残りの線は地図上のある国の内部にあるか（カシミール、アブハジア、南オセチア、北キプロス、ナゴルノ・カラバフ、香港、マカオ）、国境を生みません（グアンタナモ）。"
+},
+{
+"pt": "Índia e China: a fronteira disputada fica tracejada. Cada lado cobre o traço sólido com a sua cor.",
+"en": "India and China: the disputed border is dashed. Each side covers the solid stroke with its own colour.",
+"es": "India y China: la frontera disputada queda discontinua. Cada lado cubre el trazo sólido con su color.",
+"fr": "Inde et Chine : la frontière contestée est en tirets. Chaque côté couvre le trait plein de sa couleur.",
+"de": "Indien und China: Die umstrittene Grenze ist gestrichelt. Jede Seite deckt den durchgehenden Strich mit ihrer Farbe ab.",
+"zh": "印度和中国：有争议的边界画成虚线。两侧各用自己的颜色盖住实线。",
+"ja": "インドと中国：係争中の国境は破線になります。両側がそれぞれ自分の色で実線を覆います。"
+},
+{
+"pt": "<b>Pontes, túneis e canais aparecem pontilhados.</b> No círculo com mares, uma linha cinza pontilhada liga os países unidos por ponte ou túnel (Eurotúnel, Øresund, Rei Fahd e Johor), e uma azul atravessa Panamá e Egito, nos canais. Nenhuma delas conta como fronteira.",
+"en": "<b>Bridges, tunnels and canals are dotted.</b> On the circle with seas, a grey dotted line joins countries linked by a bridge or tunnel (Channel Tunnel, Øresund, King Fahd and Johor), and a blue one crosses Panama and Egypt at the canals. None of them counts as a border.",
+"es": "<b>Puentes, túneles y canales aparecen punteados.</b> En el círculo con mares, una línea gris punteada une los países enlazados por puente o túnel (Eurotúnel, Øresund, Rey Fahd y Johor), y una azul cruza Panamá y Egipto por los canales. Ninguna cuenta como frontera.",
+"fr": "<b>Ponts, tunnels et canaux sont en pointillés.</b> Sur le cercle avec mers, une ligne grise en pointillés relie les pays unis par un pont ou un tunnel (tunnel sous la Manche, Øresund, Roi-Fahd et Johor), et une bleue traverse le Panama et l’Égypte au niveau des canaux. Aucune ne compte comme frontière.",
+"de": "<b>Brücken, Tunnel und Kanäle sind gepunktet.</b> Im Kreis mit Meeren verbindet eine graue gepunktete Linie Länder, die eine Brücke oder ein Tunnel verbindet (Eurotunnel, Øresund, König Fahd und Johor), und eine blaue quert Panama und Ägypten an den Kanälen. Keine davon zählt als Grenze.",
+"zh": "<b>桥梁、隧道和运河用点线表示。</b>在带海洋的圆形版本中，灰色点线连接由桥梁或隧道相连的国家（英法海底隧道、厄勒海峡大桥、法赫德国王大桥和柔佛长堤），蓝色点线在运河处穿过巴拿马和埃及。它们都不算边界。",
+"ja": "<b>橋・トンネル・運河は点線です。</b>海のある円の版では、橋やトンネルで結ばれた国を灰色の点線がつなぎ（英仏海峡トンネル、エーレスンド、キング・ファハド、ジョホール）、青い点線が運河のところでパナマとエジプトを横切ります。どれも国境には数えません。"
+},
+{
+"pt": "Fronteiras disputadas",
+"en": "Disputed borders",
+"es": "Fronteras disputadas",
+"fr": "Frontières contestées",
+"de": "Umstrittene Grenzen",
+"zh": "有争议的边界",
+"ja": "係争中の国境"
+},
+{
+"pt": "documento de referência",
+"en": "reference document",
+"es": "documento de referencia",
+"fr": "document de référence",
+"de": "Referenzdokument",
+"zh": "参考文档",
+"ja": "リファレンス文書"
 }
 ]

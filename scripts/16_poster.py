@@ -87,6 +87,7 @@ CSS = """@page{size:841mm 1189mm;margin:0}
 .proj{font-size:21px;margin:10px 0 30px;opacity:.85}
 .leg{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:27px;margin:0 0 48px}
 .leg i{display:inline-block;width:24px;height:24px;margin-right:10px;vertical-align:-3px;border:1px solid var(--linha)}
+.leg .tr{width:60px;height:12px;margin-right:10px;overflow:visible;vertical-align:2px}.leg .disputa{stroke-width:3;stroke-dasharray:9 6}.leg .ponte,.leg .canal{stroke-width:4;stroke-dasharray:.1 8}
 .lado p{font-size:26px;line-height:1.4;margin:0 0 22px}
 .lado .url{font-size:32px;font-weight:700;margin-top:40px}
 .baixo{position:relative;min-height:0;min-width:0;overflow:hidden;border-top:3px solid var(--texto);padding-top:36px}
@@ -98,7 +99,7 @@ CSS = """@page{size:841mm 1189mm;margin:0}
 .neutro{fill:color-mix(in srgb,var(--texto) 35%,var(--mar))}
 .hach{fill:url(#h);stroke:none}#h path{stroke:var(--tinta)}
 .mar{stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:var(--mar)}
-.nomes{font-family:var(--fonte);text-anchor:middle;fill:var(--tinta)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}.canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}.ponte{stroke:color-mix(in srgb,var(--texto) 55%,var(--mar));stroke-width:2.6;stroke-dasharray:.1 6}
+.nomes{font-family:var(--fonte);text-anchor:middle;fill:var(--tinta)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}.faixa{stroke:none}.disputa{fill:none;stroke:var(--linha);stroke-width:1.3;stroke-dasharray:5 4;pointer-events:none}.retas .disputa{stroke-width:2.4;stroke-dasharray:8 6}.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}.canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}.ponte{stroke:color-mix(in srgb,var(--texto) 55%,var(--mar));stroke-width:2.6;stroke-dasharray:.1 6}
 .mundo .pais{stroke-width:.5}.mundo circle{stroke-width:.8}
 .esfera{fill:color-mix(in srgb,var(--texto) 6%,var(--mar));stroke:var(--linha);stroke-width:.6}
 """
@@ -123,6 +124,12 @@ document.fonts.ready.then(encaixa);
 </script>"""
 
 
+def strokes(t, links=True):
+    """Legend of the line styles: dashed disputed borders; dotted links and canals (circle with seas)."""
+    item = lambda cls, k: f'<span{" class=" + chr(34) + "lig" + chr(34) if cls != "disputa" else ""}><svg class="tr" viewBox="0 0 60 12" aria-hidden="true"><path class="{cls}" d="M3 6H57"/></svg>{html.escape(t[k])}</span>'
+    return item("disputa", "t_disputa") + (item("ponte", "t_ponte") + item("canal", "t_canal") if links else "")
+
+
 def page(key, pal, lang):
     t = TEXTOS[lang]
     p = PAL[pal]
@@ -130,7 +137,7 @@ def page(key, pal, lang):
     sub = " ".join(re.split(r"(?<=[.。])\s*", t["intro"])[:2])
     leg = "".join(f'<span><i style="background:var(--{k})"></i>{t[k]}</span>' for k in ("asia", "europa", "africa", "americas", "oceania"))
     leg += f'<span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 2px,var(--asia) 2px 7px)"></i>{t["fora"]}</span>'
-    leg += f'<span><i style="background:var(--lago)"></i>{t["caspio"]}</span>'
+    leg += f'<span><i style="background:var(--lago)"></i>{t["caspio"]}</span>' + strokes(t, key == "circulo_mares")
     ilhas = t["ilhas_mares" if key in P11.SEAS else "ilhas"]
     cred = t["cred_circulo" if key == "circulo" else "cred_proprio"]
     return f"""<!DOCTYPE html>
@@ -180,7 +187,7 @@ $('alto').prepend(svg);
 for(const k of ['titulo','sub','proj','metodo','regras'])document.querySelectorAll('[data-t="'+k+'"]').forEach(e=>e.textContent=t[k]);
 $('ilhas').textContent=SEAS.includes(forma)?t.ilhas_mares:t.ilhas;
 $('cred').textContent=forma==='circulo'?t.cred_circulo:t.cred_proprio;
-$('leg').innerHTML=t.leg;
+$('leg').innerHTML=t.leg;if(forma!=='circulo_mares')document.querySelectorAll('#leg .lig').forEach(e=>e.remove());
 $('pdf').textContent=t.poster_pdf;$('dica').textContent=t.poster_dica;$('volta').textContent=t.voltar;
 $('volta').href='mapa_topologico.html#'+[forma,pal,'lang='+lang].join('/');
 $('pdf').onclick=()=>print();
@@ -223,7 +230,7 @@ def site():
         t = TEXTOS[lang]
         leg = "".join(f'<span><i style="background:var(--{k})"></i>{html.escape(t[k])}</span>' for k in ("asia", "europa", "africa", "americas", "oceania"))
         leg += f'<span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 2px,var(--asia) 2px 7px)"></i>{html.escape(t["fora"])}</span>'
-        leg += f'<span><i style="background:var(--lago)"></i>{html.escape(t["caspio"])}</span>'
+        leg += f'<span><i style="background:var(--lago)"></i>{html.escape(t["caspio"])}</span>' + strokes(t)
         T[lang] = dict(html=HTML_LANG.get(lang, lang), titulo=t["titulo"], sub=" ".join(re.split(r"(?<=[.。])\s*", t["intro"])[:2]),
                        proj=t["pj_goode"] + ": " + t["pn_goode"], metodo=t["metodo"], regras=t["regras"], ilhas=t["ilhas"],
                        ilhas_mares=t["ilhas_mares"], cred_circulo=t["cred_circulo"], cred_proprio=t["cred_proprio"], leg=leg,

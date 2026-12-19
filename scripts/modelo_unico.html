@@ -46,7 +46,7 @@ section{align-self:start}
 #projecao{font-size:11.5px;line-height:1.3;margin:4px 0 0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
 .esfera{fill:color-mix(in srgb,var(--texto) 6%,var(--mar));stroke:var(--linha);stroke-width:.6}
 #info{min-height:6.2em;margin-top:14px}#info b{font-size:20px}
-.rodape p{max-width:none}
+.rodape p{max-width:none}.tracos{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px}.tracos>span{display:inline-flex;align-items:center;gap:7px}.tracos svg{width:34px;height:8px;overflow:visible}.tracos .disputa{stroke-width:2;stroke-dasharray:6 4}main:not(.circulo_mares) .lig{display:none}
 #erro,.erro{position:fixed;right:12px;bottom:12px;z-index:3;padding:4px 10px;font-size:13px;line-height:1.4;border:1px solid var(--borda);border-radius:14px;background:var(--mar);color:var(--texto);text-decoration:none;opacity:.85}#erro:hover,.erro:hover{opacity:1;text-decoration:underline}
 @media print{#erro,.erro{display:none}}
 .pais{cursor:pointer;stroke-linejoin:round;stroke-width:1.3}.pais,.lago,.mar{stroke:var(--linha)}.lago{fill:var(--lago);stroke-width:1.3}
@@ -55,7 +55,7 @@ section{align-self:start}
 .hach{fill:url(#h);stroke:none;pointer-events:none}#h path{stroke:var(--tinta)}
 .nomes{font-family:var(--fonte);text-anchor:middle;fill:var(--tinta);pointer-events:none}
 .retas .pais,.retas .lago{stroke-width:2.4;stroke-linejoin:miter}
-.mar{cursor:pointer;stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:var(--mar)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}.canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}.ponte{stroke:color-mix(in srgb,var(--texto) 55%,var(--mar));stroke-width:2.6;stroke-dasharray:.1 6}
+.mar{cursor:pointer;stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:var(--mar)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}.faixa{stroke:none}.disputa{fill:none;stroke:var(--linha);stroke-width:1.3;stroke-dasharray:5 4;pointer-events:none}.retas .disputa{stroke-width:2.4;stroke-dasharray:8 6}.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}.canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}.ponte{stroke:color-mix(in srgb,var(--texto) 55%,var(--mar));stroke-width:2.6;stroke-dasharray:.1 6}
 :root:lang(zh) .nomes .agua,:root:lang(ja) .nomes .agua{font-style:normal}
 .mundo .pais{stroke-width:.5}.mundo circle{stroke-width:.8}
 .ativo .pais{opacity:.5}.ativo .pais.viz{opacity:1}
@@ -91,7 +91,7 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <div class="leg"><span><i style="background:var(--asia)"></i><span data-t="asia"></span></span><span><i style="background:var(--europa)"></i><span data-t="europa"></span></span><span><i style="background:var(--africa)"></i><span data-t="africa"></span></span><span><i style="background:var(--americas)"></i><span data-t="americas"></span></span><span><i style="background:var(--oceania)"></i><span data-t="oceania"></span></span><span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 1px,var(--asia) 1px 4px)"></i><span data-t="fora"></span></span><span><i style="background:var(--lago)"></i><span data-t="caspio"></span></span></div>
 <div id="info" aria-live="polite"></div>
 </section>
-<div class="rodape"><p><span data-t="regras"></span> <span id="ilhas"></span></p><p id="credito"></p></div>
+<div class="rodape"><p class="tracos"><span><svg viewBox="0 0 34 8" aria-hidden="true"><path class="disputa" d="M1 4H33"/></svg><span data-t="t_disputa"></span></span><span class="lig"><svg viewBox="0 0 34 8" aria-hidden="true"><path class="ponte" d="M3 4H31"/></svg><span data-t="t_ponte"></span></span><span class="lig"><svg viewBox="0 0 34 8" aria-hidden="true"><path class="canal" d="M3 4H31"/></svg><span data-t="t_canal"></span></span></p><p><span data-t="regras"></span> <span id="ilhas"></span></p><p id="credito"></p></div>
 </main>
 </div>
 <a id="erro" target="_blank" rel="noopener" data-t="erro"></a>

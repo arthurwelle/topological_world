@@ -35,12 +35,13 @@ Para refazer só as páginas finais:
 python scripts/15_exporta_geo.py
 node scripts/15_projecoes.js <pasta node_modules com d3-geo, d3-geo-projection e d3-geo-polygon>
 python scripts/19_curvas_mares.py curvas
+python scripts/20_disputas.py
 python scripts/11_pagina_unica.py
 python scripts/12_metodologia.py
 python scripts/16_poster.py site
 ```
 
-Requer Python 3.10 ou mais novo com numpy, scipy, shapely e Pillow, e a fonte Arial. As projeções do mapa comum são calculadas uma vez com d3 no Node (`npm install d3-geo d3-geo-projection d3-geo-polygon` numa pasta à parte); a página pronta não usa d3 e funciona sem internet.
+Requer Python 3.10 ou mais novo com numpy, scipy, shapely e Pillow, e a fonte Arial. O script 20 lê o [documento de referência da Esri](https://www.esri.com/content/dam/esri_content_doc/da/esrivectorbasemaps_referencedoc_v2_da2024.pdf), salvo em `docs/` (fora do repositório), e precisa de PyMuPDF; a lista limpa que ele gera já está em `dados/processados/disputas_esri.csv`. As projeções do mapa comum são calculadas uma vez com d3 no Node (`npm install d3-geo d3-geo-projection d3-geo-polygon` numa pasta à parte); a página pronta não usa d3 e funciona sem internet.
 
 ## Fontes e créditos
 

@@ -249,6 +249,17 @@ def table():
     return "".join(f'<tr><th scope="row">{_(a)}</th><td>{_(b)}</td><td>{_(c)}</td><td>{d}</td></tr>' for a, b, c, d in rows)
 
 
+def dashed():
+    """The disputed borders drawn dashed, from the Esri table (scripts/20_disputas.py)."""
+    pairs = sorted(P.DISPUTAS)
+    assert len(pairs) == 28 and all(p in TARGET for p in pairs)
+    names = sorted(" – ".join(sorted((N[a], N[b]))) for a, b in map(sorted, pairs))
+    draw = sketch(("asia", 20, 30, 100, 90, "Índia"), ("asia", 120, 30, 100, 90, "China"),
+                  '<path class="apaga" d="M120 31.5V118.5"/><path class="tracejado" d="M120 30V120"/>')
+    return fig(draw, "Índia e China: a fronteira disputada fica tracejada. Cada lado cobre o traço sólido com a sua cor.") + \
+        "<div>" + "".join(f'<span class="chip">{n}</span>' for n in names) + "</div>"
+
+
 def water():
     a = case("Cáspio: lago", real(43, 35, 60, 49, set(), caspian=True), topo(set(), [("KZ", None), ("IR", None), ("AZ", None), ("TM", None)], 10),
              "Tem cor própria, porque não se liga ao oceano. Cinco países chegam à margem: Azerbaijão, Irã, Cazaquistão, Rússia e Turcomenistão. Estar na margem não dá litoral.")
@@ -401,7 +412,7 @@ def main():
                 "TIPOS": kinds(),
                 "ENCLAVES": case("Lesoto", real(20, -35, 34, -25, {"LS"}), topo({"LS"}, [("ZA", None)], 25), "Cercado pela África do Sul.")
                 + case("San Marino e Vaticano", real(7, 40, 17, 47, {"SM", "VA"}, [(12.46, 43.94, 12), (12.45, 41.9, 12)]), topo({"SM", "VA"}, [("IT", None)], 12), "Os dois dentro da Itália."),
-                "DISPUTAS": contested(), "TABELA": table(), "AGUA": water(), "DUPLO": double(), "MARES": seas(), "ENCOSTAR": touching(), "FORA": left_out(),
+                "DISPUTAS": contested(), "TABELA": table(), "TRACEJADAS": dashed(), "AGUA": water(), "DUPLO": double(), "MARES": seas(), "ENCOSTAR": touching(), "FORA": left_out(),
                 "CONFERE": checks(), "COMPARA": compare(), "COMENTARIOS": comments()}.items():
             assert t.count(f"%{k}%") == 1, k
             t = t.replace(f"%{k}%", v)

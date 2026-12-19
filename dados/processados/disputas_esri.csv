@@ -1,0 +1,99 @@
+dispute_id,nivel,linha_esri,pais_a,pais_b,usada,motivo
+1,Admin0,China / Russia,CN,RU,sim,
+2,Admin0,China / India (north bdy of Arunachal Pradesh),CN,IN,sim,
+3,Admin0,China / India (south bdy of Arunachal Pradesh),CN,IN,sim,
+4,Admin0,Bhutan / China,BT,CN,sim,
+5,Admin0,Bhutan / China,BT,CN,sim,
+6,Admin0,China / Tajikistan,CN,TJ,sim,
+7,Admin0,China / India / Pakistan (west bdy Trans-Karakoram Tract),CN,PK,sim,
+8,Admin0,India / Pakistan,IN,PK,sim,
+9,Admin0,India / Nepal,IN,NP,sim,
+10,Admin0,India / Pakistan,IN,PK,sim,
+11,Admin0,India / Nepal,IN,NP,sim,
+12,Admin0,India / Nepal,IN,NP,sim,
+13,Admin0,China / India / Pakistan,CN,PK,sim,
+14,Admin0,Bhutan / China,BT,CN,sim,
+15,Admin1,India,,,nao,linha interna da Caxemira
+17,Admin1,India / Pakistan,IN,PK,sim,
+18,Admin1,Pakistan,,,nao,linha interna da Caxemira
+20,Admin0,Argentina / Chile,AR,CL,sim,
+21,Admin0,Brazil / Uruguay,BR,UY,sim,
+22,Admin0,Brazil / Uruguay,BR,UY,sim,
+23,Admin0,Guyana / Suriname,GY,SR,sim,
+24,Admin0,Suriname / Guyana,GY,SR,sim,
+25,Admin0,French Guiana / Suriname,FR,SR,sim,
+26,Admin0,Suriname / French Guiana,FR,SR,sim,
+27,Admin0,Argentina / Chile,AR,CL,sim,
+28,Admin1,Argentina,,,nao,linha interna da Argentina
+29,Admin0,Cuba / United States (Guantanamo Bay),,,nao,Guantánamo não cria fronteira no mapa
+30,Admin0,Malawi / Tanzania,MW,TZ,sim,
+32,Admin2,Malawi / Tanzania,MW,TZ,sim,
+33,Admin2,Malawi / Tanzania,MW,TZ,sim,
+34,Admin1,Malawi / Tanzania,MW,TZ,sim,
+35,Admin0,Malawi / Tanzania,MW,TZ,sim,
+36,Admin2,Malawi / Tanzania,MW,TZ,sim,
+37,Admin0,Ethiopia / Somalia,ET,SO,sim,
+38,Admin0,South Sudan / Sudan,SD,SS,sim,
+39,Admin0,South Sudan / Sudan,SD,SS,sim,
+40,Admin2,Egypt / Sudan (Hala’ib Triangle),EG,SD,sim,
+41,Admin0,Egypt / Sudan (Hala’ib Triangle),EG,SD,sim,
+42,Admin0,Egypt / Sudan (Hala’ib Triangle),EG,SD,sim,
+43,Admin1,Azerbaijan / Republic of Artsakh / Nagorno-Karabakh,,,nao,Nagorno-Karabakh fica no Azerbaijão
+44,Admin1,Azerbaijan / Republic of Artsakh / Nagorno-Karabakh,,,nao,Nagorno-Karabakh fica no Azerbaijão
+45,Admin0,Israel / West Bank / Jordan,JO,PS,sim,
+46,Admin0,Israel / Lebanon,IL,LB,sim,
+47,Admin0,Israel / Syria,IL,SY,sim,
+48,Admin0,Israel / Syria,IL,SY,sim,
+49,Admin0,Israel / Lebanon / Syria,IL,LB,sim,
+50,Admin0,Cyprus / United Kingdom,CY,GB,sim,
+51,Admin0,Cyprus / Cyprus UN Neutral Zone / United Kingdom,CY,GB,sim,
+52,Admin0,Cyprus / Cyprus UN Neutral Zone,,,nao,zona neutra da ONU fica em Chipre
+53,Admin0,Kenya / South Sudan (Ilemi Triangle),KE,SS,sim,
+54,Admin0,Kenya / South Sudan (Ilemi Triangle),KE,SS,sim,
+56,Admin0,Kenya / South Sudan (Ilemi Triangle),KE,SS,sim,
+57,Admin1,Israel / State of Palestine (West Bank),IL,PS,sim,
+58,Admin0,Rep. of Congo / Dem. Rep. of Congo,CD,CG,sim,
+59,Admin0,Rep. of Congo / Dem. Rep. of Congo,CD,CG,sim,
+60,Admin1,Georgia / South Ossetia,,,nao,Ossétia do Sul fica na Geórgia
+61,Admin1,Georgia / Republic of Abkhazia,,,nao,Abecásia fica na Geórgia
+62,Admin1,Georgia / South Ossetia,,,nao,Ossétia do Sul fica na Geórgia
+63,Admin2,Georgia / Republic of Abkhazia,,,nao,Abecásia fica na Geórgia
+64,Admin2,Georgia / South Ossetia,,,nao,Ossétia do Sul fica na Geórgia
+65,Admin3,Georgia / South Ossetia,,,nao,Ossétia do Sul fica na Geórgia
+66,Admin1,"Northern Cyprus, Greece view",,,nao,Chipre do Norte fica em Chipre
+67,Admin2,"Northern Cyprus, Greece view",,,nao,Chipre do Norte fica em Chipre
+68,Admin1,"Northern Cyprus, Turkey view",,,nao,Chipre do Norte fica em Chipre
+69,Admin2,"Northern Cyprus, Turkey view",,,nao,Chipre do Norte fica em Chipre
+70,Admin0,Croatia / Slovenia,HR,SI,sim,
+71,Admin0,Croatia / Serbia,HR,RS,sim,
+72,Admin0,Croatia / Serbia,HR,RS,sim,
+73,Admin0,Kosovo / Serbia,RS,XK,sim,
+74,Admin1,Kosovo / Serbia,RS,XK,sim,
+75,Admin2,Kosovo / Serbia,RS,XK,sim,
+80,Admin0,Morocco / Western Sahara,EH,MA,sim,
+81,Admin1,Morocco / Western Sahara,EH,MA,sim,
+82,Admin2,Morocco / Western Sahara,EH,MA,sim,
+83,Admin3,Morocco / Western Sahara,EH,MA,sim,
+90,Admin0,Hong Kong & Macau,,,nao,Hong Kong e Macau ficam na China
+92,Admin2,India (Arunachal Pradesh),,,nao,linha interna da Índia
+94,Admin2,India (Jammu and Kashmir),,,nao,linha interna da Caxemira
+96,Admin0,India / China,CN,IN,sim,
+97,Admin1,India (Arunachal Pradesh),,,nao,linha interna da Índia
+98,Admin0,India / Pakistan (southern boundary line Siachen Glacier),IN,PK,sim,
+99,Admin0,India / Pakistan (western boundary line Siachen Glacier),IN,PK,sim,
+100,Admin0,North Korea / South Korea,KP,KR,sim,
+101,Admin0,North Korea / South Korea (DMZ),KP,KR,sim,
+102,Admin0,India / China (eastern boundary Aksai Chin),CN,IN,sim,
+103,Admin0,India / China (western boundary Aksai Chin),CN,IN,sim,
+104,Admin0,China / Bhutan,BT,CN,sim,
+105,Admin0,China / Bhutan,BT,CN,sim,
+108,Admin0,India / Pakistan,IN,PK,sim,
+122,Admin0,"China / India / Pakistan (eastern boundary Trans-Karakoram Tract, Shaksgam)",CN,PK,sim,
+133,Admin0,China / India / Pakistan (southern boundary of Trans- Karakoram Tract),CN,PK,sim,
+138,Admin0,Sudan / South Sudan,SD,SS,sim,
+139,Admin0,Sudan / South Sudan,SD,SS,sim,
+145,Admin0,Israel / Gaza Strip,IL,PS,sim,
+157,Admin0,Israel (Jerusalem),IL,PS,sim,
+194,Admin2,India (Jammu and Kashmir),,,nao,linha interna da Caxemira
+245,Admin0,Israel / West Bank,IL,PS,sim,
+260,Admin0,Venezuela/Guyana,GY,VE,sim,

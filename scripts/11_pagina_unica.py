@@ -4,12 +4,14 @@ Run after 04, 09 and 14: python scripts/11_pagina_unica.py
 Reads mapa_ligado*.html, scripts/{modelo_unico.html,paletas.json,idiomas.py}; writes mapa_topologico.html.
 Names are placed again for every language, since their lengths differ.
 """
-import html, importlib, itertools, json, multiprocessing, re, sys
+import csv, html, importlib, itertools, json, multiprocessing, re, sys
 import shapely.affinity
 from shapely import make_valid
 import math
 import shapely
 from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
+import collections
 sys.path.insert(0, "scripts")
 from idiomas import HTML_LANG, ILHAS_NOMES, IDIOMAS, LUGARES, TEXTOS, nomes, quebras
 from mares import NOMES_MARES
@@ -31,7 +33,10 @@ SEAS = ("mares", "circulo_mares")          # versions where the seas are pieces
 ILHAS = [("Ilha Hans", {"Ilha Hans"}, {"Ilha Hans", "Groenlândia"}),
          ("Ilha de São Martinho", {"Saint-Martin"}, {"Sint Maarten"})]
 COLORS = ["mar", "texto", "linha", "tinta", "asia", "europa", "africa", "americas", "oceania", "lago", "marca"]
-PIECE = re.compile(r'(<g class="pais \w+" data-c="(..)") data-n="([^"]+)"><title>[^<]*</title>(<path d="([^"]+)"/>)?')
+PIECE = re.compile(r'(<g class="pais \w+" data-c="(..)") data-n="([^"]+)"><title>[^<]*</title>(<path d="([^"]+)"[^>]*/>)?')
+# borders drawn dashed in the Esri Vector Basemaps (scripts/20_disputas.py)
+DISPUTAS = {frozenset((r["pais_a"], r["pais_b"])) for r in csv.DictReader(open("dados/processados/disputas_esri.csv", encoding="utf8"))
+            if r["usada"] == "sim"}
 
 
 def width(s):
@@ -59,7 +64,54 @@ def read(page):
     vb, body = re.search(r'<svg id="topo" viewBox="([^"]+)"[^>]*>(.*?)</svg>', src, re.S).groups()
     world = re.search(r'<svg id="mundo" viewBox="([^"]+)"[^>]*>(.*?)</svg>', src, re.S).groups()
     defs = re.match(r"<defs>.*?</defs>", body, re.S).group()
-    return vb, body[len(defs):body.index('<g class="nomes">')], defs, world
+    return vb, disputed(body[len(defs):body.index('<g class="nomes">')], page), defs, world
+
+
+def d_of(g):
+    """SVG path of a polygon or line, rounded to a tenth."""
+    out = ""
+    for q in getattr(g, "geoms", [g]):
+        rings = [q.exterior, *q.interiors] if q.geom_type == "Polygon" else [q]
+        for r in rings:
+            pts = list(r.coords)[:-1] if q.geom_type == "Polygon" else list(r.coords)
+            out += "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + ("Z" if q.geom_type == "Polygon" else "")
+    return out
+
+
+def disputed(body, page, band=1.5):
+    """Dashed line on every disputed border.  Each side hides its solid stroke there: a strip of
+    its own colour over its half, and a clip that keeps its stroke off the neighbour's half."""
+    found = []
+    for m in PIECE.finditer(body):
+        g = outline(m[5])
+        found.append((m, m[2], g if g.is_valid else make_valid(g)))
+    lines = collections.defaultdict(list)
+    out = []
+    for (m1, c1, a), (m2, c2, b) in itertools.combinations(found, 2):
+        if frozenset((c1, c2)) not in DISPUTAS or a.distance(b) > .5:
+            continue
+        shared = shapely.line_merge(shapely.intersection(a.boundary, b.buffer(.4)))
+        parts = [q for q in getattr(shared, "geoms", [shared]) if q.geom_type == "LineString" and q.length > 1]
+        if parts:
+            line = shapely.MultiLineString(parts)
+            lines[m1.start()].append(line); lines[m2.start()].append(line)
+            out.append(f'<path class="disputa" d="{d_of(line)}"/>')
+    tag = re.sub(r"\W", "", page)
+    clips, edits = [], []
+    for k, (m, c, g) in enumerate(found):
+        if m.start() not in lines:
+            continue
+        ls = unary_union(lines[m.start()])
+        zone = ls.buffer(band, cap_style="flat")
+        keep = g.boundary.difference(ls.buffer(.6)).buffer(1.3)       # the other borders keep their stroke
+        strip = zone.intersection(g).difference(keep).simplify(.15)
+        hole = zone.difference(g).simplify(.15)
+        clips.append(f'<clipPath id="dp{tag}{k}"><path clip-rule="evenodd" d="M-9e3 -9e3H9e3V9e3H-9e3Z{d_of(hole)}"/></clipPath>')
+        path = m[4]
+        edits.append((m.start(4), m.end(4), path[:-2] + f' clip-path="url(#dp{tag}{k})"/>' + f'<path class="faixa" d="{d_of(strip)}"/>'))
+    for i, j, new in sorted(edits, reverse=True):
+        body = body[:i] + new + body[j:]
+    return body + (f'<g class="disputas"><defs>{"".join(clips)}</defs>{"".join(out)}</g>' if out else "")
 
 
 def pieces(body, count=212):
