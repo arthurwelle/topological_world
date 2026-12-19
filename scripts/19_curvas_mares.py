@@ -391,7 +391,7 @@ LINES_CSS = ("\n.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none
              ".ponte{stroke:#c9ccd3;stroke-width:2.6;stroke-dasharray:.1 6}")
 
 
-def canals(poly, code, main_id):
+def canals(poly, code, main_id, dest="dados/processados/canais_circulo_mares.json"):
     """Dotted line across the country, from one sea to the other, straight through the
     middle where the name goes (split in two by script 11). Writes their place for 11."""
     out, keep = "", {}
@@ -414,7 +414,7 @@ def canals(poly, code, main_id):
         ang = math.degrees(math.atan2(u[1], u[0]))
         keep[c] = dict(p=[round(float(p[0]), 2), round(float(p[1]), 2)], ang=round(ang, 2))
         out += f'<path class="canal" d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in path)}"><title>{name}</title></path>'
-    json.dump(keep, open("dados/processados/canais_circulo_mares.json", "w"))
+    json.dump(keep, open(dest, "w"))
     return out
 
 

@@ -40,9 +40,12 @@ def topo(key, lang):
     return f'<svg class="{cls}" viewBox="{vb}">{defs}{body}<g class="nomes">{labels(key, lang)}</g></svg>'
 
 
-def world():
+PROJS = list(json.load(open("dados/processados/projecoes.json")))
+
+
+def world(proj="goode"):
     from paises import CONT, HACHURADOS
-    r = json.load(open("dados/processados/projecoes.json"))["goode"]
+    r = json.load(open("dados/processados/projecoes.json"))[proj]
     body = [f'<path class="esfera" d="{r["esfera"]}"/>'] + [f'<path class="neutro" d="{d}"/>' for d in r["n"]]
     for c, d in r["p"].items():
         k = G.SLUG[CONT[c]]
@@ -87,18 +90,19 @@ CSS = """@page{size:841mm 1189mm;margin:0}
 .proj{font-size:21px;margin:10px 0 30px;opacity:.85}
 .leg{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:27px;margin:0 0 48px}
 .leg i{display:inline-block;width:24px;height:24px;margin-right:10px;vertical-align:-3px;border:1px solid var(--linha)}
-.leg .tr{width:60px;height:12px;margin-right:10px;overflow:visible;vertical-align:2px}.leg .disputa{stroke-width:3;stroke-dasharray:9 6}.leg .ponte,.leg .canal{stroke-width:4;stroke-dasharray:.1 8}
+.leg .tr{width:60px;height:12px;margin-right:10px;overflow:visible;vertical-align:2px}.leg .disputa{stroke:var(--texto);stroke-width:3;stroke-dasharray:9 6}.leg .ponte,.leg .canal{stroke-width:4;stroke-dasharray:.1 8}
 .lado p{font-size:26px;line-height:1.4;margin:0 0 22px}
 .lado .url{font-size:32px;font-weight:700;margin-top:40px}
 .baixo{position:relative;min-height:0;min-width:0;overflow:hidden;border-top:3px solid var(--texto);padding-top:36px}
 .baixo>h2{font-size:52px;margin:0 0 26px}
 #met{display:block;transform-origin:0 0}
-.pais{stroke:var(--linha);stroke-linejoin:round;stroke-width:1.3}.lago,.mar{stroke:var(--linha)}.lago{fill:var(--lago);stroke-width:1.3}
+.pais{stroke:var(--linha);stroke-linejoin:round;stroke-width:1.3}.lago,.mar{stroke:var(--linha)}
+.mar{stroke:color-mix(in srgb,var(--texto) 45%,var(--mar))}.lago{fill:var(--lago);stroke-width:1.3}
 .retas .pais,.retas .lago,.retas .mar{stroke-width:2.4;stroke-linejoin:miter}
 .asia{fill:var(--asia)}.europa{fill:var(--europa)}.africa{fill:var(--africa)}.americas{fill:var(--americas)}.oceania{fill:var(--oceania)}
 .neutro{fill:color-mix(in srgb,var(--texto) 35%,var(--mar))}
 .hach{fill:url(#h);stroke:none}#h path{stroke:var(--tinta)}
-.mar{stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:var(--mar)}
+.mar{stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:color-mix(in srgb,var(--texto) 5%,var(--mar))}.mar[data-m=o_pac]{fill:var(--mar)}
 .nomes{font-family:var(--fonte);text-anchor:middle;fill:var(--tinta)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}.faixa{stroke:none}.disputa{fill:none;stroke:var(--linha);stroke-width:1.3;stroke-dasharray:5 4;pointer-events:none}.retas .disputa{stroke-width:2.4;stroke-dasharray:8 6}.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}.canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}.ponte{stroke:color-mix(in srgb,var(--texto) 55%,var(--mar));stroke-width:2.6;stroke-dasharray:.1 6}
 .mundo .pais{stroke-width:.5}.mundo circle{stroke-width:.8}
 .esfera{fill:color-mix(in srgb,var(--texto) 6%,var(--mar));stroke:var(--linha);stroke-width:.6}
@@ -184,7 +188,10 @@ svg.insertAdjacentHTML('beforeend','<g class="nomes">'+LAB[forma][lang].map(([z,
   '<text'+(k?' class="'+k+'"':'')+' font-size="'+z+'"'+(a?' transform="rotate('+a+' '+x+' '+y[0]+')"':'')+'>'+
   esc(s).split('\n').map((l,i)=>'<tspan x="'+x+'" y="'+(y[1]+i*1.12*z).toFixed(1)+'">'+l+'</tspan>').join('')+'</text>').join('')+'</g>');
 $('alto').prepend(svg);
-for(const k of ['titulo','sub','proj','metodo','regras'])document.querySelectorAll('[data-t="'+k+'"]').forEach(e=>e.textContent=t[k]);
+const pj=(h.find(x=>x.startsWith('proj=')&&$('w-'+x.slice(5)))||'proj=goode').slice(5);
+$('mundo').replaceWith($('w-'+pj).content.firstElementChild.cloneNode(true));
+document.querySelectorAll('[data-t="proj"]').forEach(e=>e.textContent=t.proj[pj]);
+for(const k of ['titulo','sub','metodo','regras'])document.querySelectorAll('[data-t="'+k+'"]').forEach(e=>e.textContent=t[k]);
 $('ilhas').textContent=SEAS.includes(forma)?t.ilhas_mares:t.ilhas;
 $('cred').textContent=forma==='circulo'?t.cred_circulo:t.cred_proprio;
 $('leg').innerHTML=t.leg;if(forma!=='circulo_mares')document.querySelectorAll('#leg .lig').forEach(e=>e.remove());
@@ -216,6 +223,7 @@ def site():
         body = re.sub(r"<title>[^<]*</title>", "", body)
         cls = "topo" + ("" if key.startswith("circulo") else " retas")
         tops += f'<template id="t-{key}"><svg class="{cls}" viewBox="{vb}">{defs}{body}</svg></template>'
+    worlds = "".join(f'<template id="w-{k}">{world(k)}</template>' for k in PROJS)   # the ordinary map, in the projection chosen on the page
     # methodology: shared styles and drawings once, one article per language
     base = methodology("en")
     base = base[base.index(">") + 1:base.index('<div class="pag">')]
@@ -232,7 +240,7 @@ def site():
         leg += f'<span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 2px,var(--asia) 2px 7px)"></i>{html.escape(t["fora"])}</span>'
         leg += f'<span><i style="background:var(--lago)"></i>{html.escape(t["caspio"])}</span>' + strokes(t)
         T[lang] = dict(html=HTML_LANG.get(lang, lang), titulo=t["titulo"], sub=" ".join(re.split(r"(?<=[.。])\s*", t["intro"])[:2]),
-                       proj=t["pj_goode"] + ": " + t["pn_goode"], metodo=t["metodo"], regras=t["regras"], ilhas=t["ilhas"],
+                       proj={k: t["pj_" + k] + ": " + t["pn_" + k] for k in PROJS}, metodo=t["metodo"], regras=t["regras"], ilhas=t["ilhas"],
                        ilhas_mares=t["ilhas_mares"], cred_circulo=t["cred_circulo"], cred_proprio=t["cred_proprio"], leg=leg,
                        poster_pdf=t["poster_pdf"], poster_dica=t["poster_dica"], voltar=t["voltar"], **{"f_" + k: t["f_" + k] for k in keys})
     pals = ":root{" + ";".join(f"--{v}:{PAL['modernista'][v]}" for v in P11.COLORS) + "}"
@@ -246,13 +254,13 @@ def site():
 <div class="folha"><div class="poster">
 <div class="alto" id="alto">
 <div class="lado"><h1 data-t="titulo"></h1><p class="sub" data-t="sub"></p>
-{world()}<div class="proj" data-t="proj"></div>
+<div id="mundo"></div><div class="proj" data-t="proj"></div>
 <div class="leg" id="leg"></div>
 <p><span data-t="regras"></span> <span id="ilhas"></span></p><p id="cred"></p>
 <p class="url">arthurwelle.github.io/topological_world</p></div></div>
 <div class="baixo"><h2 data-t="metodo"></h2><div id="met"></div></div>
 </div></div>
-{tops}<template id="m-base">{base}</template>{arts}
+{tops}{worlds}<template id="m-base">{base}</template>{arts}
 {data}{JS}{SITE_JS}</body></html>"""
     open("poster.html", "w", encoding="utf8").write(out)
     print("poster.html", len(out.encode()) // 1024, "KB")

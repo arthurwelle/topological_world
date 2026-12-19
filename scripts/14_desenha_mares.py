@@ -2,11 +2,13 @@
 
 Run after 13, 08 mares, 10_prepara mares and 10_diagonais.js:
 python scripts/14_desenha_mares.py
-Writes topo_mundo_mares.svg, mapa_ligado_mares.html and dados/processados/mar_vizinhos.json.
+Writes topo_mundo_mares.svg, mapa_ligado_mares.html, dados/processados/mar_vizinhos.json
+and dados/processados/canais_mares.json.  Canals, bridges and the island swaps are the same as
+in the circle with seas (19_curvas_mares.py).
 """
 import collections, importlib, itertools, json, math, pickle, sys
 import numpy as np
-import shapely
+import shapely, shapely.affinity
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 sys.path.insert(0, "scripts")
@@ -127,13 +129,37 @@ def main():
             else:
                 new[i] = q
         print(NOMES_MARES[code[host]]["pt"], len(items), "ilhas")
+    # the swaps of the circle with seas: Ireland by Great Britain, Cape Verde by Africa
+    M19 = importlib.import_module("19_curvas_mares")
+    seas_of = {i: h for h, items in inside.items() if meta[h - 1]["mar"] for i in items}
+    whole = lambda i: unary_union([new[i]] + ([new[pairs[i][0]]] if i in pairs else []))
+    centre = {c: whole(main_id[c]).centroid for c, _ in M19.SWAP}
+    assert len({seas_of[main_id[c]] for c, _ in M19.SWAP}) == 1, "as ilhas trocadas nao estao no mesmo mar"
+    moved = [j for c, _ in M19.SWAP for j in [main_id[c]] + ([pairs[main_id[c]][0]] if main_id[c] in pairs else [])]
+    sea = seas_of[main_id[M19.SWAP[0][0]]]
+    before = unary_union([new[j] for j in moved])
+    for c, to in M19.SWAP:
+        i = main_id[c]
+        dx, dy = centre[to].x - centre[c].x, centre[to].y - centre[c].y
+        for j in [i] + ([pairs[i][0]] if i in pairs else []):
+            new[j] = shapely.affinity.translate(new[j], dx, dy)
+    poly[sea] = poly[sea].union(before).difference(unary_union([new[j] for j in moved]))   # the sea fills the old places
     poly.update(new)
     ring = box(-RING, -RING, side + RING, side + RING).difference(unary_union(list(poly.values())).buffer(.02, join_style=2).buffer(-.02, join_style=2))
     ring = max(getattr(ring, "geoms", [ring]), key=lambda q: q.area)
-    size, step = 84, (side + RING - 10) / len(PACIFIC)
-    for k, c in enumerate(PACIFIC):
-        x, y = side + RING / 2 - 4, -RING / 2 + step * (k + .5) + 20
-        q = box(x - size / 2, y - size / 2, x + size / 2, y + size / 2)
+    # small and close together beside Australia, as the Indian Ocean islands; New Zealand keeps 84
+    ind = main_id["o_ind"]
+    small = float(np.median([new[i].bounds[2] - new[i].bounds[0] for i, h in seas_of.items() if h == ind and i not in pairs]))
+    w = [84 if c == "NZ" else small for c in PACIFIC]
+    gap = small * .3
+    run = sum(w) + gap * (len(w) - 1)
+    lo, hi = -RING + 14, side + RING - 14
+    at = min(max(poly[main_id["AU"]].centroid.y - run / 2, lo), hi - run)
+    x = side + RING / 2 - 4
+    for c, wc in zip(PACIFIC, w):
+        y = at + wc / 2
+        at += wc + gap
+        q = box(x - wc / 2, y - wc / 2, x + wc / 2, y + wc / 2)
         assert ring.contains(q.buffer(8)), c
         poly[main_id[c]] = q; ring = ring.difference(q)
     poly[OUT] = ring
@@ -170,11 +196,13 @@ def main():
             tr = f' transform="rotate({a} {x:.1f} {y:.1f})"' if a else ""
             text += f'<text class="nomemar" font-size="{z:.1f}"{tr}>' + "".join(f'<tspan x="{x:.1f}" y="{y0 + j * 1.12 * z:.1f}">{t}</tspan>' for j, t in enumerate(lines)) + "</text>"
     body = body.replace("</defs>", "</defs>" + water, 1)[:-4] + text + "</g>"
+    extra = M19.canals(poly, code, main_id, "dados/processados/canais_mares.json") + M19.links(poly, code, meta, main_id)
+    body = body.replace('<g class="nomes">', extra + '<g class="nomes">', 1)
     a = side + 2 * RING
     G.save(("topo_mundo_mares", "mapa_ligado_mares"), f"{-RING - 8:.0f} {-RING - 8:.0f} {a + 16:.0f} {a + 16:.0f}", body,
            "Quem faz fronteira com quem, e quem tem costa em qual mar. Tamanho, forma e distância não significam nada.",
            "O oceano Pacífico cerca todo o resto.", retas.CREDITO,
-           css=retas.CSS + "\n.mar{stroke:#1c2b4a;stroke-width:2.4;stroke-linejoin:miter}.mar.oceano{fill:#2c4c8e}.mar{fill:#3b5da3}.nomes .nomemar{fill:#fff;font-style:italic}")
+           css=retas.CSS + "\n.mar{stroke:#1c2b4a;stroke-width:2.4;stroke-linejoin:miter}.mar.oceano{fill:#2c4c8e}.mar{fill:#3b5da3}.nomes .nomemar{fill:#fff;font-style:italic}" + M19.LINES_CSS)
 
 
 if __name__ == "__main__":

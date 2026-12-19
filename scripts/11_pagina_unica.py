@@ -202,7 +202,7 @@ def labels(job, part_min=9):
         out.append([round(float(z), 1), a, round(float(x), 1), [round(float(y), 1), round(float(y0), 1)], html.escape("\n".join(lines), quote=False)] + ([kind] if kind else []))
     pcs = pieces(body, 218 if key in SEAS else 212)
     free, extra = crossings(pcs, lang)
-    canais = json.load(open("dados/processados/canais_circulo_mares.json")) if key == "circulo_mares" else {}
+    canais = json.load(open(f"dados/processados/canais_{key}.json")) if key in SEAS else {}
     second = []
     for i, (c, part, g) in enumerate(pcs):
         if c in canais and not part:                    # the canal cuts the name in two

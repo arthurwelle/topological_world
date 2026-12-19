@@ -186,6 +186,10 @@ Ajustes pontuais (dezembro de 2026):
 - Canais de Panamá e Suez (`CANALS`): linha pontilhada azul de um mar ao outro pelo meio do país. O nome do país é cortado em duas metades, uma de cada lado da linha (script 11 lê `canais_circulo_mares.json`).
 - Pontes e túneis entre países (`LINKS`): Eurotúnel (Reino Unido e França), Øresund (Dinamarca e Suécia), Rei Fahd (Bahrein e Arábia Saudita), Johor (Singapura e Malásia). Linha pontilhada cinza, que contrasta com o mar de cada paleta; o Eurotúnel só atravessa o Mar do Norte; reta ou arco quando cabe na água, senão o caminho mais curto pela água, longe da costa. Não contam como fronteira.
 
+Quadrado com mares (script 14) com os mesmos ajustes: troca Irlanda, Bahamas e Cabo Verde (o mar em volta é refeito depois da troca); canais de Panamá e Suez e pontes e túneis, com as funções do script 19 (`canais_mares.json` para o script 11 partir os nomes); ilhas do Pacífico do tamanho das do Índico, juntas na altura da Austrália, com a Nova Zelândia em 84.
+
+Em todas as paletas, a borda entre mares usa uma mistura de 45% do texto com o fundo (antes usava `--linha`, que em Noite e Vinho é a cor do fundo e sumia). Os oceanos que não são o Pacífico ganham um terceiro tom (5% do texto). O pôster segue a projeção escolhida no mapa comum (`proj=` no endereço).
+
 ## 4f3. Ilhas divididas entre dois países
 Na Ilha Hans (Canadá e Dinamarca) e em São Martinho (França e Países Baixos), o nome da ilha é escrito atravessando a fronteira, perpendicular a ela, em itálico, até 90% do tamanho do menor nome de país vizinho. Os nomes dos países são encaixados no que sobra de cada peça. Nomes em `ILHAS_NOMES` (`scripts/idiomas.py`).
 
