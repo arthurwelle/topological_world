@@ -2536,5 +2536,14 @@
 "de": "Pazifischer Ozean",
 "zh": "太平洋",
 "ja": "太平洋"
+},
+{
+"pt": "Além da tabela da Esri, tracejamos a fronteira entre Rússia e Ucrânia: a Rússia ocupa e diz ter anexado a Crimeia e parte do leste da Ucrânia. No nosso mapa essas regiões continuam na Ucrânia.",
+"en": "Beyond the Esri table, we dash the border between Russia and Ukraine: Russia occupies, and claims to have annexed, Crimea and part of eastern Ukraine. On our map those regions stay in Ukraine.",
+"es": "Además de la tabla de Esri, marcamos con línea discontinua la frontera entre Rusia y Ucrania: Rusia ocupa, y dice haber anexado, Crimea y parte del este de Ucrania. En nuestro mapa esas regiones siguen en Ucrania.",
+"fr": "En plus du tableau d’Esri, nous mettons en tirets la frontière entre la Russie et l’Ukraine : la Russie occupe, et dit avoir annexé, la Crimée et une partie de l’est de l’Ukraine. Sur notre carte, ces régions restent en Ukraine.",
+"de": "Über die Tabelle von Esri hinaus stricheln wir die Grenze zwischen Russland und der Ukraine: Russland besetzt die Krim und einen Teil der Ostukraine und erklärt sie für annektiert. Auf unserer Karte bleiben diese Gebiete bei der Ukraine.",
+"zh": "除 Esri 的表格外，我们也把俄罗斯和乌克兰之间的边界画成虚线：俄罗斯占领并宣称吞并了克里米亚和乌克兰东部部分地区。在我们的地图上，这些地区仍属于乌克兰。",
+"ja": "Esri の表に加えて、ロシアとウクライナの国境も破線にしています。ロシアはクリミアとウクライナ東部の一部を占領し、併合したと主張しています。私たちの地図では、これらの地域はウクライナのままです。"
 }
 ]

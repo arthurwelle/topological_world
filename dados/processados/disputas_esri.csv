@@ -97,3 +97,4 @@ dispute_id,nivel,linha_esri,pais_a,pais_b,usada,motivo
 194,Admin2,India (Jammu and Kashmir),,,nao,linha interna da Caxemira
 245,Admin0,Israel / West Bank,IL,PS,sim,
 260,Admin0,Venezuela/Guyana,GY,VE,sim,
+extra-1,,Russia / Ukraine (Crimea and eastern Ukraine),RU,UA,sim,acrescentada: a Rússia ocupa e diz ter anexado a Crimeia e parte do leste da Ucrânia

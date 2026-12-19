@@ -1,4 +1,4 @@
-"""Disputed borders from the Esri Vector Basemaps reference document (v2, January 2024).
+"""Disputed borders from the Esri Vector Basemaps reference document (v2, January 2024), plus Russia and Ukraine.
 
 The table "Esri Vector Basemaps Disputed Boundaries with IDs" (page 26 on) lists every boundary
 line drawn dashed in those basemaps.  It mixes international borders with internal lines
@@ -62,6 +62,10 @@ PAIR = {
 }
 
 
+# disputes added beyond the Esri table: (id, line, country, country, why)
+EXTRA = [("extra-1", "Russia / Ukraine (Crimea and eastern Ukraine)", "RU", "UA",
+          "acrescentada: a Rússia ocupa e diz ter anexado a Crimeia e parte do leste da Ucrânia")]
+
 # English Wikipedia article about each dispute; the other languages come from its interlanguage links
 WIKI = {
     "AR CL": "Southern Patagonian Ice Field", "BR UY": "Brazilian Island", "BT CN": "Bhutan–China border",
@@ -73,6 +77,7 @@ WIKI = {
     "IL LB": "Shebaa Farms", "IL PS": "Green Line (Israel)", "IL SY": "Golan Heights", "IN NP": "Kalapani territory",
     "IN PK": "Kashmir conflict", "JO PS": "West Bank", "KE SS": "Ilemi Triangle", "KP KR": "Korean Demilitarized Zone",
     "MW TZ": "Malawi–Tanzania border", "RS XK": "Political status of Kosovo", "SD SS": "Abyei",
+    "RU UA": "Russian occupation of Ukraine",
 }
 LANGS = ("pt", "es", "fr", "de", "zh", "ja")
 
@@ -141,7 +146,10 @@ def main():
                 a, b = v.split()
                 assert frozenset((a, b)) in target, v
                 w.writerow([i, level, text, a, b, "sim", ""])
-    used = sorted({PAIR[i] for i in PAIR if not PAIR[i].startswith("-")})
+        for i, text, a, b, why in EXTRA:
+            assert frozenset((a, b)) in target, (a, b)
+            w.writerow([i, "", text, a, b, "sim", why])
+    used = sorted({PAIR[i] for i in PAIR if not PAIR[i].startswith("-")} | {f"{a} {b}" for _, _, a, b, _ in EXTRA})
     print(len(table), "linhas;", len(used), "fronteiras disputadas:", ", ".join(used))
 
 

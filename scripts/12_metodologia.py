@@ -254,7 +254,7 @@ def table():
 def dashed():
     """The disputed borders drawn dashed, from the Esri table (scripts/20_disputas.py)."""
     pairs = sorted(P.DISPUTAS)
-    assert len(pairs) == 28 and all(p in TARGET for p in pairs)
+    assert len(pairs) == 29 and all(p in TARGET for p in pairs)
     wiki = json.load(open("dados/processados/disputas_wiki.json", encoding="utf8"))
     names = sorted((" – ".join(sorted((N[a], N[b]))), " ".join(sorted((a, b)))) for a, b in pairs)
     assert {k for _, k in names} == set(wiki)
