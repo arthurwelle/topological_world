@@ -6,7 +6,11 @@ fewest bends (Tamassia's flow model, solved as a linear programme); 3. get a
 first valid drawing; 4. slide the lines, x and y in turn, until each country
 nears its target area, checking at every step that no two lines cross.
 5. repeat for many turn choices and keep the best (evolutionary search).
-Run: python scripts/08_ortogonal.py quadrado|retangulo|mares GENERATIONS
+For the circle with seas (polar_tr, polar_med) the rectangle is the unrolled disc of
+script 17: areas are measured on the disc, and the junctions of the seam are tied so
+that both sides of the seam meet (pulled together; a drawing where they would make a
+false contact is rejected). Script 18 rolls it back.
+Run: python scripts/08_ortogonal.py quadrado|retangulo|mares|polar_tr|polar_med GENERATIONS
 """
 import collections, contextlib, importlib, io, json, math, multiprocessing, os, pickle, sys, time
 import numpy as np
@@ -31,6 +35,12 @@ BORDER = 22            # wished length of every shared border
 SEAW = 4.0
 AREAW = 6.0
 BEND = .8              # cost of one bend when comparing drawings
+POLAR, TIES = None, []  # disc: (2 pi / width, outer radius); vertex pairs pulled to one height
+TIEW = .05
+RADIAL = float(os.environ.get("POLAR_RADIAL", .4))   # on the disc, pieces may be thin rings
+RADIUS0 = 60           # radius of the centre circle, left out of the rectangle
+for _k in ("tr", "med"):
+    FORMS["polar_" + _k] = dict(w=round(2 * math.pi * (RADIUS0 + 380) / float(os.environ.get("POLAR_S", 1.6))), h=760)
 
 
 def grid():
@@ -279,6 +289,7 @@ def optimise(s, xy, w, h, target, lake, cutoff=1e9, rounds=220):
     for f in HOSTS:                            # room for the enclaves they hold
         wish[f] = 78
     inn = np.flatnonzero(face != OUT); F = np.array([fi[f] for f in face[inn]])
+    ta, tb = (np.array([cy[a] for a, _ in TIES], int), np.array([cy[b] for _, b in TIES], int))
     x0, x1, y0, y1 = cx[org[inn]], cx[dst[inn]], cy[org[inn]], cy[dst[inn]]
     cur = [np.zeros(nx), np.zeros(ny)]
     for a in (0, 1):
@@ -299,7 +310,7 @@ def optimise(s, xy, w, h, target, lake, cutoff=1e9, rounds=220):
             rim = (f == SEA) & ((cur[a][p] < 1e-9) | (cur[a][q] > size[a] - 1e-9))
             e, g = edges[a]
             P += [off + p, off + e]; Q += [off + q, off + g]
-            W += [np.where(rim, 1.5, wish[f]), np.full(len(e), BORDER)]
+            W += [np.where(rim, 1.5, wish[f] * (RADIAL if POLAR and a == 1 else 1)), np.full(len(e), BORDER)]
             K += [np.where(rim, 3, f == SEA), np.full(len(e), 2)]
             p, q = np.r_[p, e], np.r_[q, g]
             d = slack(cur[a][q] - cur[a][p])
@@ -314,12 +325,22 @@ def optimise(s, xy, w, h, target, lake, cutoff=1e9, rounds=220):
         kw = np.array([1.0, SEAW, 1.0, .05])[K]
         def energy(z):
             X, Y = z[:nx], z[nx:]
-            ar = np.bincount(F, (X[x0] * Y[y1] - X[x1] * Y[y0]) / 2, len(fs))
+            if POLAR:                          # area on the disc: sum of (x0 - x1) G(y)
+                k, R1 = POLAR
+                Gy, dG, dX = k * (R1 * Y[y0] - Y[y0] ** 2 / 2), k * (R1 - Y[y0]), X[x0] - X[x1]
+                ar = np.bincount(F, dX * Gy, len(fs))
+            else:
+                ar = np.bincount(F, (X[x0] * Y[y1] - X[x1] * Y[y0]) / 2, len(fs))
             r = np.log(np.maximum(ar, 1e-6) / T)
             d = wa * 2 * r / np.maximum(ar, 1e-6) / 2
             dF = d[F]
-            g = np.bincount(x0, dF * Y[y1], len(z)) - np.bincount(x1, dF * Y[y0], len(z))
-            g += np.bincount(nx + y1, dF * X[x0], len(z)) - np.bincount(nx + y0, dF * X[x1], len(z))
+            if POLAR:
+                dF = 2 * dF
+                g = np.bincount(x0, dF * Gy, len(z)) - np.bincount(x1, dF * Gy, len(z))
+                g += np.bincount(nx + y0, dF * dX * dG, len(z))
+            else:
+                g = np.bincount(x0, dF * Y[y1], len(z)) - np.bincount(x1, dF * Y[y0], len(z))
+                g += np.bincount(nx + y1, dF * X[x0], len(z)) - np.bincount(nx + y0, dF * X[x1], len(z))
             u = np.maximum((z[Q] - z[P]) / W, 1e-9)
             low, e = u < 1, u - 1
             lg = np.log(u)                     # too narrow: grows without bound
@@ -327,7 +348,12 @@ def optimise(s, xy, w, h, target, lake, cutoff=1e9, rounds=220):
             far = wide & (e > 1)
             E = (wa * r * r).sum() + (kw * np.where(low, lg * lg, np.where(far, 2 * e - 1, np.where(wide, e * e, 0)))).sum()
             de = kw * np.where(low, 2 * lg / u, np.where(far, 2, np.where(wide, 2 * e, 0))) / W
-            return E, g + np.bincount(Q, de, len(z)) - np.bincount(P, de, len(z))
+            g = g + np.bincount(Q, de, len(z)) - np.bincount(P, de, len(z))
+            if TIES:                           # the seam: both sides at one height
+                gap = z[nx + ta] - z[nx + tb]
+                E += TIEW * (gap * gap).sum()
+                np.add.at(g, nx + ta, 2 * TIEW * gap); np.add.at(g, nx + tb, -2 * TIEW * gap)
+            return E, g
         z0 = np.r_[cur[0], cur[1]]
         z = minimize(energy, z0, jac=True, method="L-BFGS-B", bounds=box, options=dict(maxiter=20))
         new = [z.x[:nx].copy(), z.x[nx:].copy()]
@@ -338,6 +364,9 @@ def optimise(s, xy, w, h, target, lake, cutoff=1e9, rounds=220):
         if it == 60 and z.fun > cutoff:
             raise Hopeless
     assert all(visible(s, full(cur), a, cls[a], A) is not None for a in (0, 1)), "cruzamento"
+    if TIES:                                   # seam pieces in order: no piece may meet the one after next
+        L, R = cur[1][ta], cur[1][tb]
+        assert (L[:-1] < R[1:]).all() and (R[:-1] < L[1:]).all(), "costura"
     ar = area(s, full(cur), fs)
     err = np.abs(ar / T - 1)[wa > 0]
     return full(cur), energy(np.r_[cur[0], cur[1]])[0], (float(np.median(err)), float(err.max()), ar[fi[SEA]] / w / h if SEA in fi else 0.)
@@ -347,7 +376,10 @@ def area(s, xy, fs):
     A = collections.Counter()
     for k in range(len(s.org)):
         (x0, y0), (x1, y1) = xy[:, s.org[k]], xy[:, s.dst(k)]
-        A[s.face[k]] += (x0 * y1 - x1 * y0) / 2
+        if POLAR:
+            A[s.face[k]] += (x0 - x1) * POLAR[0] * (POLAR[1] * y0 - y0 * y0 / 2)
+        else:
+            A[s.face[k]] += (x0 * y1 - x1 * y0) / 2
     return np.array([A[f] for f in fs])
 
 
@@ -385,7 +417,25 @@ def sea_targets(net, M, F):
 
 
 def setup(name):
-    global NET, F, TGT, LAKE, HOSTS
+    global NET, F, TGT, LAKE, HOSTS, POLAR, TIES
+    if name.startswith("polar"):
+        with contextlib.redirect_stdout(io.StringIO()):
+            M = pickle.load(open(f"dados/processados/{name}.pkl", "rb")); NET = Net(M.pop("grade").astype(int))
+        F = FORMS[name]; Q = M["polar"]; F["corners"] = Q["cantos"]
+        k, R1 = 2 * math.pi / F["w"], F["h"] + RADIUS0
+        POLAR = (k, R1)
+        ids = {p: i for i, p in enumerate(sorted(set(NET.org)))}
+        TIES = [(ids[a], ids[b]) for a, b in Q["amarras"]]
+        TGT, LAKE = sea_targets(NET, M, F)
+        for i in M["metades"]:                 # each half of a cut sea gets half its size
+            TGT[i] /= 2
+        centre = next(i for i, m in enumerate(M["meta"], 1) if m["c"] == Q["mares"][0] and not m["extra"])
+        scale = math.pi * R1 ** 2 / sum(TGT.values())
+        TGT = {i: v * scale for i, v in TGT.items()}
+        TGT[centre] -= math.pi * RADIUS0 ** 2  # the centre circle belongs to it
+        assert TGT[centre] > 0
+        HOSTS = {f for p in NET.loops for f in p if f in NET.face and f != OUT and not M["meta"][f - 1]["mar"]}
+        return M
     if name == "mares":
         with contextlib.redirect_stdout(io.StringIO()):
             M = pickle.load(open("dados/processados/mar_grade.pkl", "rb")); NET = Net(M.pop("grade").astype(int))
@@ -429,7 +479,7 @@ def child(rng, a, b):
 
 
 if __name__ == "__main__":
-    name, gens, cpus = sys.argv[1], int(sys.argv[2]), max(1, os.cpu_count() - 2)
+    name, gens, cpus = sys.argv[1], int(sys.argv[2]), int(os.environ.get("NUCLEOS", max(1, os.cpu_count() - 2)))
     M = setup(name)
     rng, pool, n = np.random.default_rng(7), [], NET.n
     print("==", name, "nucleos", cpus)

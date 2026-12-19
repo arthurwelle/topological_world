@@ -174,19 +174,24 @@ node scripts/10_diagonais.js 480 SEMENTE dados/processados/mares.json mares
 python scripts/14_desenha_mares.py
 ```
 
+## 4f2. Círculo com mares e oceanos
+Parte do quadrado com mares (scripts 13, 08, 10 e 14). `scripts/19_curvas_mares.py curvas` leva as junções para um disco (mapeamento elíptico; a borda do quadrado vai para o círculo) e redesenha cada fronteira entre duas junções como um arco de círculo que passa pelo meio da linha antiga. As fronteiras que eram retas também curvam, pelo menos 12% do comprimento. Onde dois arcos se cruzariam, os dois ficam mais retos, passo a passo, até a linha antiga se preciso. Ilhas viram pequenos círculos; o Pacífico é o anel de fora. Mesma auditoria do script 14 (625 contatos, 324 fronteiras, litoral). Tentativas descartadas em `legacy/`: anéis concêntricos com centro no Mediterrâneo ou na Turquia (`circulo_mares_aneis`), um arco só nas linhas que dobravam e cantos arredondados (`circulo_mares_curvas`).
+
 ## 4f3. Ilhas divididas entre dois países
 Na Ilha Hans (Canadá e Dinamarca) e em São Martinho (França e Países Baixos), o nome da ilha é escrito atravessando a fronteira, perpendicular a ela, em itálico, até 90% do tamanho do menor nome de país vizinho. Os nomes dos países são encaixados no que sobra de cada peça. Nomes em `ILHAS_NOMES` (`scripts/idiomas.py`).
 
 Paleta Modernista: as Américas passaram de cinza (#ccc9c6, quase a cor do mar) para violeta (#8e6cc9), conferido para daltonismo contra as outras quatro cores.
 
 ## 4g. Pôsteres
-Três pôsteres A0 em retrato (84,1 x 118,9 cm), em `poster/`: quadrado com diagonais (Modernista), círculo (Papel) e com mares (Modernista). O mapa topológico ocupa a maior parte, com todos os nomes por extenso: os pedaços separados só viram código abaixo de 3 unidades, não de 9. Ao lado, título, mapa comum (Goode), legenda, regras e créditos. Embaixo, a metodologia inteira com seus esquemas, em colunas e letra pequena (cerca de 6 pt), para ler de perto; a escala é a maior que faz caber.
+Quatro pôsteres A0 em retrato (84,1 x 118,9 cm), em `poster/`: quadrado com diagonais (Modernista), círculo (Papel), com mares (Modernista) e círculo com mares (Modernista). O mapa topológico ocupa a maior parte, com todos os nomes por extenso: os pedaços separados só viram código abaixo de 3 unidades, não de 9. Ao lado, título, mapa comum (Goode), legenda, regras e créditos. Embaixo, a metodologia inteira com seus esquemas, em colunas e letra pequena (cerca de 6 pt), para ler de perto; a escala é a maior que faz caber.
 
 ```
 python scripts/16_poster.py en
 node scripts/16_poster.mjs poster/poster_diagonais_en.html poster/poster_circulo_en.html poster/poster_mares_en.html
 inkscape poster/poster_<forma>_en.pdf --export-type=svg --export-filename=poster/poster_<forma>_en.svg
 ```
+
+No site, o botão "Baixar pôster (A0)" abre `poster.html` com a forma, a paleta e a língua do mapa; a página monta o pôster no navegador e o botão "Salvar PDF" abre a janela de impressão no tamanho A0 (`python scripts/16_poster.py site`).
 
 O PDF é vetorial e vai direto para a gráfica. O SVG vem do PDF pelo Inkscape (importador poppler, o padrão) e mantém o texto como texto; só a amostra hachurada da legenda vira imagem.
 

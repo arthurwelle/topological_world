@@ -27,12 +27,12 @@ def label_room(g, name):
     return f[0] if f and f[1] is not None else 0
 
 
-def islands(host, name, items, size):
+def islands(host, name, items, size, least=15):
     """Place squares (key, width share, wish x, wish y) inside a sea, near their true
     relative position, leaving the largest possible room for the sea's name."""
     x0, y0, x1, y1 = host.bounds
     rng = np.random.default_rng(3)
-    while size > 15:
+    while size > least:
         spots = []
         for k, share, u, v in items:
             w, h = size * share, size

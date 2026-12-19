@@ -18,7 +18,7 @@ body{margin:0;background:var(--mar);color:var(--texto);font:16px/1.45 var(--font
 #painel .campo{display:block}
 select,input[type=text]{display:block;width:100%;min-height:38px;margin-top:4px;padding:6px 10px;font:inherit;border:1px solid var(--borda);border-radius:4px;background:#fff;color:#141d33}
 fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:4px}
-#metodo{color:inherit;text-underline-offset:3px}
+#metodo,#poster{color:inherit;text-underline-offset:3px}#poster{display:block;margin-top:10px}
 legend{padding:0;margin-bottom:4px}
 fieldset label{position:relative;display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px;border-radius:4px;cursor:pointer}
 fieldset label:hover{background:var(--toque)}
@@ -77,6 +77,7 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <div><label class="campo"><span data-t="cores"></span><select id="cores">%CORES%</select></label><div class="amostra" aria-hidden="true"><i style="background:var(--mar)"></i><i style="background:var(--asia)"></i><i style="background:var(--europa)"></i><i style="background:var(--africa)"></i><i style="background:var(--americas)"></i><i style="background:var(--oceania)"></i></div></div>
 <label class="campo"><span data-t="idioma"></span><select id="idioma">%IDIOMAS%</select></label>
 <a id="metodo" href="metodologia.html" data-t="metodo"></a>
+<a id="poster" href="poster.html" target="_blank" rel="noopener" data-t="poster"></a>
 </div>
 </aside>
 <div id="corpo">
@@ -104,7 +105,7 @@ const troca=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let fixo=null,lang='pt';
 const formaAtual=()=>formas.find(r=>r.checked).value;
-const ordem=v=>v.sort(new Intl.Collator(H[lang]||lang).compare),MARF=['mares'],comMares=()=>MARF.includes(formaAtual());
+const ordem=v=>v.sort(new Intl.Collator(H[lang]||lang).compare),MARF=['mares','circulo_mares'],comMares=()=>MARF.includes(formaAtual());
 const nomePeca=e=>e.dataset.l?troca(T[lang].par,{a:L[e.dataset.l][lang],b:N[lang][e.dataset.c]}):N[lang][e.dataset.c];
 function mostra(c,e){
   [...todos,...aguas].forEach(x=>x.classList.remove('on','viz'));
@@ -176,6 +177,7 @@ proj.addEventListener('change',()=>{projecao(proj.value);guarda()});
 idioma.addEventListener('change',()=>{lingua(idioma.value);guarda()});
 // the methodology page uses the same colours and comes back to the same view
 $('metodo').addEventListener('click',()=>{guarda();$('metodo').href='metodologia.html'+location.hash});
+$('poster').addEventListener('click',()=>{guarda();$('poster').href='poster.html#'+[formaAtual(),cores.value,'lang='+lang].join('/')});
 // report a mistake: a new GitHub issue with the address of the current view
 const relato=e=>{const u=location.href.replace(/^file:[^#]*\//,'https://arthurwelle.github.io/topological_world/');e.currentTarget.href='https://github.com/arthurwelle/topological_world/issues/new?title='+encodeURIComponent('Erro / Mistake: '+(location.hash.slice(1)||'mapa'))+'&body='+encodeURIComponent('Página / Page: '+u+'\n\nO que está errado? / What is wrong?\n\n')};
 $('erro').addEventListener('click',relato);

@@ -3,6 +3,8 @@ and the methodology in small print along the bottom.
 
 python scripts/16_poster.py [lang]   ->  poster/poster_<shape>_<lang>.html
 Then scripts/16_poster.mjs prints each one to PDF and Inkscape turns the PDF into SVG.
+python scripts/16_poster.py site     ->  poster.html, the site's poster page: it builds the
+poster of the shape, palette and language in its address, ready to save as PDF.
 """
 import html, importlib, json, re, sys
 
@@ -14,7 +16,7 @@ G = P11.G
 
 LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
 # shape, palette; all A0 portrait (841 x 1189 mm)
-OPTIONS = [("diagonais", "modernista"), ("circulo", "papel"), ("mares", "modernista")]
+OPTIONS = [("diagonais", "modernista"), ("circulo", "papel"), ("mares", "modernista"), ("circulo_mares", "modernista")]
 FORMS = {f[0]: f for f in P11.FORMS}
 PAL = json.load(open("scripts/paletas.json", encoding="utf8"))
 
@@ -145,7 +147,113 @@ def page(key, pal, lang):
 </div>{JS}</body></html>"""
 
 
-if __name__ == "__main__":
+def label_job(job):
+    key, lang = job
+    _, _, labs, _ = P11.labels((FORMS[key], lang), part_min=3)
+    return key, lang, labs
+
+
+SITE_CSS = """
+@media screen{
+ html,body{background:#555}
+ .barra{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 16px;background:#222;color:#eee;font:15px/1.4 Arial,Helvetica,sans-serif}
+ .barra a{color:#eee}.barra button{font:inherit;font-weight:700;padding:6px 16px;border:0;border-radius:4px;background:#f2f2f2;color:#111;cursor:pointer}
+ .barra .dica{opacity:.8;flex:1 1 320px}
+ .folha{margin:16px auto;box-shadow:0 2px 16px #0008;width:fit-content}
+}
+@media print{.barra{display:none}.folha{zoom:1!important}}
+"""
+
+SITE_JS = r"""<script>
+const $=s=>document.getElementById(s),raiz=document.documentElement;
+const h=decodeURIComponent(location.hash.slice(1)).split('/').map(x=>x==='daltonismo'?'contraste':x);
+const forma=h.find(x=>$('t-'+x))||'diagonais',pal=h.find(x=>PALS.includes(x))||'modernista';
+const lang=(h.find(x=>x.startsWith('lang=')&&T[x.slice(5)])||'lang=en').slice(5),t=T[lang];
+raiz.lang=t.html;raiz.classList.add('p-'+pal);
+document.title=t.titulo+' — '+t['f_'+forma];
+const svg=$('t-'+forma).content.firstElementChild.cloneNode(true);
+const esc=s=>s.replace(/&(?!amp;|lt;|gt;)/g,'&amp;');
+svg.insertAdjacentHTML('beforeend','<g class="nomes">'+LAB[forma][lang].map(([z,a,x,y,s,k])=>
+  '<text'+(k?' class="'+k+'"':'')+' font-size="'+z+'"'+(a?' transform="rotate('+a+' '+x+' '+y[0]+')"':'')+'>'+
+  esc(s).split('\n').map((l,i)=>'<tspan x="'+x+'" y="'+(y[1]+i*1.12*z).toFixed(1)+'">'+l+'</tspan>').join('')+'</text>').join('')+'</g>');
+$('alto').prepend(svg);
+for(const k of ['titulo','sub','proj','metodo','regras'])document.querySelectorAll('[data-t="'+k+'"]').forEach(e=>e.textContent=t[k]);
+$('ilhas').textContent=SEAS.includes(forma)?t.ilhas_mares:t.ilhas;
+$('cred').textContent=forma==='circulo'?t.cred_circulo:t.cred_proprio;
+$('leg').innerHTML=t.leg;
+$('pdf').textContent=t.poster_pdf;$('dica').textContent=t.poster_dica;$('volta').textContent=t.voltar;
+$('volta').href='mapa_topologico.html#'+[forma,pal,'lang='+lang].join('/');
+$('pdf').onclick=()=>print();
+const sr=$('met').attachShadow({mode:'open'});
+sr.innerHTML=$('m-base').innerHTML+'<div class="pag">'+$('m-'+lang).innerHTML+'</div>';
+function cabe(){const f=document.querySelector('.folha');f.style.zoom=Math.min(1,(innerWidth-32)/document.querySelector('.poster').offsetWidth)}
+document.fonts.ready.then(()=>{encaixa();cabe()});
+addEventListener('resize',cabe);
+addEventListener('beforeprint',()=>document.querySelector('.folha').style.zoom=1);addEventListener('afterprint',cabe);
+</script>"""
+
+
+def site():
+    """poster.html: one page that builds the A0 poster of any shape, palette and language."""
+    import multiprocessing
+    from idiomas import IDIOMAS
+    keys = [f[0] for f in P11.FORMS]
+    lab = {k: {} for k in keys}
+    with multiprocessing.Pool(6) as pool:
+        for key, lang, labs in pool.imap_unordered(label_job, [(k, l) for k in keys for l in IDIOMAS], chunksize=1):
+            lab[key][lang] = labs
+            print("rotulos", key, lang)
+    tops = ""
+    for key in keys:
+        vb, body, defs, _ = P11.read(FORMS[key][1])
+        body = re.sub(r"<title>[^<]*</title>", "", body)
+        cls = "topo" + ("" if key.startswith("circulo") else " retas")
+        tops += f'<template id="t-{key}"><svg class="{cls}" viewBox="{vb}">{defs}{body}</svg></template>'
+    # methodology: shared styles and drawings once, one article per language
+    base = methodology("en")
+    base = base[base.index(">") + 1:base.index('<div class="pag">')]
+    arts = ""
+    src = open("metodologia.html", encoding="utf8").read()
+    for lang in IDIOMAS:
+        art = re.search(rf'<article lang="[^"]+" data-l="{lang}"[^>]*>(.*?)</article>', src, re.S).group(1)
+        art = re.sub(r'<a class="erro".*?</a>', "", art[art.index("</nav>") + 6:])
+        arts += f'<template id="m-{lang}">{art}</template>'
+    T = {}
+    for lang in IDIOMAS:
+        t = TEXTOS[lang]
+        leg = "".join(f'<span><i style="background:var(--{k})"></i>{html.escape(t[k])}</span>' for k in ("asia", "europa", "africa", "americas", "oceania"))
+        leg += f'<span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 2px,var(--asia) 2px 7px)"></i>{html.escape(t["fora"])}</span>'
+        leg += f'<span><i style="background:var(--lago)"></i>{html.escape(t["caspio"])}</span>'
+        T[lang] = dict(html=HTML_LANG.get(lang, lang), titulo=t["titulo"], sub=" ".join(re.split(r"(?<=[.。])\s*", t["intro"])[:2]),
+                       proj=t["pj_goode"] + ": " + t["pn_goode"], metodo=t["metodo"], regras=t["regras"], ilhas=t["ilhas"],
+                       ilhas_mares=t["ilhas_mares"], cred_circulo=t["cred_circulo"], cred_proprio=t["cred_proprio"], leg=leg,
+                       poster_pdf=t["poster_pdf"], poster_dica=t["poster_dica"], voltar=t["voltar"], **{"f_" + k: t["f_" + k] for k in keys})
+    pals = ":root{" + ";".join(f"--{v}:{PAL['modernista'][v]}" for v in P11.COLORS) + "}"
+    pals += "".join(f".p-{n}{{" + ";".join(f"--{v}:{p[v]}" for v in P11.COLORS) + "}" for n, p in PAL.items())
+    data = "<script>const T=%s,LAB=%s,PALS=%s,SEAS=%s;</script>" % tuple(
+        json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (T, lab, list(PAL), list(P11.SEAS)))
+    out = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poster</title>
+<style>{pals}{CSS}{SITE_CSS}</style></head><body>
+<div class="barra"><a id="volta" href="mapa_topologico.html"></a><button id="pdf" type="button"></button><span class="dica" id="dica"></span></div>
+<div class="folha"><div class="poster">
+<div class="alto" id="alto">
+<div class="lado"><h1 data-t="titulo"></h1><p class="sub" data-t="sub"></p>
+{world()}<div class="proj" data-t="proj"></div>
+<div class="leg" id="leg"></div>
+<p><span data-t="regras"></span> <span id="ilhas"></span></p><p id="cred"></p>
+<p class="url">arthurwelle.github.io/topological_world</p></div></div>
+<div class="baixo"><h2 data-t="metodo"></h2><div id="met"></div></div>
+</div></div>
+{tops}<template id="m-base">{base}</template>{arts}
+{data}{JS}{SITE_JS}</body></html>"""
+    open("poster.html", "w", encoding="utf8").write(out)
+    print("poster.html", len(out.encode()) // 1024, "KB")
+
+
+if __name__ == "__main__" and LANG == "site":
+    site()
+elif __name__ == "__main__":
     import os
     os.makedirs("poster", exist_ok=True)
     for key, pal in OPTIONS:

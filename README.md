@@ -6,7 +6,7 @@ Um mapa em que só importa quem faz fronteira com quem. Tamanho, forma e distân
 
 ## Como ver
 
-**No site: https://arthurwelle.github.io/topological_world/** ([metodologia](https://arthurwelle.github.io/topological_world/metodologia.html))
+**No site: https://arthurwelle.github.io/topological_world/** ([metodologia](https://arthurwelle.github.io/topological_world/metodologia.html), [pôster A0](https://arthurwelle.github.io/topological_world/poster.html))
 
 Ou baixe o repositório e abra no navegador:
 
@@ -34,8 +34,10 @@ Para refazer só as páginas finais:
 ```
 python scripts/15_exporta_geo.py
 node scripts/15_projecoes.js <pasta node_modules com d3-geo, d3-geo-projection e d3-geo-polygon>
+python scripts/19_curvas_mares.py curvas
 python scripts/11_pagina_unica.py
 python scripts/12_metodologia.py
+python scripts/16_poster.py site
 ```
 
 Requer Python 3.10 ou mais novo com numpy, scipy, shapely e Pillow, e a fonte Arial. As projeções do mapa comum são calculadas uma vez com d3 no Node (`npm install d3-geo d3-geo-projection d3-geo-polygon` numa pasta à parte); a página pronta não usa d3 e funciona sem internet.
