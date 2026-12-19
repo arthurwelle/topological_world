@@ -298,19 +298,7 @@ def main(style):
         for j in wet:                          # every bit of freed ground goes to the nearer sea
             mine = unary_union([cl for cl in cells.geoms for q, k in pts if k == j and cl.contains(q)])
             poly[j] = poly[j].union(freed.intersection(mine))
-    # Gibraltar is a face between Spain and two seas: give its ground to Spain, then put a disc
-    # as small as the smallest island where Spain's coast passes from one sea to the other
-    gi = next(i for i in poly if i != OUT and meta[i - 1]["nome"].startswith("Gibraltar"))
-    es = main_id["ES"]
-    wet = [j for j in poly if j != gi and (j == OUT or meta[j - 1]["mar"]) and poly[j].distance(poly[gi]) < .5]
-    assert len(wet) == 2, wet
-    spain = unary_union([poly[es], poly[gi]]).buffer(.01).buffer(-.01)
-    p1, p2 = shapely.ops.nearest_points(*(spain.boundary.intersection(poly[j].buffer(.5)) for j in wet))
-    disc = Point((p1.x + p2.x) / 2, (p1.y + p2.y) / 2).buffer(small / 2, 32)
-    poly[gi] = disc.intersection(unary_union([spain] + [poly[j] for j in wet]))
-    poly[es] = spain.difference(disc)
-    for j in wet:
-        poly[j] = poly[j].difference(disc)
+    gibraltar(poly, meta, main_id, Point(0, 0).buffer(small / 2, 32))
     # the swaps: every island keeps the size of its group, only the places change
     whole = lambda i: unary_union([new[i]] + ([new[pairs[i][0]]] if i in pairs else []))
     centre = {c: whole(main_id[c]).centroid for c, _ in SWAP}
@@ -341,6 +329,7 @@ def main(style):
         assert ring.contains(q.buffer(6)), c
         poly[main_id[c]] = q; ring = ring.difference(q)
     poly[OUT] = ring
+    hans(poly, meta, main_id)
     # lighter files: fewer points, with shared borders kept identical on both sides
     ids = [i for i in poly if i != OUT]
     poly = dict(zip(ids, shapely.coverage_simplify([poly[i] for i in ids], .3)))
@@ -391,10 +380,67 @@ LINES_CSS = ("\n.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none
              ".ponte{stroke:#c9ccd3;stroke-width:2.6;stroke-dasharray:.1 6}")
 
 
-def canals(poly, code, main_id, dest="dados/processados/canais_circulo_mares.json"):
-    """Dotted line across the country, from one sea to the other, straight through the
-    middle where the name goes (split in two by script 11). Writes their place for 11."""
-    out, keep = "", {}
+def gibraltar(poly, meta, main_id, mark):
+    """Gibraltar is a face between Spain and two seas: its ground goes to Spain, then `mark`
+    (a small disc or square, centred on 0 0) sits where Spain's coast passes from one sea to the other."""
+    gi = next(i for i in poly if i != OUT and meta[i - 1]["nome"].startswith("Gibraltar"))
+    es = main_id["ES"]
+    wet = [j for j in poly if j != gi and (j == OUT or meta[j - 1]["mar"]) and poly[j].distance(poly[gi]) < .5]
+    assert len(wet) == 2, wet
+    spain = unary_union([poly[es], poly[gi]]).buffer(.01).buffer(-.01)
+    p1, p2 = shapely.ops.nearest_points(*(spain.boundary.intersection(poly[j].buffer(.5)) for j in wet))
+    mark = shapely.affinity.translate(mark, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2)
+    g = mark.intersection(unary_union([spain] + [poly[j] for j in wet]))
+    poly[gi] = mark = max(getattr(g, "geoms", [g]), key=lambda q: q.area)   # slivers stay with their neighbours
+    poly[es] = spain.difference(mark)
+    for j in wet:
+        poly[j] = poly[j].difference(mark)
+
+
+def hans(poly, meta, main_id):
+    """Hans Island with Greenland: cut the pair again so Canada's part faces the Americas and
+    Denmark's faces Europe, keeping each part's area.  Tries cuts near that direction and keeps
+    the first one where Canada's part still touches only the seas it touched before."""
+    ca = next(i for i in poly if i != OUT and meta[i - 1]["nome"].startswith("Ilha Hans"))
+    dk = next(i for i in poly if i != OUT and meta[i - 1]["nome"].startswith("Groenlândia"))
+    both = unary_union([poly[ca], poly[dk]]).buffer(.01).buffer(-.01)
+    seas = [j for j in poly if (j == OUT or meta[j - 1]["mar"]) and poly[j].distance(both) < .5]
+    touch = lambda g: {j for j in seas if g.distance(poly[j]) < .3 and g.boundary.intersection(poly[j].buffer(.3)).length > 2}
+    want = touch(poly[ca])
+    c = both.centroid
+    am = unary_union([poly[main_id[k]] for k in ("US", "MX", "BR")]).centroid
+    eu = unary_union([poly[main_id[k]] for k in ("DE", "FR", "PL")]).centroid
+    base = math.atan2(am.y - eu.y, am.x - eu.x)               # from Europe towards the Americas
+    share = poly[ca].area / both.area
+    x0, y0, x1, y1 = both.bounds
+    big = 2 * math.hypot(x1 - x0, y1 - y0)
+    for turn in (0, 15, -15, 30, -30, 45, -45, 60, -60):
+        t = base + math.radians(turn)
+        u = np.array([math.cos(t), math.sin(t)])
+        lo, hi = -big, big                         # slide the cut until Canada's side has its area
+        for _ in range(50):
+            m = (lo + hi) / 2
+            p = np.array([c.x, c.y]) + u * m
+            half = Polygon([p + np.array([-u[1], u[0]]) * big, p + u * big + np.array([-u[1], u[0]]) * big,
+                            p + u * big - np.array([-u[1], u[0]]) * big, p - np.array([-u[1], u[0]]) * big])
+            a = both.intersection(half)
+            lo, hi = (m, hi) if a.area > share * both.area else (lo, m)
+        a = max(getattr(a, "geoms", [a]), key=lambda q: q.area)
+        extra = touch(a) - want                    # a sea Canada's part must not reach: a thin band of it stays Danish
+        if extra:
+            a = a.difference(unary_union([poly[j] for j in extra]).buffer(8, join_style=2))
+            a = max(getattr(a, "geoms", [a]), key=lambda q: q.area)
+        b = both.difference(a)
+        if b.geom_type == "Polygon" and touch(a) == want and touch(b) >= touch(poly[dk]):
+            poly[ca], poly[dk] = a, b
+            print("Ilha Hans recortada, giro", turn)
+            return
+    raise AssertionError("Ilha Hans: nenhum corte serve")
+
+
+def canals(poly, code, main_id):
+    """Straight dotted line across the country, from one sea to the other; the name is drawn on top."""
+    out = ""
     for c, (name, s1, s2) in CANALS.items():
         g = poly[main_id[c]]
         def mouth(sea):
@@ -402,6 +448,9 @@ def canals(poly, code, main_id, dest="dados/processados/canais_circulo_mares.jso
             line = max(getattr(line, "geoms", [line]), key=lambda q: q.length)
             return np.array(line.interpolate(.5, normalized=True).coords[0])
         a, b = mouth(s1), mouth(s2)
+        if g.buffer(.6).contains(LineString([a, b])):
+            out += f'<path class="canal" d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}"><title>{name}</title></path>'
+            continue
         p = np.array(shapely.ops.polylabel(g, 1).coords[0])
         u = (b - a) / np.hypot(*(b - a))
         if u[0] < 0:
@@ -411,10 +460,7 @@ def canals(poly, code, main_id, dest="dados/processados/canais_circulo_mares.jso
             path = np.array([a, p - u * d, p + u * d, b]) if np.dot(b - a, u) > 0 else np.array([a, p + u * d, p - u * d, b])
             if g.buffer(.6).contains(LineString(path)):
                 break
-        ang = math.degrees(math.atan2(u[1], u[0]))
-        keep[c] = dict(p=[round(float(p[0]), 2), round(float(p[1]), 2)], ang=round(ang, 2))
         out += f'<path class="canal" d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in path)}"><title>{name}</title></path>'
-    json.dump(keep, open(dest, "w"))
     return out
 
 

@@ -2,9 +2,8 @@
 
 Run after 13, 08 mares, 10_prepara mares and 10_diagonais.js:
 python scripts/14_desenha_mares.py
-Writes topo_mundo_mares.svg, mapa_ligado_mares.html, dados/processados/mar_vizinhos.json
-and dados/processados/canais_mares.json.  Canals, bridges and the island swaps are the same as
-in the circle with seas (19_curvas_mares.py).
+Writes topo_mundo_mares.svg, mapa_ligado_mares.html and dados/processados/mar_vizinhos.json.
+Canals, bridges, Gibraltar and Hans Island are drawn as in the circle with seas (19_curvas_mares.py).
 """
 import collections, importlib, itertools, json, math, pickle, sys
 import numpy as np
@@ -20,6 +19,8 @@ G.ANGLES = [0, -90, -45, 45]
 OUT, RING, GAP = 999, 122, 11
 # Pacific islands down the right side, roughly north to south
 PACIFIC = ["PW", "FM", "MH", "NR", "KI", "SB", "TV", "VU", "FJ", "WS", "TO", "NZ"]
+# island swaps (each keeps its size): Ireland and Cape Verde trade places, Cape Verde goes near Africa
+SWAP = [("IE", "CV"), ("CV", "IE")]
 # Shared islands: place inside the sea, as shares of its width and height
 SHARED = {"CY": (.85, .6), "TL": (.5, .6), "IE": (.75, .25)}
 
@@ -129,27 +130,29 @@ def main():
             else:
                 new[i] = q
         print(NOMES_MARES[code[host]]["pt"], len(items), "ilhas")
-    # the swaps of the circle with seas: Ireland by Great Britain, Cape Verde by Africa
     M19 = importlib.import_module("19_curvas_mares")
     seas_of = {i: h for h, items in inside.items() if meta[h - 1]["mar"] for i in items}
     whole = lambda i: unary_union([new[i]] + ([new[pairs[i][0]]] if i in pairs else []))
-    centre = {c: whole(main_id[c]).centroid for c, _ in M19.SWAP}
-    assert len({seas_of[main_id[c]] for c, _ in M19.SWAP}) == 1, "as ilhas trocadas nao estao no mesmo mar"
-    moved = [j for c, _ in M19.SWAP for j in [main_id[c]] + ([pairs[main_id[c]][0]] if main_id[c] in pairs else [])]
-    sea = seas_of[main_id[M19.SWAP[0][0]]]
+    centre = {c: whole(main_id[c]).centroid for c, _ in SWAP}
+    assert len({seas_of[main_id[c]] for c, _ in SWAP}) == 1, "as ilhas trocadas nao estao no mesmo mar"
+    moved = [j for c, _ in SWAP for j in [main_id[c]] + ([pairs[main_id[c]][0]] if main_id[c] in pairs else [])]
+    sea = seas_of[main_id[SWAP[0][0]]]
     before = unary_union([new[j] for j in moved])
-    for c, to in M19.SWAP:
+    for c, to in SWAP:
         i = main_id[c]
         dx, dy = centre[to].x - centre[c].x, centre[to].y - centre[c].y
         for j in [i] + ([pairs[i][0]] if i in pairs else []):
             new[j] = shapely.affinity.translate(new[j], dx, dy)
     poly[sea] = poly[sea].union(before).difference(unary_union([new[j] for j in moved]))   # the sea fills the old places
     poly.update(new)
+    ind = main_id["o_ind"]
+    small = float(np.median([new[i].bounds[2] - new[i].bounds[0] for i, h in seas_of.items() if h == ind and i not in pairs]))
+    tiny = min(new[i].bounds[2] - new[i].bounds[0] for i in seas_of if i not in pairs)
+    M19.gibraltar(poly, meta, main_id, box(-tiny / 2, -tiny / 2, tiny / 2, tiny / 2))
+    M19.hans(poly, meta, main_id)
     ring = box(-RING, -RING, side + RING, side + RING).difference(unary_union(list(poly.values())).buffer(.02, join_style=2).buffer(-.02, join_style=2))
     ring = max(getattr(ring, "geoms", [ring]), key=lambda q: q.area)
     # small and close together beside Australia, as the Indian Ocean islands; New Zealand keeps 84
-    ind = main_id["o_ind"]
-    small = float(np.median([new[i].bounds[2] - new[i].bounds[0] for i, h in seas_of.items() if h == ind and i not in pairs]))
     w = [84 if c == "NZ" else small for c in PACIFIC]
     gap = small * .3
     run = sum(w) + gap * (len(w) - 1)
@@ -196,7 +199,7 @@ def main():
             tr = f' transform="rotate({a} {x:.1f} {y:.1f})"' if a else ""
             text += f'<text class="nomemar" font-size="{z:.1f}"{tr}>' + "".join(f'<tspan x="{x:.1f}" y="{y0 + j * 1.12 * z:.1f}">{t}</tspan>' for j, t in enumerate(lines)) + "</text>"
     body = body.replace("</defs>", "</defs>" + water, 1)[:-4] + text + "</g>"
-    extra = M19.canals(poly, code, main_id, "dados/processados/canais_mares.json") + M19.links(poly, code, meta, main_id)
+    extra = M19.canals(poly, code, main_id) + M19.links(poly, code, meta, main_id)
     body = body.replace('<g class="nomes">', extra + '<g class="nomes">', 1)
     a = side + 2 * RING
     G.save(("topo_mundo_mares", "mapa_ligado_mares"), f"{-RING - 8:.0f} {-RING - 8:.0f} {a + 16:.0f} {a + 16:.0f}", body,

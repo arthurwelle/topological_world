@@ -190,6 +190,8 @@ Quadrado com mares (script 14) com os mesmos ajustes: troca Irlanda, Bahamas e C
 
 Em todas as paletas, a borda entre mares usa uma mistura de 45% do texto com o fundo (antes usava `--linha`, que em Noite e Vinho é a cor do fundo e sumia). Os oceanos que não são o Pacífico ganham um terceiro tom (5% do texto). O pôster segue a projeção escolhida no mapa comum (`proj=` no endereço).
 
+Ajustes seguintes nas duas versões com mares: canais em linha reta de um mar ao outro, com o nome do país inteiro por cima (sem partir); Gibraltar pequeno também no quadrado (função `gibraltar` do script 19); Ilha Hans recortada para o lado canadense ficar voltado às Américas e o dinamarquês à Europa (função `hans`; como o Atlântico fica do lado das Américas, uma faixa fina junto a ele continua dinamarquesa, para o Canadá tocar só o Ártico). No quadrado, Irlanda e Cabo Verde trocam de lugar (as Bahamas ficam onde estavam).
+
 ## 4f3. Ilhas divididas entre dois países
 Na Ilha Hans (Canadá e Dinamarca) e em São Martinho (França e Países Baixos), o nome da ilha é escrito atravessando a fronteira, perpendicular a ela, em itálico, até 90% do tamanho do menor nome de país vizinho. Os nomes dos países são encaixados no que sobra de cada peça. Nomes em `ILHAS_NOMES` (`scripts/idiomas.py`).
 

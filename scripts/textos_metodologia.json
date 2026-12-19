@@ -2475,13 +2475,13 @@
 "ja": "インドと中国：係争中の国境は破線になります。両側がそれぞれ自分の色で実線を覆います。"
 },
 {
-"pt": "<b>Pontes, túneis e canais aparecem pontilhados.</b> No círculo com mares, uma linha cinza pontilhada liga os países unidos por ponte ou túnel (Eurotúnel, Øresund, Rei Fahd e Johor), e uma azul atravessa Panamá e Egito, nos canais. Nenhuma delas conta como fronteira.",
-"en": "<b>Bridges, tunnels and canals are dotted.</b> On the circle with seas, a grey dotted line joins countries linked by a bridge or tunnel (Channel Tunnel, Øresund, King Fahd and Johor), and a blue one crosses Panama and Egypt at the canals. None of them counts as a border.",
-"es": "<b>Puentes, túneles y canales aparecen punteados.</b> En el círculo con mares, una línea gris punteada une los países enlazados por puente o túnel (Eurotúnel, Øresund, Rey Fahd y Johor), y una azul cruza Panamá y Egipto por los canales. Ninguna cuenta como frontera.",
-"fr": "<b>Ponts, tunnels et canaux sont en pointillés.</b> Sur le cercle avec mers, une ligne grise en pointillés relie les pays unis par un pont ou un tunnel (tunnel sous la Manche, Øresund, Roi-Fahd et Johor), et une bleue traverse le Panama et l’Égypte au niveau des canaux. Aucune ne compte comme frontière.",
-"de": "<b>Brücken, Tunnel und Kanäle sind gepunktet.</b> Im Kreis mit Meeren verbindet eine graue gepunktete Linie Länder, die eine Brücke oder ein Tunnel verbindet (Eurotunnel, Øresund, König Fahd und Johor), und eine blaue quert Panama und Ägypten an den Kanälen. Keine davon zählt als Grenze.",
-"zh": "<b>桥梁、隧道和运河用点线表示。</b>在带海洋的圆形版本中，灰色点线连接由桥梁或隧道相连的国家（英法海底隧道、厄勒海峡大桥、法赫德国王大桥和柔佛长堤），蓝色点线在运河处穿过巴拿马和埃及。它们都不算边界。",
-"ja": "<b>橋・トンネル・運河は点線です。</b>海のある円の版では、橋やトンネルで結ばれた国を灰色の点線がつなぎ（英仏海峡トンネル、エーレスンド、キング・ファハド、ジョホール）、青い点線が運河のところでパナマとエジプトを横切ります。どれも国境には数えません。"
+"pt": "<b>Pontes, túneis e canais aparecem pontilhados.</b> Nas duas versões com mares, uma linha cinza pontilhada liga os países unidos por ponte ou túnel (Eurotúnel, Øresund, Rei Fahd e Johor), e uma azul atravessa Panamá e Egito, nos canais. Nenhuma delas conta como fronteira.",
+"en": "<b>Bridges, tunnels and canals are dotted.</b> On both versions with seas, a grey dotted line joins countries linked by a bridge or tunnel (Channel Tunnel, Øresund, King Fahd and Johor), and a blue one crosses Panama and Egypt at the canals. None of them counts as a border.",
+"es": "<b>Puentes, túneles y canales aparecen punteados.</b> En las dos versiones con mares, una línea gris punteada une los países enlazados por puente o túnel (Eurotúnel, Øresund, Rey Fahd y Johor), y una azul cruza Panamá y Egipto por los canales. Ninguna cuenta como frontera.",
+"fr": "<b>Ponts, tunnels et canaux sont en pointillés.</b> Sur les deux versions avec mers, une ligne grise en pointillés relie les pays unis par un pont ou un tunnel (tunnel sous la Manche, Øresund, Roi-Fahd et Johor), et une bleue traverse le Panama et l’Égypte au niveau des canaux. Aucune ne compte comme frontière.",
+"de": "<b>Brücken, Tunnel und Kanäle sind gepunktet.</b> In beiden Versionen mit Meeren verbindet eine graue gepunktete Linie Länder, die eine Brücke oder ein Tunnel verbindet (Eurotunnel, Øresund, König Fahd und Johor), und eine blaue quert Panama und Ägypten an den Kanälen. Keine davon zählt als Grenze.",
+"zh": "<b>桥梁、隧道和运河用点线表示。</b>在两个带海洋的版本中，灰色点线连接由桥梁或隧道相连的国家（英法海底隧道、厄勒海峡大桥、法赫德国王大桥和柔佛长堤），蓝色点线在运河处穿过巴拿马和埃及。它们都不算边界。",
+"ja": "<b>橋・トンネル・運河は点線です。</b>海のある2つの版では、橋やトンネルで結ばれた国を灰色の点線がつなぎ（英仏海峡トンネル、エーレスンド、キング・ファハド、ジョホール）、青い点線が運河のところでパナマとエジプトを横切ります。どれも国境には数えません。"
 },
 {
 "pt": "Fronteiras disputadas",
