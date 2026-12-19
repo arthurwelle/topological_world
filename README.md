@@ -36,6 +36,7 @@ python scripts/15_exporta_geo.py
 node scripts/15_projecoes.js <pasta node_modules com d3-geo, d3-geo-projection e d3-geo-polygon>
 python scripts/19_curvas_mares.py curvas
 python scripts/20_disputas.py
+python scripts/21_dados_tema.py
 python scripts/11_pagina_unica.py
 python scripts/12_metodologia.py
 python scripts/16_poster.py site

@@ -268,7 +268,7 @@ def main():
             "IDIOMAS": "".join(f'<option value="{k}" lang="{HTML_LANG.get(k, k)}">{v}</option>' for k, v in IDIOMAS.items()),
             "DADOS": js({c: viz[c] for c in NOMES}),
             "NOMES": js({l: nomes(l) for l in IDIOMAS}), "LUGARES": js(LUGARES), "TEXTOS": js(TEXTOS),
-            "ETIQUETAS": js(tags), "MARES": js(json.load(open("dados/processados/mar_vizinhos.json"))), "NOMESMARES": js(NOMES_MARES), "HTMLLANG": js(HTML_LANG)}.items():
+            "ETIQUETAS": js(tags), "MARES": js(json.load(open("dados/processados/mar_vizinhos.json"))), "NOMESMARES": js(NOMES_MARES), "HTMLLANG": js(HTML_LANG), "TEMAS": js(json.load(open("dados/processados/dados_tema.json", encoding="utf8")))}.items():
         assert t.count(f"%{k}%") == 1, k
         t = t.replace(f"%{k}%", v)
     assert not re.search(r"%[A-Z]{3,}%", t)

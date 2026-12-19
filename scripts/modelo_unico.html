@@ -61,6 +61,7 @@ section{align-self:start}
 .mundo .pais{stroke-width:.5}.mundo circle{stroke-width:.8}
 .ativo .pais{opacity:.5}.ativo .pais.viz{opacity:1}
 .ativo .mar.viz{fill:color-mix(in srgb,var(--texto) 30%,var(--mar))}.ativo .mar.on{fill:color-mix(in srgb,var(--texto) 42%,var(--mar))}
+.dado .pais{fill:var(--d)}#legdado small{flex-basis:100%;font-size:11.5px;opacity:.85}
 .ativo .pais.on{opacity:1;fill:var(--marca);stroke:var(--tinta)}
 @media(max-width:900px){
 body{display:block}
@@ -77,6 +78,7 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <fieldset><legend data-t="formato"></legend>%FORMAS%</fieldset>
 <div><label class="campo"><span data-t="cores"></span><select id="cores">%CORES%</select></label><div class="amostra" aria-hidden="true"><i style="background:var(--mar)"></i><i style="background:var(--asia)"></i><i style="background:var(--europa)"></i><i style="background:var(--africa)"></i><i style="background:var(--americas)"></i><i style="background:var(--oceania)"></i></div></div>
 <label class="campo"><span data-t="idioma"></span><select id="idioma">%IDIOMAS%</select></label>
+<label class="campo"><span data-t="dados"></span><select id="dado"><option value=""></option></select></label>
 <a id="metodo" href="metodologia.html" data-t="metodo"></a>
 <a id="poster" href="poster.html" target="_blank" rel="noopener" data-t="poster"></a>
 </div>
@@ -90,6 +92,7 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <div id="comum"><label class="campo"><span class="vh" data-t="projecao"></span><select id="proj">%PROJECOES%</select></label>%MUNDOS%</div>
 <p id="projecao"></p>
 <div class="leg"><span><i style="background:var(--asia)"></i><span data-t="asia"></span></span><span><i style="background:var(--europa)"></i><span data-t="europa"></span></span><span><i style="background:var(--africa)"></i><span data-t="africa"></span></span><span><i style="background:var(--americas)"></i><span data-t="americas"></span></span><span><i style="background:var(--oceania)"></i><span data-t="oceania"></span></span><span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 1px,var(--asia) 1px 4px)"></i><span data-t="fora"></span></span><span><i style="background:var(--lago)"></i><span data-t="caspio"></span></span></div>
+<div class="leg" id="legdado" hidden></div>
 <div id="info" aria-live="polite"></div>
 </section>
 <div class="rodape"><p class="tracos"><span><svg viewBox="0 0 34 8" aria-hidden="true"><path class="disputa" d="M1 4H33"/></svg><span data-t="t_disputa"></span></span><span class="lig"><svg viewBox="0 0 34 8" aria-hidden="true"><path class="ponte" d="M3 4H31"/></svg><span data-t="t_ponte"></span></span><span class="lig"><svg viewBox="0 0 34 8" aria-hidden="true"><path class="canal" d="M3 4H31"/></svg><span data-t="t_canal"></span></span></p><p><span data-t="regras"></span> <span id="ilhas"></span></p><p id="credito"></p></div>
@@ -98,9 +101,9 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <a id="erro" target="_blank" rel="noopener" data-t="erro"></a>
 <script>
 // M: countries (c) and seas (m) around each sea; NM: names of the seas; D: neighbours; N: names; L: detached parts; T: texts; E: labels [size, angle, x, [centre, first baseline], text], in the order of the pieces
-const D=%DADOS%,N=%NOMES%,L=%LUGARES%,T=%TEXTOS%,E=%ETIQUETAS%,H=%HTMLLANG%,M=%MARES%,NM=%NOMESMARES%;
+const D=%DADOS%,N=%NOMES%,L=%LUGARES%,T=%TEXTOS%,E=%ETIQUETAS%,H=%HTMLLANG%,M=%MARES%,NM=%NOMESMARES%,DT=%TEMAS%;
 const $=s=>document.getElementById(s),$$=s=>[...document.querySelectorAll(s)],raiz=document.documentElement;
-const todos=$$('.pais'),aguas=$$('.mar'),mapas=$$('.topo'),mundos=$$('.mundo'),proj=$('proj'),svgs=[...mapas,...mundos],formas=$$('[name=forma]'),cores=$('cores'),idioma=$('idioma'),busca=$('busca'),info=$('info');
+const todos=$$('.pais'),aguas=$$('.mar'),mapas=$$('.topo'),mundos=$$('.mundo'),proj=$('proj'),svgs=[...mapas,...mundos],formas=$$('[name=forma]'),cores=$('cores'),dado=$('dado'),idioma=$('idioma'),busca=$('busca'),info=$('info');
 const por={};todos.forEach(e=>(por[e.dataset.c]??=[]).push(e));
 const troca=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
@@ -154,6 +157,8 @@ function lingua(l){
   lang=idioma.value=l;raiz.lang=H[l]||l;const t=T[l];document.title=t.titulo;
   $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
   for(const o of cores.options)o.textContent=t['p_'+o.value];
+  dado.options[0].textContent=t.continentes;for(const k in DT.temas)(dado.querySelector('[value="'+k+'"]')||dado.appendChild(Object.assign(document.createElement('option'),{value:k}))).textContent=DT.temas[k].nome[l];
+  tema(dado.value);
   mapas.forEach(m=>m.setAttribute('aria-label',t.titulo+': '+t['f_'+m.dataset.f]));
   projecao(proj.value);
   todos.forEach(e=>e.firstElementChild.textContent=nomePeca(e));
@@ -171,7 +176,16 @@ function barra(aberta){
   $('painel').hidden=!aberta;$('lado').classList.toggle('fechado',!aberta);
   const b=$('abre'),t=T[lang];b.setAttribute('aria-expanded',aberta);b.title=aberta?t.ocultar:t.mostrar;b.setAttribute('aria-label',b.title);b.querySelector('span').hidden=!aberta;
 }
-const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='goode'?'':proj.value,'lang='+lang,fixo].filter(Boolean).join('/'));
+const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='goode'?'':proj.value,'lang='+lang,dado.value&&'dado='+dado.value,fixo].filter(Boolean).join('/'));
+// some data: each country takes the colour of its class; the legend shows the classes and the source
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+function tema(k){
+  const th=DT.temas[k];dado.value=th?k:'';document.body.classList.toggle('dado',!!th);
+  todos.forEach(g=>{const i=th&&th.v[g.dataset.c];th?g.style.setProperty('--d',i==null?DT.nada:th.classes[i][0]):g.style.removeProperty('--d')});
+  $('legdado').hidden=!th;document.querySelector('section .leg:not(#legdado)').hidden=!!th;
+  if(th)$('legdado').innerHTML=th.classes.map(([c,n])=>'<span><i style="background:'+c+'"></i>'+esc(n[lang])+'</span>').join('')+'<span><i style="background:'+DT.nada+'"></i>'+esc(T[lang].sem_dado)+'</span><small>'+esc(th.nome[lang]+'. '+th.fonte[lang])+'</small>';
+}
+dado.addEventListener('change',()=>{tema(dado.value);guarda()});
 formas.forEach(r=>r.addEventListener('change',()=>{forma(r.value);guarda()}));
 cores.addEventListener('change',()=>{paleta(cores.value);guarda()});
 proj.addEventListener('change',()=>{projecao(proj.value);guarda()});
@@ -214,6 +228,7 @@ function endereco(inicio){
   if(g)formas.forEach(r=>r.checked=r.value===g);
   paleta(p||cores.value);projecao(j||(inicio===true?'goode':proj.value));
   lingua(l||(inicio===true?'en':lang));
+  const d=h.find(x=>x.startsWith('dado=')&&DT.temas[x.slice(5)]);tema(d?d.slice(5):(inicio===true?'':dado.value));
 }
 barra(false);
 addEventListener('hashchange',endereco);endereco(true);
