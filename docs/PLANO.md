@@ -177,6 +177,15 @@ python scripts/14_desenha_mares.py
 ## 4f2. Círculo com mares e oceanos
 Parte do quadrado com mares (scripts 13, 08, 10 e 14). `scripts/19_curvas_mares.py curvas` leva as junções para um disco (mapeamento elíptico; a borda do quadrado vai para o círculo) e redesenha cada fronteira entre duas junções como um arco de círculo que passa pelo meio da linha antiga. As fronteiras que eram retas também curvam, pelo menos 12% do comprimento. Onde dois arcos se cruzariam, os dois ficam mais retos, passo a passo, até a linha antiga se preciso. Ilhas viram pequenos círculos; o Pacífico é o anel de fora. Mesma auditoria do script 14 (625 contatos, 324 fronteiras, litoral). Tentativas descartadas em `legacy/`: anéis concêntricos com centro no Mediterrâneo ou na Turquia (`circulo_mares_aneis`), um arco só nas linhas que dobravam e cantos arredondados (`circulo_mares_curvas`).
 
+Ajustes pontuais (dezembro de 2026):
+- Gibraltar é uma bola do tamanho da menor ilha, no mesmo lugar (encosta na Espanha, no Mediterrâneo e no Atlântico).
+- Irlanda, Bahamas e Cabo Verde trocam de lugar (`SWAP`): Irlanda perto da Grã-Bretanha, Cabo Verde perto da África. Cada uma mantém o tamanho, só o centro muda.
+- As ilhas guardam pelo menos 9 unidades da borda do mar (Sri Lanka encostava no arco do Mar Arábico).
+- Ilhas do Pacífico: tamanho das ilhas do Índico (Nova Zelândia o dobro, `BIG_PACIFIC`), juntas em torno do ângulo da Austrália, de norte a sul.
+- São Martinho (França e Países Baixos, `SMALL_SHARED`): as duas metades encolhem juntas até 1,6 vez a menor ilha, em direção ao ponto onde o Caribe encontra o Atlântico; a sobra volta ao mar mais próximo.
+- Canais de Panamá e Suez (`CANALS`): linha pontilhada azul de um mar ao outro pelo meio do país. O nome do país é cortado em duas metades, uma de cada lado da linha (script 11 lê `canais_circulo_mares.json`).
+- Pontes e túneis entre países (`LINKS`): Eurotúnel (Reino Unido e França), Øresund (Dinamarca e Suécia), Rei Fahd (Bahrein e Arábia Saudita), Johor (Singapura e Malásia). Linha pontilhada cinza, que contrasta com o mar de cada paleta; o Eurotúnel só atravessa o Mar do Norte; reta ou arco quando cabe na água, senão o caminho mais curto pela água, longe da costa. Não contam como fronteira.
+
 ## 4f3. Ilhas divididas entre dois países
 Na Ilha Hans (Canadá e Dinamarca) e em São Martinho (França e Países Baixos), o nome da ilha é escrito atravessando a fronteira, perpendicular a ela, em itálico, até 90% do tamanho do menor nome de país vizinho. Os nomes dos países são encaixados no que sobra de cada peça. Nomes em `ILHAS_NOMES` (`scripts/idiomas.py`).
 

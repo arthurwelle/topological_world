@@ -12,7 +12,7 @@ Writes topo_mundo_mares_<style>.svg and mapa_ligado_mares_<style>.html.
 """
 import collections, importlib, json, math, pickle, sys
 import numpy as np
-import shapely
+import shapely, shapely.affinity, shapely.ops
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import polygonize, unary_union
 sys.path.insert(0, "scripts")
@@ -21,7 +21,18 @@ from paises import NOMES
 retas = importlib.import_module("09_desenha_retas")
 M14 = importlib.import_module("14_desenha_mares")
 G = retas.saida
-OUT, RING, ISLAND = 999, 120, 70
+OUT, RING = 999, 120
+# islands moved round inside the Atlantic: each one takes the place of the next
+# (Ireland near the British pieces, Cape Verde near Africa)
+SWAP = [("IE", "BS"), ("BS", "CV"), ("CV", "IE")]
+CANALS = {"PA": ("Canal do Panamá", "m_car", "o_pac"), "EG": ("Canal de Suez", "m_med", "m_ver")}
+# links by bridge or tunnel between two countries: not borders, drawn as dotted lines
+# (country, country, name, seas it may cross: None = any)
+LINKS = [("GB", "FR", "Eurotúnel", ("m_nor",)), ("DK", "SE", "Ponte do Øresund", None),
+         ("BH", "SA", "Ponte Rei Fahd", None), ("SG", "Malásia Peninsular (Malásia)", "Passagens de Johor", None)]
+# islands shared by two countries drawn as one small disc: (piece, piece, width in smallest islands)
+SMALL_SHARED = [("Saint-Martin (França)", "Sint Maarten (Países Baixos)", 1.6)]
+BIG_PACIFIC = {"NZ": 2}                    # Pacific islands drawn larger than the rest
 DRY = {0, OUT}                             # the outside of the square
 LEVELS = [1, .7, .45, .25, 0, None]        # bulge kept; 0 = chord, None = the old line
 
@@ -217,6 +228,20 @@ def main(style):
         y, x = np.where(l == i); Y, X = np.where(l == host)
         return (x.mean() - X.min()) / np.ptp(X), (y.mean() - Y.min()) / np.ptp(Y)
 
+    def clear(c, sea, gap=9):
+        """Move a disc the least needed so it keeps `gap` from the sea's edges and earlier islands."""
+        p, r = c.centroid, (c.bounds[2] - c.bounds[0]) / 2
+        edge = sea.boundary
+        if edge.distance(p) >= r + gap:
+            return c
+        best = None
+        for dx in np.arange(-r, r + .1, .5):
+            for dy in np.arange(-r, r + .1, .5):
+                q = Point(p.x + dx, p.y + dy)
+                if sea.contains(q) and edge.distance(q) >= r + gap and (best is None or np.hypot(dx, dy) < best[0]):
+                    best = (np.hypot(dx, dy), q)
+        return best[1].buffer(r, 32) if best else c
+
     def disc_in(q):
         x0, y0, x1, y1 = q.bounds
         return Point((x0 + x1) / 2, (y0 + y1) / 2).buffer(min(x1 - x0, y1 - y0) / 2, 32)
@@ -239,7 +264,7 @@ def main(style):
         todo = [(i, 1.0, *M14.SHARED[code[i]]) if i in pairs else (i, 1.0, *share(i, host)) for i in items]
         got = M14.islands(poly[host], NOMES_MARES[code[host]]["pt"], todo, typical * .7, 8)
         for i, q in got.items():
-            c = disc_in(q)
+            c = clear(disc_in(q), poly[host])
             poly[host] = poly[host].difference(c)
             if i in pairs:                     # shared island: one disc, cut in two
                 x0, y0, x1, y1 = c.bounds
@@ -249,14 +274,70 @@ def main(style):
             else:
                 new[i] = c
         print(NOMES_MARES[code[host]]["pt"], len(items), "ilhas")
+    seas_of = {i: h for h, items in inside.items() if meta[h - 1]["mar"] for i in items}
+    small = min(new[i].bounds[2] - new[i].bounds[0] for i in seas_of if i not in pairs)
+    # shared islands made small: both halves shrink together, the sea takes back the rest
+    nid = lambda n: next(i for i in poly if i != OUT and meta[i - 1]["nome"] == n)
+    for n1, n2, k in SMALL_SHARED:
+        a, b = nid(n1), nid(n2)
+        both = unary_union([poly[a], poly[b]])
+        f = min(1, k * small / (both.bounds[2] - both.bounds[0]))
+        wet = [j for j in poly if j not in (a, b) and (j == OUT or meta[j - 1]["mar"]) and poly[j].distance(both) < .5]
+        coast = {j: both.boundary.intersection(poly[j].buffer(.5)) for j in wet}
+        if len(wet) == 2:                      # shrink toward where the two seas meet on its coast
+            p1, p2 = shapely.ops.nearest_points(*coast.values())
+            c = Point((p1.x + p2.x) / 2, (p1.y + p2.y) / 2)
+        else:
+            c = both.centroid
+        for i in (a, b):
+            poly[i] = shapely.affinity.scale(poly[i], f, f, origin=c)
+        freed = both.difference(unary_union([poly[a], poly[b]]))
+        pts = [(q, j) for j in wet for g in getattr(coast[j], "geoms", [coast[j]])
+               for q in (g.interpolate(t) for t in np.arange(0, g.length, .5))]
+        cells = shapely.voronoi_polygons(shapely.MultiPoint([q for q, _ in pts]), extend_to=both.buffer(5))
+        for j in wet:                          # every bit of freed ground goes to the nearer sea
+            mine = unary_union([cl for cl in cells.geoms for q, k in pts if k == j and cl.contains(q)])
+            poly[j] = poly[j].union(freed.intersection(mine))
+    # Gibraltar is a face between Spain and two seas: give its ground to Spain, then put a disc
+    # as small as the smallest island where Spain's coast passes from one sea to the other
+    gi = next(i for i in poly if i != OUT and meta[i - 1]["nome"].startswith("Gibraltar"))
+    es = main_id["ES"]
+    wet = [j for j in poly if j != gi and (j == OUT or meta[j - 1]["mar"]) and poly[j].distance(poly[gi]) < .5]
+    assert len(wet) == 2, wet
+    spain = unary_union([poly[es], poly[gi]]).buffer(.01).buffer(-.01)
+    p1, p2 = shapely.ops.nearest_points(*(spain.boundary.intersection(poly[j].buffer(.5)) for j in wet))
+    disc = Point((p1.x + p2.x) / 2, (p1.y + p2.y) / 2).buffer(small / 2, 32)
+    poly[gi] = disc.intersection(unary_union([spain] + [poly[j] for j in wet]))
+    poly[es] = spain.difference(disc)
+    for j in wet:
+        poly[j] = poly[j].difference(disc)
+    # the swaps: every island keeps the size of its group, only the places change
+    whole = lambda i: unary_union([new[i]] + ([new[pairs[i][0]]] if i in pairs else []))
+    centre = {c: whole(main_id[c]).centroid for c, _ in SWAP}
+    assert len({seas_of[main_id[c]] for c, _ in SWAP}) == 1, "as ilhas trocadas nao estao no mesmo mar"
+    for c, to in SWAP:
+        i = main_id[c]
+        dx, dy = centre[to].x - centre[c].x, centre[to].y - centre[c].y
+        for j in [i] + ([pairs[i][0]] if i in pairs else []):
+            new[j] = shapely.affinity.translate(new[j], dx, dy)
     poly.update(new)
     # Pacific islands around the right side of the ring, north to south
     ring = Point(0, 0).buffer(R + RING, 256).difference(unary_union(list(poly.values())).buffer(.02).buffer(-.02))
     ring = max(getattr(ring, "geoms", [ring]), key=lambda q: q.area)
+    # as small as the islands of the Indian Ocean, close together, beside Australia
+    ind = main_id["o_ind"]
+    size = float(np.median([new[i].bounds[2] - new[i].bounds[0] for i, h in seas_of.items() if h == ind]))
     order = M14.PACIFIC
-    for k, c in enumerate(order):
-        a = math.radians(-62 + 124 * k / (len(order) - 1))
-        q = Point((R + RING / 2) * math.cos(a), (R + RING / 2) * math.sin(a)).buffer(ISLAND / 2, 32)
+    rr = R + RING / 2
+    aus = poly[main_id["AU"]].centroid
+    mid = math.atan2(aus.y, aus.x)
+    w = [size * BIG_PACIFIC.get(c, 1) for c in order]
+    gap = size * .3
+    at = -(sum(w) + gap * (len(w) - 1)) / 2  # arc length from the middle, along the ring
+    for c, wc in zip(order, w):
+        a = mid + (at + wc / 2) / rr
+        at += wc + gap
+        q = Point(rr * math.cos(a), rr * math.sin(a)).buffer(wc / 2, 32)
         assert ring.contains(q.buffer(6)), c
         poly[main_id[c]] = q; ring = ring.difference(q)
     poly[OUT] = ring
@@ -284,6 +365,8 @@ def main(style):
     lake = next(poly[i] for i, m in enumerate(meta, 1) if not m["c"])
     G.ANGLES, G.CENTRE = list(range(-90, 90, 15)), False
     body = G.topo(pieces, lake)
+    extra = canals(poly, code, main_id) + links(poly, code, meta, main_id)
+    body = body.replace('<g class="nomes">', extra + '<g class="nomes">', 1)
     water, text = "", ""
     for i, g in poly.items():
         s = code[i]
@@ -299,8 +382,114 @@ def main(style):
     G.save((f"topo_mundo_mares_{style}", f"mapa_ligado_mares_{style}"), f"{-a:.0f} {-a:.0f} {2 * a:.0f} {2 * a:.0f}", body,
            "Quem faz fronteira com quem, e quem tem costa em qual mar. Tamanho, forma e distância não significam nada.",
            "O oceano Pacífico é o anel de fora.", retas.CREDITO,
-           css=retas.CSS + "\n.mar{stroke:#1c2b4a;stroke-width:2.4;stroke-linejoin:round}.pais{stroke-linejoin:round}.mar.oceano{fill:#2c4c8e}.mar{fill:#3b5da3}.nomes .nomemar{fill:#fff;font-style:italic}")
+           css=retas.CSS + "\n.mar{stroke:#1c2b4a;stroke-width:2.4;stroke-linejoin:round}.pais{stroke-linejoin:round}.mar.oceano{fill:#2c4c8e}.mar{fill:#3b5da3}.nomes .nomemar{fill:#fff;font-style:italic}" + LINES_CSS)
     return ok
+
+
+LINES_CSS = ("\n.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}"
+             ".canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}"
+             ".ponte{stroke:#c9ccd3;stroke-width:2.6;stroke-dasharray:.1 6}")
+
+
+def canals(poly, code, main_id):
+    """Dotted line across the country, from one sea to the other, straight through the
+    middle where the name goes (split in two by script 11). Writes their place for 11."""
+    out, keep = "", {}
+    for c, (name, s1, s2) in CANALS.items():
+        g = poly[main_id[c]]
+        def mouth(sea):
+            line = shapely.line_merge(g.boundary.intersection(poly[OUT if sea == "o_pac" else main_id[sea]].buffer(.5)))
+            line = max(getattr(line, "geoms", [line]), key=lambda q: q.length)
+            return np.array(line.interpolate(.5, normalized=True).coords[0])
+        a, b = mouth(s1), mouth(s2)
+        p = np.array(shapely.ops.polylabel(g, 1).coords[0])
+        u = (b - a) / np.hypot(*(b - a))
+        if u[0] < 0:
+            u = -u
+        for h in (.3, .2, .12, 0):
+            d = h * np.hypot(*(b - a))
+            path = np.array([a, p - u * d, p + u * d, b]) if np.dot(b - a, u) > 0 else np.array([a, p + u * d, p - u * d, b])
+            if g.buffer(.6).contains(LineString(path)):
+                break
+        ang = math.degrees(math.atan2(u[1], u[0]))
+        keep[c] = dict(p=[round(float(p[0]), 2), round(float(p[1]), 2)], ang=round(ang, 2))
+        out += f'<path class="canal" d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in path)}"><title>{name}</title></path>'
+    json.dump(keep, open("dados/processados/canais_circulo_mares.json", "w"))
+    return out
+
+
+def arc3(a, m, b, n=24):
+    """Circular arc from a through m to b (straight if the three are in line)."""
+    (ax, ay), (mx, my), (bx, by) = a, m, b
+    d = 2 * (ax * (my - by) + mx * (by - ay) + bx * (ay - my))
+    if abs(d) < 1e-6:
+        return [a, b]
+    ux = ((ax**2 + ay**2) * (my - by) + (mx**2 + my**2) * (by - ay) + (bx**2 + by**2) * (ay - my)) / d
+    uy = ((ax**2 + ay**2) * (bx - mx) + (mx**2 + my**2) * (ax - bx) + (bx**2 + by**2) * (mx - ax)) / d
+    t0, tm, t1 = (math.atan2(y - uy, x - ux) for x, y in (a, m, b))
+    def between(t):                            # sweep from a to b passing through m
+        return (t - t0) % (2 * math.pi)
+    sweep = between(t1) if between(tm) < between(t1) else between(t1) - 2 * math.pi
+    r = math.hypot(ax - ux, ay - uy)
+    return [(ux + r * math.cos(t0 + sweep * k / n), uy + r * math.sin(t0 + sweep * k / n)) for k in range(n + 1)]
+
+
+def links(poly, code, meta, main_id):
+    """Shortest way through the water between the two countries."""
+    from PIL import Image, ImageDraw
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import dijkstra
+    piece = lambda k: main_id[k] if k in main_id else next(i for i, m in enumerate(meta, 1) if m["nome"] == k)
+    out = ""
+    for k1, k2, name, only in LINKS:
+        sea = [poly[OUT]] + [g for i, g in poly.items() if code[i] in MARES and i != OUT]   # the ring first: its hole is the disc
+        if only:
+            sea = [poly[OUT if c == "o_pac" else main_id[c]] for c in only]
+        A, B = poly[piece(k1)], poly[piece(k2)]
+        x0, y0, x1, y1 = unary_union(sea + [A, B]).bounds
+        W, H = int(x1 - x0) + 1, int(y1 - y0) + 1
+        def raster(gs):
+            im = Image.new("1", (W, H)); d = ImageDraw.Draw(im)
+            for g in gs:
+                for q in getattr(g, "geoms", [g]):
+                    d.polygon([(x - x0, y - y0) for x, y in q.exterior.coords], fill=1)
+                    for r in q.interiors:
+                        d.polygon([(x - x0, y - y0) for x, y in r.coords], fill=0)
+            return np.asarray(im)
+        from scipy import ndimage as nd
+        wet = raster(sea)                      # holes in the seas lose their rim: widen the two ends
+        a, b = nd.binary_dilation(raster([A]), iterations=2), nd.binary_dilation(raster([B]), iterations=2)
+        ok = wet | a | b
+        idx = -np.ones((H, W), int); idx[ok] = np.arange(ok.sum())
+        rows, cols, w = [], [], []
+        pad = np.pad(idx, 1, constant_values=-1)
+        for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
+            i1, i2 = pad[1:-1, 1:-1], pad[1 + dy:H + 1 + dy, 1 + dx:W + 1 + dx]
+            m = (i1 >= 0) & (i2 >= 0)
+            rows += [i1[m]]; cols += [i2[m]]; w += [np.full(m.sum(), math.hypot(dx, dy))]
+        rows, cols, w = map(np.concatenate, (rows, cols, w))
+        depth = nd.distance_transform_edt(wet)[ok]   # keep off the coasts: the line runs through open water
+        w = w * (1 + 8 / (1 + np.minimum(depth[rows], depth[cols])))
+        G_ = coo_matrix((w, (rows, cols)), (ok.sum(), ok.sum())).tocsr()
+        dist, pred, src = dijkstra(G_, directed=False, indices=idx[a & ok], min_only=True, return_predecessors=True)
+        tb = idx[b & ok]
+        j = tb[np.argmin(dist[tb])]
+        assert np.isfinite(dist[j]), name
+        yx = np.argwhere(ok)
+        path = []
+        while j >= 0:
+            path.append(yx[j][::-1] + [x0 + .5, y0 + .5]); j = pred[j]
+        line = LineString(path).difference(A.buffer(-1)).difference(B.buffer(-1))
+        line = max(getattr(line, "geoms", [line]), key=lambda q: q.length).simplify(2)
+        water = unary_union(sea).buffer(2)
+        p0, p1 = np.asarray(line.coords[0]), np.asarray(line.coords[-1])
+        mid = np.asarray(line.interpolate(.5, normalized=True).coords[0])
+        for cand in (LineString([p0, p1]), LineString(arc3(p0, mid, p1))):   # a clean stroke where it fits
+            if water.contains(cand.difference(A.buffer(.5)).difference(B.buffer(.5))):
+                line = cand; break
+        out += f'<path class="ponte" d="M{"L".join(f"{x:.1f} {y:.1f}" for x, y in line.coords)}"><title>{name}</title></path>'
+        print("ligacao", name, round(line.length, 1))
+    return out
 
 
 def dense_ring(g, side, R):

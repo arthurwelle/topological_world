@@ -117,6 +117,27 @@ def crossings(pcs, lang):
     return free, out
 
 
+def canal_name(g, name, cn):
+    """The name in two halves, one on each side of the canal line, across the country."""
+    w = name.split()
+    if len(w) > 1:                                      # split at the space nearest the middle
+        k = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - len(" ".join(w[i:]))))
+        halves = [" ".join(w[:k]), " ".join(w[k:])]
+    else:
+        k = (len(name) + 1) // 2
+        halves = [name[:k], name[k:]]
+    a = cn["ang"]; up = (math.sin(math.radians(a)), -math.cos(math.radians(a)))
+    px, py = cn["p"]
+    z = 60.0
+    while z > 4:
+        off = .62 * z
+        fs = [(z, px + up[0] * off * sgn, py + up[1] * off * sgn, a, [h]) for sgn, h in ((1, halves[0]), (-1, halves[1]))]
+        if all(g.contains(label_box(f)) for f in fs):
+            return fs
+        z *= .95
+    return fs
+
+
 def labels(job, part_min=9):
     (key, page, angles, _), lang = job
     G.ANGLES, G.CENTRE = angles, not key.startswith("circulo")
@@ -129,7 +150,13 @@ def labels(job, part_min=9):
         out.append([round(float(z), 1), a, round(float(x), 1), [round(float(y), 1), round(float(y0), 1)], html.escape("\n".join(lines), quote=False)] + ([kind] if kind else []))
     pcs = pieces(body, 218 if key in SEAS else 212)
     free, extra = crossings(pcs, lang)
+    canais = json.load(open("dados/processados/canais_circulo_mares.json")) if key == "circulo_mares" else {}
+    second = []
     for i, (c, part, g) in enumerate(pcs):
+        if c in canais and not part:                    # the canal cuts the name in two
+            f, rest = canal_name(g, N[c], canais[c])
+            write(f); second.append(rest)               # the other half goes after the pieces
+            continue
         if i in free:                                   # leave room for the island's name
             g = max(getattr(g.difference(free[i]), "geoms", [g.difference(free[i])]), key=lambda q: q.area)
         f = G.fit(g, N[c], options=quebras(N[c], lang), width=width)
@@ -141,6 +168,8 @@ def labels(job, part_min=9):
         write(f)
     for f in extra:
         write(f, "ilha")
+    for f in second:
+        write(f, "metade")
     for _, s, d in SEA.findall(body):
         g, n = outline(d), NOMES_MARES[s][lang]
         if s == "o_pac":                                # the name goes on the upper side of the ring
