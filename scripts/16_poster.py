@@ -141,7 +141,7 @@ def page(key, pal, lang):
     sub = " ".join(re.split(r"(?<=[.。])\s*", t["intro"])[:2])
     leg = "".join(f'<span><i style="background:var(--{k})"></i>{t[k]}</span>' for k in ("asia", "europa", "africa", "americas", "oceania"))
     leg += f'<span><i style="background:repeating-linear-gradient(45deg,var(--tinta) 0 2px,var(--asia) 2px 7px)"></i>{t["fora"]}</span>'
-    leg += f'<span><i style="background:var(--lago)"></i>{t["caspio"]}</span>' + strokes(t, key == "circulo_mares")
+    leg += f'<span><i style="background:var(--lago)"></i>{t["caspio"]}</span>' + strokes(t, key in P11.SEAS)
     ilhas = t["ilhas_mares" if key in P11.SEAS else "ilhas"]
     cred = t["cred_circulo" if key == "circulo" else "cred_proprio"]
     return f"""<!DOCTYPE html>
@@ -194,7 +194,7 @@ document.querySelectorAll('[data-t="proj"]').forEach(e=>e.textContent=t.proj[pj]
 for(const k of ['titulo','sub','metodo','regras'])document.querySelectorAll('[data-t="'+k+'"]').forEach(e=>e.textContent=t[k]);
 $('ilhas').textContent=SEAS.includes(forma)?t.ilhas_mares:t.ilhas;
 $('cred').textContent=forma==='circulo'?t.cred_circulo:t.cred_proprio;
-$('leg').innerHTML=t.leg;if(forma!=='circulo_mares')document.querySelectorAll('#leg .lig').forEach(e=>e.remove());
+$('leg').innerHTML=t.leg;if(!SEAS.includes(forma))document.querySelectorAll('#leg .lig').forEach(e=>e.remove());
 $('pdf').textContent=t.poster_pdf;$('dica').textContent=t.poster_dica;$('volta').textContent=t.voltar;
 $('volta').href='mapa_topologico.html#'+[forma,pal,'lang='+lang].join('/');
 $('pdf').onclick=()=>print();
