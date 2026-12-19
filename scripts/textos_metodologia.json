@@ -2500,5 +2500,41 @@
 "de": "Referenzdokument",
 "zh": "参考文档",
 "ja": "リファレンス文書"
+},
+{
+"pt": "Saída da Bolívia para o mar",
+"en": "Bolivia's access to the sea",
+"es": "Salida de Bolivia al mar",
+"fr": "Accès de la Bolivie à la mer",
+"de": "Boliviens Zugang zum Meer",
+"zh": "玻利维亚的出海口",
+"ja": "ボリビアの海への出口"
+},
+{
+"pt": "Sem litoral",
+"en": "Landlocked",
+"es": "Sin litoral",
+"fr": "Sans littoral",
+"de": "Ohne Küste",
+"zh": "内陆国",
+"ja": "内陸国"
+},
+{
+"pt": "Corredor até o Pacífico",
+"en": "A corridor to the Pacific",
+"es": "Corredor hasta el Pacífico",
+"fr": "Corridor jusqu’au Pacifique",
+"de": "Korridor zum Pazifik",
+"zh": "通往太平洋的走廊",
+"ja": "太平洋への回廊"
+},
+{
+"pt": "Oceano Pacífico",
+"en": "Pacific Ocean",
+"es": "Océano Pacífico",
+"fr": "Océan Pacifique",
+"de": "Pazifischer Ozean",
+"zh": "太平洋",
+"ja": "太平洋"
 }
 ]

@@ -1,0 +1,217 @@
+{
+ "AR CL": {
+  "en": "https://en.wikipedia.org/wiki/Southern_Patagonian_Ice_Field",
+  "pt": "https://pt.wikipedia.org/wiki/Campo_de_gelo_do_sul_da_Patag%C3%B3nia",
+  "es": "https://es.wikipedia.org/wiki/Campo_de_hielo_patag%C3%B3nico_sur",
+  "fr": "https://fr.wikipedia.org/wiki/Champ_de_glace_Sud_de_Patagonie",
+  "de": "https://de.wikipedia.org/wiki/S%C3%BCdliches_Patagonisches_Eisfeld",
+  "zh": "https://zh.wikipedia.org/wiki/%E5%8D%97%E5%B7%B4%E5%A1%94%E5%93%A5%E5%B0%BC%E4%BA%9E%E5%86%B0%E5%8E%9F",
+  "ja": "https://ja.wikipedia.org/wiki/%E5%8D%97%E3%83%91%E3%82%BF%E3%82%B4%E3%83%8B%E3%82%A2%E6%B0%B7%E5%8E%9F"
+ },
+ "BR UY": {
+  "en": "https://en.wikipedia.org/wiki/Brazilian_Island",
+  "pt": "https://pt.wikipedia.org/wiki/Ilha_Brasileira",
+  "es": "https://es.wikipedia.org/wiki/Isla_Brasilera",
+  "de": "https://de.wikipedia.org/wiki/Isla_Brasilera",
+  "zh": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E8%A5%BF%E5%B3%B6"
+ },
+ "BT CN": {
+  "en": "https://en.wikipedia.org/wiki/Bhutan%E2%80%93China_border",
+  "pt": "https://pt.wikipedia.org/wiki/Fronteira_But%C3%A3o%E2%80%93China",
+  "es": "https://es.wikipedia.org/wiki/Frontera_entre_But%C3%A1n_y_China",
+  "fr": "https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_le_Bhoutan_et_la_Chine",
+  "zh": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E4%B8%8D%E9%82%8A%E7%95%8C%E5%95%8F%E9%A1%8C"
+ },
+ "CD CG": {
+  "en": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo%E2%80%93Republic_of_the_Congo_border",
+  "pt": "https://pt.wikipedia.org/wiki/Fronteira_Rep%C3%BAblica_do_Congo%E2%80%93Rep%C3%BAblica_Democr%C3%A1tica_do_Congo",
+  "es": "https://es.wikipedia.org/wiki/Frontera_entre_la_Rep%C3%BAblica_del_Congo_y_la_Rep%C3%BAblica_Democr%C3%A1tica_del_Congo",
+  "fr": "https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_la_r%C3%A9publique_du_Congo_et_la_r%C3%A9publique_d%C3%A9mocratique_du_Congo"
+ },
+ "CN IN": {
+  "en": "https://en.wikipedia.org/wiki/Sino-Indian_border_dispute",
+  "pt": "https://pt.wikipedia.org/wiki/Disputa_de_fronteira_sino-indiana",
+  "es": "https://es.wikipedia.org/wiki/Conflicto_fronterizo_sino-indio",
+  "fr": "https://fr.wikipedia.org/wiki/Conflit_frontalier_sino-indien",
+  "zh": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%B0%E8%BE%B9%E7%95%8C%E9%97%AE%E9%A2%98"
+ },
+ "CN PK": {
+  "en": "https://en.wikipedia.org/wiki/Trans-Karakoram_Tract",
+  "pt": "https://pt.wikipedia.org/wiki/Vale_de_Shaksgam",
+  "es": "https://es.wikipedia.org/wiki/Valle_Shaksgam",
+  "fr": "https://fr.wikipedia.org/wiki/Vall%C3%A9e_de_Shaksgam",
+  "de": "https://de.wikipedia.org/wiki/Shaksgam-Tal",
+  "zh": "https://zh.wikipedia.org/wiki/%E5%96%80%E5%96%87%E6%98%86%E4%BB%91%E8%B5%B0%E5%BB%8A",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AB%E3%83%A0%E5%9B%9E%E5%BB%8A"
+ },
+ "CN RU": {
+  "en": "https://en.wikipedia.org/wiki/China%E2%80%93Russia_border",
+  "pt": "https://pt.wikipedia.org/wiki/Fronteira_China%E2%80%93R%C3%BAssia",
+  "es": "https://es.wikipedia.org/wiki/Frontera_entre_China_y_Rusia",
+  "fr": "https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_la_Chine_et_la_Russie",
+  "de": "https://de.wikipedia.org/wiki/Grenze_zwischen_der_Volksrepublik_China_und_Russland",
+  "zh": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E2%80%94%E4%BF%84%E7%BD%97%E6%96%AF%E8%BE%B9%E7%95%8C",
+  "ja": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E9%9C%B2%E5%9B%BD%E5%A2%83"
+ },
+ "CN TJ": {
+  "en": "https://en.wikipedia.org/wiki/China%E2%80%93Tajikistan_border",
+  "pt": "https://pt.wikipedia.org/wiki/Fronteira_China%E2%80%93Tajiquist%C3%A3o",
+  "es": "https://es.wikipedia.org/wiki/Frontera_entre_China_y_Tayikist%C3%A1n",
+  "fr": "https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_la_Chine_et_le_Tadjikistan",
+  "zh": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E2%80%94%E5%A1%94%E5%90%89%E5%85%8B%E6%96%AF%E5%9D%A6%E8%BE%B9%E7%95%8C",
+  "ja": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%EF%BC%9D%E3%82%BF%E3%82%B8%E3%82%AD%E3%82%B9%E3%82%BF%E3%83%B3%E5%9B%BD%E5%A2%83"
+ },
+ "CY GB": {
+  "en": "https://en.wikipedia.org/wiki/Akrotiri_and_Dhekelia",
+  "pt": "https://pt.wikipedia.org/wiki/Acrot%C3%ADri_e_Deceleia",
+  "es": "https://es.wikipedia.org/wiki/Akrotiri_y_Dekelia",
+  "fr": "https://fr.wikipedia.org/wiki/Akrotiri_et_Dhekelia",
+  "de": "https://de.wikipedia.org/wiki/Akrotiri_und_Dekelia",
+  "zh": "https://zh.wikipedia.org/wiki/%E4%BA%9E%E5%85%8B%E7%BE%85%E6%8F%90%E5%88%A9%E8%88%87%E5%BE%B7%E5%87%B1%E5%88%A9%E4%BA%9E",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%82%AF%E3%83%AD%E3%83%86%E3%82%A3%E3%83%AA%E3%81%8A%E3%82%88%E3%81%B3%E3%83%87%E3%82%B1%E3%83%AA%E3%82%A2"
+ },
+ "EG SD": {
+  "en": "https://en.wikipedia.org/wiki/Halaib_Triangle",
+  "pt": "https://pt.wikipedia.org/wiki/Tri%C3%A2ngulo_de_Hala%27ib",
+  "es": "https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_Hala%27ib",
+  "fr": "https://fr.wikipedia.org/wiki/Triangle_de_Hala%27ib",
+  "de": "https://de.wikipedia.org/wiki/Hala%E2%80%99ib-Dreieck",
+  "zh": "https://zh.wikipedia.org/wiki/%E5%93%88%E6%8B%89%E4%BC%8A%E5%8D%9C%E4%B8%89%E8%A7%92%E5%8C%BA",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%A9%E3%83%BC%E3%82%A4%E3%83%96%E3%83%BB%E3%83%88%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B0%E3%83%AB"
+ },
+ "EH MA": {
+  "en": "https://en.wikipedia.org/wiki/Western_Sahara_conflict",
+  "pt": "https://pt.wikipedia.org/wiki/Conflito_do_Saara_Ocidental",
+  "es": "https://es.wikipedia.org/wiki/Conflicto_del_Sahara_Occidental",
+  "fr": "https://fr.wikipedia.org/wiki/Conflit_au_Sahara_occidental",
+  "de": "https://de.wikipedia.org/wiki/Westsaharakonflikt",
+  "ja": "https://ja.wikipedia.org/wiki/%E8%A5%BF%E3%82%B5%E3%83%8F%E3%83%A9%E5%95%8F%E9%A1%8C"
+ },
+ "ET SO": {
+  "en": "https://en.wikipedia.org/wiki/Ethiopia%E2%80%93Somalia_border",
+  "pt": "https://pt.wikipedia.org/wiki/Fronteira_Eti%C3%B3pia%E2%80%93Som%C3%A1lia",
+  "es": "https://es.wikipedia.org/wiki/Frontera_entre_Etiop%C3%ADa_y_Somalia",
+  "fr": "https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_l%27%C3%89thiopie_et_la_Somalie",
+  "de": "https://de.wikipedia.org/wiki/Grenze_zwischen_%C3%84thiopien_und_Somalia"
+ },
+ "FR SR": {
+  "en": "https://en.wikipedia.org/wiki/France%E2%80%93Suriname_border",
+  "pt": "https://pt.wikipedia.org/wiki/Fronteira_Fran%C3%A7a%E2%80%93Suriname",
+  "es": "https://es.wikipedia.org/wiki/Frontera_entre_Francia_y_Surinam",
+  "fr": "https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_la_France_et_le_Suriname",
+  "de": "https://de.wikipedia.org/wiki/Grenze_zwischen_Frankreich_und_Suriname"
+ },
+ "GY SR": {
+  "en": "https://en.wikipedia.org/wiki/Tigri_Area",
+  "pt": "https://pt.wikipedia.org/wiki/Regi%C3%A3o_de_Tigri",
+  "es": "https://es.wikipedia.org/wiki/Tigri",
+  "fr": "https://fr.wikipedia.org/wiki/Tigri",
+  "zh": "https://zh.wikipedia.org/wiki/%E8%92%82%E6%A0%BC%E9%87%8C%E5%9C%B0%E5%8C%BA"
+ },
+ "GY VE": {
+  "en": "https://en.wikipedia.org/wiki/Guayana_Esequiba",
+  "pt": "https://pt.wikipedia.org/wiki/Guiana_Essequiba",
+  "es": "https://es.wikipedia.org/wiki/Guayana_Esequiba",
+  "fr": "https://fr.wikipedia.org/wiki/Guayana_Esequiba",
+  "de": "https://de.wikipedia.org/wiki/Guayana_Esequiba",
+  "zh": "https://zh.wikipedia.org/wiki/%E5%9F%83%E5%A1%9E%E5%A5%8E%E5%8D%9A%E5%9C%AD%E4%BA%9A%E9%82%A3",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%82%A2%E3%83%A4%E3%83%8A%E3%82%A8%E3%82%BB%E3%82%AD%E3%83%90"
+ },
+ "HR RS": {
+  "en": "https://en.wikipedia.org/wiki/Croatia%E2%80%93Serbia_border_dispute",
+  "pt": "https://pt.wikipedia.org/wiki/Disputa_de_fronteira_servo-croata",
+  "zh": "https://zh.wikipedia.org/wiki/%E5%85%8B%E7%BE%85%E5%9F%83%E8%A5%BF%E4%BA%9E-%E5%A1%9E%E7%88%BE%E7%B6%AD%E4%BA%9E%E9%82%8A%E7%95%8C%E7%88%AD%E7%AB%AF"
+ },
+ "HR SI": {
+  "en": "https://en.wikipedia.org/wiki/Croatia%E2%80%93Slovenia_border_disputes",
+  "de": "https://de.wikipedia.org/wiki/Grenzstreit_zwischen_Slowenien_und_Kroatien",
+  "zh": "https://zh.wikipedia.org/wiki/%E5%85%8B%E7%BE%85%E5%9F%83%E8%A5%BF%E4%BA%9E-%E6%96%AF%E6%B4%9B%E7%B6%AD%E5%B0%BC%E4%BA%9E%E9%A0%98%E5%9C%9F%E7%88%AD%E8%AD%B0"
+ },
+ "IL LB": {
+  "en": "https://en.wikipedia.org/wiki/Shebaa_Farms",
+  "pt": "https://pt.wikipedia.org/wiki/Fazendas_de_Shebaa",
+  "es": "https://es.wikipedia.org/wiki/Granjas_de_Shebaa",
+  "fr": "https://fr.wikipedia.org/wiki/Fermes_de_Chebaa",
+  "de": "https://de.wikipedia.org/wiki/Schebaa-Farmen",
+  "zh": "https://zh.wikipedia.org/wiki/%E8%88%8D%E5%B7%B4%E8%BE%B2%E5%A0%B4",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%82%A7%E3%83%90%E3%83%BC%E3%83%BB%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%BA"
+ },
+ "IL PS": {
+  "en": "https://en.wikipedia.org/wiki/Green_Line_%28Israel%29",
+  "pt": "https://pt.wikipedia.org/wiki/Linha_Verde_%28Israel%29",
+  "es": "https://es.wikipedia.org/wiki/L%C3%ADnea_Verde_%28Israel%29",
+  "fr": "https://fr.wikipedia.org/wiki/Ligne_verte_%28Isra%C3%ABl%29",
+  "de": "https://de.wikipedia.org/wiki/Gr%C3%BCne_Linie",
+  "zh": "https://zh.wikipedia.org/wiki/%E7%BB%BF%E7%BA%BF_%28%E4%BB%A5%E8%89%B2%E5%88%97%29",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3_%28%E3%82%A4%E3%82%B9%E3%83%A9%E3%82%A8%E3%83%AB%29"
+ },
+ "IL SY": {
+  "en": "https://en.wikipedia.org/wiki/Golan_Heights",
+  "pt": "https://pt.wikipedia.org/wiki/Colinas_de_Gol%C3%A3",
+  "es": "https://es.wikipedia.org/wiki/Altos_del_Gol%C3%A1n",
+  "fr": "https://fr.wikipedia.org/wiki/Plateau_du_Golan",
+  "de": "https://de.wikipedia.org/wiki/Golanh%C3%B6hen",
+  "zh": "https://zh.wikipedia.org/wiki/%E6%88%88%E8%98%AD%E9%AB%98%E5%9C%B0",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%B4%E3%83%A9%E3%83%B3%E9%AB%98%E5%8E%9F"
+ },
+ "IN NP": {
+  "en": "https://en.wikipedia.org/wiki/Kalapani_territory",
+  "fr": "https://fr.wikipedia.org/wiki/Territoire_de_Kalapani",
+  "de": "https://de.wikipedia.org/wiki/Kalapani"
+ },
+ "IN PK": {
+  "en": "https://en.wikipedia.org/wiki/Kashmir_conflict",
+  "pt": "https://pt.wikipedia.org/wiki/Conflito_na_Caxemira",
+  "es": "https://es.wikipedia.org/wiki/Conflicto_de_Cachemira",
+  "fr": "https://fr.wikipedia.org/wiki/Conflit_du_Cachemire",
+  "de": "https://de.wikipedia.org/wiki/Kaschmir-Konflikt",
+  "zh": "https://zh.wikipedia.org/wiki/%E5%85%8B%E4%BB%80%E7%B1%B3%E7%88%BE%E8%A1%9D%E7%AA%81",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%82%B7%E3%83%9F%E3%83%BC%E3%83%AB%E7%B4%9B%E4%BA%89"
+ },
+ "JO PS": {
+  "en": "https://en.wikipedia.org/wiki/West_Bank",
+  "pt": "https://pt.wikipedia.org/wiki/Cisjord%C3%A2nia",
+  "es": "https://es.wikipedia.org/wiki/Cisjordania",
+  "fr": "https://fr.wikipedia.org/wiki/Cisjordanie",
+  "de": "https://de.wikipedia.org/wiki/Westjordanland",
+  "zh": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%B2%B8%E5%9C%B0%E5%8D%80",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%83%A8%E3%83%AB%E3%83%80%E3%83%B3%E5%B7%9D%E8%A5%BF%E5%B2%B8%E5%9C%B0%E5%8C%BA"
+ },
+ "KE SS": {
+  "en": "https://en.wikipedia.org/wiki/Ilemi_Triangle",
+  "pt": "https://pt.wikipedia.org/wiki/Tri%C3%A2ngulo_de_Ilemi",
+  "es": "https://es.wikipedia.org/wiki/Tri%C3%A1ngulo_de_Ilemi",
+  "fr": "https://fr.wikipedia.org/wiki/Triangle_d%27Ilemi",
+  "de": "https://de.wikipedia.org/wiki/Ilemi-Dreieck",
+  "zh": "https://zh.wikipedia.org/wiki/%E4%BC%8A%E8%90%8A%E7%B1%B3%E4%B8%89%E8%A7%92%E5%8D%80",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%A4%E3%83%AC%E3%83%9F%E3%83%BB%E3%83%88%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B0%E3%83%AB"
+ },
+ "KP KR": {
+  "en": "https://en.wikipedia.org/wiki/Korean_Demilitarized_Zone",
+  "pt": "https://pt.wikipedia.org/wiki/Zona_Desmilitarizada_da_Coreia",
+  "es": "https://es.wikipedia.org/wiki/Zona_desmilitarizada_de_Corea",
+  "fr": "https://fr.wikipedia.org/wiki/Zone_cor%C3%A9enne_d%C3%A9militaris%C3%A9e",
+  "de": "https://de.wikipedia.org/wiki/Demilitarisierte_Zone_%28Korea%29",
+  "zh": "https://zh.wikipedia.org/wiki/%E6%9C%9D%E9%9F%A9%E9%9D%9E%E5%86%9B%E4%BA%8B%E5%8C%BA",
+  "ja": "https://ja.wikipedia.org/wiki/%E9%9D%9E%E6%AD%A6%E8%A3%85%E5%9C%B0%E5%B8%AF_%28%E6%9C%9D%E9%AE%AE%E5%8D%8A%E5%B3%B6%29"
+ },
+ "MW TZ": {
+  "en": "https://en.wikipedia.org/wiki/Malawi%E2%80%93Tanzania_border",
+  "pt": "https://pt.wikipedia.org/wiki/Fronteira_Malawi%E2%80%93Tanz%C3%A2nia",
+  "es": "https://es.wikipedia.org/wiki/Frontera_entre_Malaui_y_Tanzania",
+  "fr": "https://fr.wikipedia.org/wiki/Fronti%C3%A8re_entre_le_Malawi_et_la_Tanzanie"
+ },
+ "RS XK": {
+  "en": "https://en.wikipedia.org/wiki/Political_status_of_Kosovo",
+  "zh": "https://zh.wikipedia.org/wiki/%E7%A7%91%E7%B4%A2%E6%B2%83%E5%95%8F%E9%A1%8C"
+ },
+ "SD SS": {
+  "en": "https://en.wikipedia.org/wiki/Abyei",
+  "pt": "https://pt.wikipedia.org/wiki/Abiei",
+  "es": "https://es.wikipedia.org/wiki/Abyei",
+  "fr": "https://fr.wikipedia.org/wiki/Abiy%C3%A9_%28r%C3%A9gion%29",
+  "de": "https://de.wikipedia.org/wiki/Abyei_%28Gebiet%29",
+  "zh": "https://zh.wikipedia.org/wiki/%E9%98%BF%E5%8D%9C%E8%80%B6%E4%BC%8A%E5%9C%B0%E5%8C%BA",
+  "ja": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%93%E3%82%A8%E3%82%A4"
+ }
+}

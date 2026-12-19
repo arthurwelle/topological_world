@@ -229,6 +229,7 @@ def table():
     assert VIZ["XK"] and not touch("AL", "RS") and touch("ME", "RS") and touch("MK", "RS")
     assert not touch("MA", "MR") and touch("DZ", "MA") and touch("EG", "IL") and touch("IL", "JO") and touch("DJ", "SO") and touch("ET", "SO")
     assert touch("RU", "UA") and touch("GE", "RU") and touch("MD", "UA") and touch("IL", "SY") and touch("CN", "PK") and not touch("AF", "IN")
+    assert not any("BO" in v["c"] for v in COAST.values())          # Bolivia has no coast
     assert touch("EG", "SD") and not touch("CU", "US") and not VIZ["TW"] and touch("CN", "IN")
     rows = [
         ("Kosovo", "Separado, com hachura", "Parte da Sérvia", cut_("XK") + plus("Albânia – Sérvia")),
@@ -245,6 +246,7 @@ def table():
         ("Arunachal Pradesh e Aksai Chin", "Não aparecem", "Índia ou China", _("Nada. Os dois já se tocam.")),
         ("Triângulo de Hala’ib e Bir Tawil", "Não aparecem", "Egito ou Sudão", _("Nada. Os dois já se tocam.")),
         ("Baía de Guantánamo", "Dentro de Cuba", "Contar a base como território dos Estados Unidos", plus("Cuba – Estados Unidos")),
+        ("Saída da Bolívia para o mar", "Sem litoral", "Corredor até o Pacífico", plus("Bolívia – Oceano Pacífico")),
     ]
     return "".join(f'<tr><th scope="row">{_(a)}</th><td>{_(b)}</td><td>{_(c)}</td><td>{d}</td></tr>' for a, b, c, d in rows)
 
@@ -253,11 +255,14 @@ def dashed():
     """The disputed borders drawn dashed, from the Esri table (scripts/20_disputas.py)."""
     pairs = sorted(P.DISPUTAS)
     assert len(pairs) == 28 and all(p in TARGET for p in pairs)
-    names = sorted(" – ".join(sorted((N[a], N[b]))) for a, b in map(sorted, pairs))
+    wiki = json.load(open("dados/processados/disputas_wiki.json", encoding="utf8"))
+    names = sorted((" – ".join(sorted((N[a], N[b]))), " ".join(sorted((a, b)))) for a, b in pairs)
+    assert {k for _, k in names} == set(wiki)
     draw = sketch(("asia", 20, 30, 100, 90, "Índia"), ("asia", 120, 30, 100, 90, "China"),
                   '<path class="apaga" d="M120 31.5V118.5"/><path class="tracejado" d="M120 30V120"/>')
     return fig(draw, "Índia e China: a fronteira disputada fica tracejada. Cada lado cobre o traço sólido com a sua cor.") + \
-        "<div>" + "".join(f'<span class="chip">{n}</span>' for n in names) + "</div>"
+        "<div>" + "".join(f'<a class="chip" href="{esc(wiki[k].get(LANG, wiki[k]["en"]))}" target="_blank" rel="noopener">{n}</a>'
+                          for n, k in names) + "</div>"
 
 
 def water():
@@ -424,7 +429,7 @@ def main():
         assert (head + foot).count(f"%{k}%") == 1, k
         head, foot = head.replace(f"%{k}%", v), foot.replace(f"%{k}%", v)
     t = head + "".join(body) + foot
-    assert not re.search(r"%[A-Z]\w+%|\[\[", t)
+    assert not re.search(r"%[A-Z][A-Z0-9_]{3,}%|\[\[", t)
     print("textos sem uso", [x for x in TRANS if x not in USED and x != "Metodologia do mapa topológico"])
     open("metodologia.html", "w", encoding="utf8").write(t)
     print("metodologia.html", round(len(t.encode()) / 1024), "KB")

@@ -5,9 +5,13 @@ line drawn dashed in those basemaps.  It mixes international borders with intern
 (Kashmir districts, South Ossetia, Northern Cyprus...).  Each row is matched here to the pair
 of countries whose shared border it disputes, or left out with the reason.
 
-    python scripts/20_disputas.py      ->  dados/processados/disputas_esri.csv
+    python scripts/20_disputas.py        ->  dados/processados/disputas_esri.csv
+    python scripts/20_disputas.py wiki   ->  dados/processados/disputas_wiki.json  (needs internet)
+
+The second step finds, for each disputed pair, a Wikipedia article about the dispute in every
+language of the page, so the list in the methodology can link to it without going online.
 """
-import csv, importlib, re, sys
+import csv, importlib, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 import fitz
 
@@ -58,6 +62,51 @@ PAIR = {
 }
 
 
+# English Wikipedia article about each dispute; the other languages come from its interlanguage links
+WIKI = {
+    "AR CL": "Southern Patagonian Ice Field", "BR UY": "Brazilian Island", "BT CN": "Bhutan–China border",
+    "CD CG": "Democratic Republic of the Congo–Republic of the Congo border", "CN IN": "Sino-Indian border dispute",
+    "CN PK": "Trans-Karakoram Tract", "CN RU": "China–Russia border", "CN TJ": "China–Tajikistan border",
+    "CY GB": "Akrotiri and Dhekelia", "EG SD": "Halaib Triangle", "EH MA": "Western Sahara conflict",
+    "ET SO": "Ethiopia–Somalia border", "FR SR": "France–Suriname border", "GY SR": "Tigri Area",
+    "GY VE": "Guayana Esequiba", "HR RS": "Croatia–Serbia border dispute", "HR SI": "Croatia–Slovenia border disputes",
+    "IL LB": "Shebaa Farms", "IL PS": "Green Line (Israel)", "IL SY": "Golan Heights", "IN NP": "Kalapani territory",
+    "IN PK": "Kashmir conflict", "JO PS": "West Bank", "KE SS": "Ilemi Triangle", "KP KR": "Korean Demilitarized Zone",
+    "MW TZ": "Malawi–Tanzania border", "RS XK": "Political status of Kosovo", "SD SS": "Abyei",
+}
+LANGS = ("pt", "es", "fr", "de", "zh", "ja")
+
+
+def ask(params):
+    """One Wikipedia API call; waits and tries again when asked to slow down."""
+    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2})
+    req = urllib.request.Request("https://en.wikipedia.org/w/api.php?" + q, headers={"User-Agent": "topological-world-map/1.0"})
+    for wait in (5, 15, 45, 0):
+        try:
+            return json.load(urllib.request.urlopen(req))["query"]
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not wait:
+                raise
+            time.sleep(wait)
+
+
+def wiki():
+    url = lambda lang, t: f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))
+    titles = "|".join(WIKI.values())
+    base = ask({"action": "query", "titles": titles, "redirects": 1})
+    assert not any(p.get("missing") for p in base["pages"]), [p["title"] for p in base["pages"] if p.get("missing")]
+    got = {t: {"en": url("en", t)} for t in WIKI.values()}
+    for lang in LANGS:                         # one call per language: each page gives its link in that language
+        time.sleep(2)
+        for p in ask({"action": "query", "titles": titles, "prop": "langlinks", "lllang": lang, "lllimit": 500})["pages"]:
+            for x in p.get("langlinks", []):
+                got[p["title"]][lang] = url(lang, x["title"])
+    out = {pair: got[t] for pair, t in WIKI.items()}
+    for pair, links in out.items():
+        print(pair, WIKI[pair], "|", " ".join(l for l in LANGS if l in links))
+    json.dump(out, open("dados/processados/disputas_wiki.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+
+
 def rows():
     doc = fitz.open(PDF)
     lines = [l.strip() for p in range(25, doc.page_count) for l in doc[p].get_text().splitlines()]
@@ -97,4 +146,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    wiki() if sys.argv[1:] == ["wiki"] else main()
