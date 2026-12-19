@@ -1647,13 +1647,13 @@
 "ja": "人工の運河。"
 },
 {
-"pt": "Suez e Panamá não cortam o Egito nem o Panamá em dois.",
-"en": "Suez and Panama do not cut Egypt or Panama in two.",
-"es": "Suez y Panamá no cortan en dos ni Egipto ni Panamá.",
-"fr": "Suez et Panama ne coupent en deux ni l’Égypte ni le Panama.",
-"de": "Suez- und Panamakanal teilen weder Ägypten noch Panama.",
-"zh": "苏伊士运河和巴拿马运河没有把埃及和巴拿马一分为二。",
-"ja": "スエズ運河とパナマ運河は、エジプトとパナマを二つに分けるものとはしていません。"
+"pt": "Suez e Panamá não cortam o Egito nem o Panamá em dois. Nas versões com mares, aparecem como linha pontilhada azul.",
+"en": "Suez and Panama do not cut Egypt or Panama in two. On the versions with seas they appear as a blue dotted line.",
+"es": "Suez y Panamá no cortan en dos ni Egipto ni Panamá. En las versiones con mares aparecen como una línea azul punteada.",
+"fr": "Suez et Panama ne coupent en deux ni l’Égypte ni le Panama. Dans les versions avec mers, ils apparaissent en pointillés bleus.",
+"de": "Suez- und Panamakanal teilen weder Ägypten noch Panama. In den Fassungen mit Meeren erscheinen sie als blaue gepunktete Linie.",
+"zh": "苏伊士运河和巴拿马运河没有把埃及和巴拿马一分为二。在含海洋的版本中，它们以蓝色点线表示。",
+"ja": "スエズ運河とパナマ運河は、エジプトとパナマを二つに分けるものとはしていません。海のある版では、青い点線で示しています。"
 },
 {
 "pt": "Bases alugadas e embaixadas.",
@@ -2214,13 +2214,13 @@
 "ja": "海も一つの部分だとしたら"
 },
 {
-"pt": "A versão com mares e oceanos é uma experiência. Nela, 24 mares e oceanos viram peças com nome. Além de quem faz fronteira com quem, ela mostra quem tem costa em qual mar: são 236 pares de país e mar e 35 encontros entre mares. A Rússia é quem toca mais mares: sete.",
-"en": "The version with seas and oceans is an experiment. In it, 24 seas and oceans become named pieces. Besides who borders whom, it shows who has a coast on which sea: there are 236 country–sea pairs and 35 meetings between seas. Russia touches the most: seven.",
-"es": "La versión con mares y océanos es un experimento. En ella, 24 mares y océanos se convierten en piezas con nombre. Además de quién limita con quién, muestra quién tiene costa en qué mar: son 236 pares de país y mar y 35 encuentros entre mares. Rusia es la que toca más mares: siete.",
-"fr": "La version avec mers et océans est une expérience. 24 mers et océans y deviennent des pièces nommées. En plus de qui est voisin de qui, elle montre qui a un littoral sur quelle mer : 236 paires pays-mer et 35 contacts entre mers. La Russie en touche le plus : sept.",
-"de": "Die Fassung mit Meeren und Ozeanen ist ein Experiment. Darin werden 24 Meere und Ozeane zu benannten Teilen. Sie zeigt nicht nur, wer an wen grenzt, sondern auch, wer an welchem Meer eine Küste hat: 236 Paare aus Land und Meer und 35 Berührungen zwischen Meeren. Russland berührt die meisten: sieben.",
-"zh": "含海洋的版本是一次尝试。其中24个海和洋成为有名称的图块。除了谁与谁接壤，它还显示谁在哪片海有海岸：共有236对国家与海域、35处海域相接。俄罗斯接触的海域最多，有七个。",
-"ja": "海と大洋入りの版は実験です。24の海と大洋を、名前のある部分にしました。どの国どうしが接しているかに加えて、どの国がどの海に面しているかも示します。国と海の組み合わせは236、海どうしの接触は35です。最も多くの海に面しているのはロシアで、七つです。"
+"pt": "As duas versões com mares e oceanos são uma experiência. Nelas, 24 mares e oceanos viram peças com nome. Além de quem faz fronteira com quem, elas mostram quem tem costa em qual mar: são 236 pares de país e mar e 35 encontros entre mares. A Rússia é quem toca mais mares: sete.",
+"en": "The two versions with seas and oceans are an experiment. In them, 24 seas and oceans become named pieces. Besides who borders whom, they show who has a coast on which sea: there are 236 country–sea pairs and 35 meetings between seas. Russia touches the most: seven.",
+"es": "Las dos versiones con mares y océanos son un experimento. En ellas, 24 mares y océanos se convierten en piezas con nombre. Además de quién limita con quién, muestran quién tiene costa en qué mar: son 236 pares de país y mar y 35 encuentros entre mares. Rusia es la que toca más mares: siete.",
+"fr": "Les deux versions avec mers et océans sont une expérience. 24 mers et océans y deviennent des pièces nommées. En plus de qui est voisin de qui, elles montrent qui a un littoral sur quelle mer : 236 paires pays-mer et 35 contacts entre mers. La Russie en touche le plus : sept.",
+"de": "Die beiden Fassungen mit Meeren und Ozeanen sind ein Experiment. Darin werden 24 Meere und Ozeane zu benannten Teilen. Sie zeigen nicht nur, wer an wen grenzt, sondern auch, wer an welchem Meer eine Küste hat: 236 Paare aus Land und Meer und 35 Berührungen zwischen Meeren. Russland berührt die meisten: sieben.",
+"zh": "两个含海洋的版本是一次尝试。其中24个海和洋成为有名称的图块。除了谁与谁接壤，它们还显示谁在哪片海有海岸：共有236对国家与海域、35处海域相接。俄罗斯接触的海域最多，有七个。",
+"ja": "海と大洋入りの2つの版は実験です。24の海と大洋を、名前のある部分にしました。どの国どうしが接しているかに加えて、どの国がどの海に面しているかも示します。国と海の組み合わせは236、海どうしの接触は35です。最も多くの海に面しているのはロシアで、七つです。"
 },
 {
 "pt": "Do Mediterrâneo ao mar Negro",
@@ -2545,5 +2545,50 @@
 "de": "Über die Tabelle von Esri hinaus stricheln wir die Grenze zwischen Russland und der Ukraine: Russland besetzt die Krim und einen Teil der Ostukraine und erklärt sie für annektiert. Auf unserer Karte bleiben diese Gebiete bei der Ukraine.",
 "zh": "除 Esri 的表格外，我们也把俄罗斯和乌克兰之间的边界画成虚线：俄罗斯占领并宣称吞并了克里米亚和乌克兰东部部分地区。在我们的地图上，这些地区仍属于乌克兰。",
 "ja": "Esri の表に加えて、ロシアとウクライナの国境も破線にしています。ロシアはクリミアとウクライナ東部の一部を占領し、併合したと主張しています。私たちの地図では、これらの地域はウクライナのままです。"
+},
+{
+"pt": "Alguns dados (seletor do mapa)",
+"en": "Some data (map selector)",
+"es": "Algunos datos (selector del mapa)",
+"fr": "Quelques données (sélecteur de la carte)",
+"de": "Einige Daten (Auswahl auf der Karte)",
+"zh": "一些数据（地图选择器）",
+"ja": "いくつかのデータ（地図の選択欄）"
+},
+{
+"pt": "IDH",
+"en": "HDI",
+"es": "IDH",
+"fr": "IDH",
+"de": "HDI",
+"zh": "人类发展指数",
+"ja": "人間開発指数"
+},
+{
+"pt": "casamento entre pessoas do mesmo sexo",
+"en": "same-sex marriage",
+"es": "matrimonio entre personas del mismo sexo",
+"fr": "mariage entre personnes de même sexe",
+"de": "gleichgeschlechtliche Ehe",
+"zh": "同性婚姻",
+"ja": "同性婚"
+},
+{
+"pt": "mão de direção",
+"en": "side of the road",
+"es": "sentido de circulación",
+"fr": "sens de circulation",
+"de": "Fahrtrichtung",
+"zh": "行车方向",
+"ja": "通行区分"
+},
+{
+"pt": "línguas oficiais",
+"en": "official languages",
+"es": "lenguas oficiales",
+"fr": "langues officielles",
+"de": "Amtssprachen",
+"zh": "官方语言",
+"ja": "公用語"
 }
 ]

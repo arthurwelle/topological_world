@@ -53,7 +53,19 @@ def world(proj="goode"):
             body.append(f'<path class="pais {k}" d="{d}"/>' + (f'<path class="hach" d="{d}"/>' if c in HACHURADOS else ""))
         if c in r["d"]:
             body.append(f'<circle class="pais {k}" cx="{r["d"][c][0]}" cy="{r["d"][c][1]}" r="4.2"/>')
-    return f'<svg class="mundo" viewBox="{r["vb"]}">' + "".join(body) + "</svg>"
+    vb = r["vb"]
+    if proj == "dymaxion":   # its net has wide empty triangles: frame the land only, so it is not drawn small
+        xs, ys = [], []
+        for d in [d for d in r["p"].values() if d] + r["n"]:
+            for sub in re.findall(r"M[^M]*", d):
+                n = [float(v) for v in re.findall(r"-?\d+\.?\d*", sub)]
+                x, y = n[0], n[1]; xs.append(x); ys.append(y)
+                for dx, dy in zip(n[2::2], n[3::2]):
+                    x += dx; y += dy; xs.append(x); ys.append(y)
+        xs += [v[0] for v in r["d"].values()]; ys += [v[1] for v in r["d"].values()]
+        m = 10
+        vb = f"{min(xs) - m:.0f} {min(ys) - m:.0f} {max(xs) - min(xs) + 2 * m:.0f} {max(ys) - min(ys) + 2 * m:.0f}"
+    return f'<svg class="mundo" viewBox="{vb}">' + "".join(body) + "</svg>"
 
 
 def methodology(lang):
@@ -67,12 +79,16 @@ def methodology(lang):
     art = art[art.index("</nav>") + 6:]                                       # the poster has its own title
     art = re.sub(r'<a class="erro".*?</a>', "", art)
     extra = """
-.pag{max-width:none;margin:0;padding:0;font:17px/1.45 var(--fonte);color:var(--texto);column-gap:64px;column-rule:1px solid var(--borda)}
-.pag h2{margin:0 0 8px;font-size:30px;break-after:avoid}.pag h2:not(:first-child){margin-top:40px}
-.pag h3{break-after:avoid}
-figure,.caso,.conta,.trio,.fora>*,.passos li,.arvore>div,tr,.par,svg,.pontos,.chip{break-inside:avoid}
-.casos{display:block}.casos>.caso{margin-bottom:28px}
-.rolagem{overflow:visible}a{text-decoration:none}
+.pag{max-width:none;margin:0;padding:0;font:17px/1.45 var(--fonte);color:var(--texto);column-gap:56px;column-rule:1px solid var(--borda)}
+.pag>p:first-of-type{font-size:1.1em}
+.pag h2{margin:34px 0 12px;padding-top:10px;border-top:3px solid var(--texto);font-size:1.8em;line-height:1.15;break-after:avoid}
+.pag h2:first-of-type{margin-top:0}
+.pag h3{margin:22px 0 8px;font-size:1.12em;break-after:avoid}
+figure,.caso,.conta,.trio,.fora>*,.passos li,.arvore>div,tr,.par,svg,.pontos,.chip,.tracejadas figure{break-inside:avoid}
+.casos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;margin:16px 0}.casos>.caso{margin:0}.caso h3{margin-top:0;font-size:17px}
+.trio{gap:14px;margin:16px 0}.fora{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px}
+.tracejadas figure{flex-basis:200px}
+.rolagem{overflow:visible;margin:16px 0}table{width:100%}a{text-decoration:none}
 """
     return f'<template shadowrootmode="open"><style>{css}{extra}</style>{defs}<div class="pag">{art}</div></template>'
 
@@ -112,15 +128,24 @@ CSS = """@page{size:841mm 1189mm;margin:0}
 JS = """<script>
 function encaixa(){
   const band=document.querySelector('.baixo'),m=document.getElementById('met'),inner=m.shadowRoot.querySelector('.pag');
-  const W=band.clientWidth,H=band.clientHeight-band.querySelector('h2').offsetHeight-60,COL=980,GAP=64;
-  let best=null;
-  for(let z=0.9;z>=0.3;z-=0.01){
-    const w=W/z,n=Math.max(1,Math.floor((w+GAP)/(COL+GAP)));
-    inner.style.width=w+'px';inner.style.columnCount=n;inner.style.height='auto';inner.style.columnFill='balance';
-    if(inner.scrollHeight*z<=H&&inner.scrollWidth<=w+2){best=[z,n];break}
+  // for each number of columns, the largest scale at which the text fits the band; the best of all wins
+  const W=band.clientWidth,H=band.clientHeight-band.querySelector('h2').offsetHeight-90;
+  const fits=(z,n)=>{inner.style.width=W/z+'px';inner.style.columnCount=n;inner.style.height='auto';inner.style.columnFill='balance';
+    return inner.scrollHeight*z<=H&&inner.scrollWidth<=W/z+2};
+  let best=[0.2,10];
+  for(let n=4;n<=10;n++){
+    // columns never narrower than 900px of page: the tables and chip lists need it
+    let lo=0.2,hi=Math.min(1.2,W/(n*956));
+    if(hi<=lo||!fits(lo,n))continue;
+    for(let i=0;i<14;i++){const m=(lo+hi)/2;fits(m,n)?lo=m:hi=m}
+    if(lo>best[0])best=[lo,n];
   }
-  const [z,n]=best||[0.3,8];
-  const w=W/z;inner.style.width=w+'px';inner.style.columnCount=n;
+  const [z,n]=best;
+  // when the column width, not the height, set the scale, the band has room left: grow the text until it is full
+  let lo=17,hi=30;
+  for(let i=0;i<10;i++){const f=(lo+hi)/2;inner.style.fontSize=f+'px';fits(z,n)?lo=f:hi=f}
+  inner.style.fontSize=lo+'px';fits(z,n);
+  const w=W/z;
   m.style.transform='scale('+z+')';m.style.width=w+'px';
   document.body.dataset.escala=z.toFixed(2);document.body.dataset.colunas=n;
 }

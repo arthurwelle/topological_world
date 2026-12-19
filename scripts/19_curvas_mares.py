@@ -309,6 +309,29 @@ def main(style):
         for j in [i] + ([pairs[i][0]] if i in pairs else []):
             new[j] = shapely.affinity.translate(new[j], dx, dy)
     poly.update(new)
+    # Sri Lanka: on the Bay of Bengal's edge but as far from the Arabian Sea as the ocean allows,
+    # so it is not read as touching it
+    lk, ind, ben, ara = (main_id[k] for k in ("LK", "o_ind", "m_ben", "m_ara"))
+    sea = unary_union([poly[ind], poly[lk]])
+    r0 = (poly[lk].bounds[2] - poly[lk].bounds[0]) / 2
+    best = None
+    for r in (r0, r0 * .85, r0 * .7, r0 * .55):   # Sri Lanka is a face here; smaller if it must be to fit
+        room = sea.buffer(-2).union(poly[ben].buffer(r + .5))   # a gap to every piece but the bay
+        x0, y0, x1, y1 = poly[ben].buffer(r + 1).bounds
+        for x in np.arange(x0, x1, .5):
+            for y in np.arange(y0, y1, .5):
+                c = Point(x, y)
+                if abs(c.distance(poly[ben]) - r) > .8 or not room.contains(c.buffer(r)):
+                    continue
+                d = c.distance(poly[ara]) - r
+                if d > 12 and (best is None or d > best[0]):
+                    best = (d, c, r)
+        if best:
+            break
+    print("Sri Lanka: distancia do Mar Arabico", round(poly[lk].distance(poly[ara]), 1), "->", best and (round(best[0], 1), round(best[2] / r0, 2)))
+    if best:
+        g = best[1].buffer(best[2], 32).difference(poly[ben])
+        poly[lk] = g; poly[ind] = sea.difference(g)
     # Pacific islands around the right side of the ring, north to south
     ring = Point(0, 0).buffer(R + RING, 256).difference(unary_union(list(poly.values())).buffer(.02).buffer(-.02))
     ring = max(getattr(ring, "geoms", [ring]), key=lambda q: q.area)
@@ -318,18 +341,23 @@ def main(style):
     order = M14.PACIFIC
     rr = R + RING / 2
     aus = poly[main_id["AU"]].centroid
+    # New Zealand level with Australia's southern end, every other island above it
     mid = math.atan2(aus.y, aus.x)
+    low = max((math.atan2(y, x) for x, y in poly[main_id["AU"]].exterior.coords),
+              key=lambda t: (t - mid + math.pi) % (2 * math.pi))
     w = [size * BIG_PACIFIC.get(c, 1) for c in order]
     gap = size * .3
-    at = -(sum(w) + gap * (len(w) - 1)) / 2  # arc length from the middle, along the ring
+    assert order[-1] == "NZ"
+    at = -(sum(w[:-1]) + gap * (len(w) - 1) + w[-1] / 2)  # arc length from New Zealand's centre, along the ring
     for c, wc in zip(order, w):
-        a = mid + (at + wc / 2) / rr
+        a = low + (at + wc / 2) / rr
         at += wc + gap
         q = Point(rr * math.cos(a), rr * math.sin(a)).buffer(wc / 2, 32)
         assert ring.contains(q.buffer(6)), c
         poly[main_id[c]] = q; ring = ring.difference(q)
     poly[OUT] = ring
     hans(poly, meta, main_id)
+    print("Sri Lanka toca", sorted(code[j] for j in poly if j != main_id["LK"] and poly[j].distance(poly[main_id["LK"]]) < .3))
     # lighter files: fewer points, with shared borders kept identical on both sides
     ids = [i for i in poly if i != OUT]
     poly = dict(zip(ids, shapely.coverage_simplify([poly[i] for i in ids], .3)))

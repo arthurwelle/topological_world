@@ -335,7 +335,7 @@ def left_out():
         item(sketch(("asia", 50, 20, 140, 110, "A"), '<rect class="f" x="60" y="30" width="46" height="34" fill="none" stroke-dasharray="5 4"/>'),
              "Estados de fato fora da ONU.", "Abecásia, Ossétia do Sul, Transnístria, Chipre do Norte e Somalilândia ficam dentro do país que os reivindica."),
         item(sketch(("asia", 40, 30, 160, 90, "A"), '<path class="seta" d="M150 30V120"/>'),
-             "Canais artificiais.", "Suez e Panamá não cortam o Egito nem o Panamá em dois."),
+             "Canais artificiais.", "Suez e Panamá não cortam o Egito nem o Panamá em dois. Nas versões com mares, aparecem como linha pontilhada azul."),
         item(sketch(("asia", 50, 20, 140, 110, "A"), '<circle class="alvo" cx="165" cy="105" r="9"/>'),
              "Bases alugadas e embaixadas.", "Guantánamo continua sendo Cuba. Dhekelia entra porque o Reino Unido tem a soberania, não um aluguel."),
         item(sketch(("asia", 20, 25, 100, 100, "A"), ("africa", 120, 25, 100, 100, "B"), ("africa", 88, 40, 14, 12, ""), ("africa", 92, 96, 12, 14, ""), ("asia", 138, 52, 12, 12, "")),
