@@ -114,6 +114,15 @@ CSS = """@page{size:841mm 1189mm;margin:0}
 .baixo>h2{font-size:52px;margin:0 0 26px}
 #met{display:block;transform-origin:0 0}
 [dir=rtl] #met{transform-origin:100% 0;margin-left:auto}
+.topo-p .poster{gap:56px}
+.topo-p .alto{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:72px;row-gap:0;align-items:start}
+.topo-p .lado{display:contents}
+.topo-p .lado h1{grid-column:1/3;grid-row:1;margin:0 0 40px;font-size:120px}
+.topo-p .lado .sub{grid-column:3;grid-row:1;align-self:end;margin:0 0 48px;font-size:36px}
+.topo-p .topo{grid-column:1/-1;grid-row:2;max-height:2050px;margin:0 0 56px}
+.topo-p .mundo{grid-column:1;grid-row:3}.topo-p .proj{grid-column:1;grid-row:4}
+.topo-p .leg{grid-column:2;grid-row:3;margin-bottom:28px}.topo-p .regras{grid-column:2;grid-row:4/6}
+.topo-p #cred{grid-column:3;grid-row:3}.topo-p .url{grid-column:3;grid-row:4;margin-top:0}
 :root:lang(ar) .nomes .agua,:root:lang(ar) .nomes .ilha,:root:lang(ar) .nomes .nomemar{font-style:normal}
 .pais{stroke:var(--linha);stroke-linejoin:round;stroke-width:1.3}.lago,.mar{stroke:var(--linha)}
 .mar{stroke:color-mix(in srgb,var(--texto) 45%,var(--mar))}.lago{fill:var(--lago);stroke-width:1.3}
@@ -196,7 +205,7 @@ SITE_CSS = """
 @media screen{
  html,body{background:#555}
  .barra{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 16px;background:#222;color:#eee;font:15px/1.4 Arial,Helvetica,sans-serif}
- .barra a{color:#eee}.barra button{font:inherit;font-weight:700;padding:6px 16px;border:0;border-radius:4px;background:#f2f2f2;color:#111;cursor:pointer}
+ .barra a{color:#eee}.barra select{font:inherit;padding:5px 8px;border-radius:4px}.barra button{font:inherit;font-weight:700;padding:6px 16px;border:0;border-radius:4px;background:#f2f2f2;color:#111;cursor:pointer}
  .barra .dica{opacity:.8;flex:1 1 320px}
  .folha{margin:16px auto;box-shadow:0 2px 16px #0008;width:fit-content}
 }
@@ -226,6 +235,11 @@ $('leg').innerHTML=t.leg;if(!SEAS.includes(forma))document.querySelectorAll('#le
 $('pdf').textContent=t.poster_pdf;$('dica').textContent=t.poster_dica;$('volta').textContent=t.voltar;
 $('volta').href='mapa_topologico.html#'+[forma,pal,'lang='+lang].join('/');
 $('pdf').onclick=()=>print();
+// two models: map and title side by side, or title on top with the map across the width
+const modelo=h.includes('modelo=topo')?'topo':'lado',sel=$('modelo');
+raiz.classList.toggle('topo-p',modelo==='topo');sel.value=modelo;
+for(const o of sel.options)o.textContent=t['pm_'+o.value];
+sel.onchange=()=>{location.hash=[...h.filter(x=>!x.startsWith('modelo=')),...(sel.value==='topo'?['modelo=topo']:[])].join('/');location.reload()};
 const sr=$('met').attachShadow({mode:'open'});
 sr.innerHTML=$('m-base').innerHTML+'<div class="pag">'+$('m-'+lang).innerHTML+'</div>';
 function cabe(){const f=document.querySelector('.folha');f.style.zoom=Math.min(1,(innerWidth-32)/document.querySelector('.poster').offsetWidth)}
@@ -270,7 +284,7 @@ def site():
         T[lang] = dict(html=HTML_LANG.get(lang, lang), rtl=lang in RTL, titulo=t["titulo"], sub=" ".join(re.split(r"(?<=[.。])\s*", t["intro"])[:2]),
                        proj={k: t["pj_" + k] + ": " + t["pn_" + k] for k in PROJS}, metodo=t["metodo"], regras=t["regras"], ilhas=t["ilhas"],
                        ilhas_mares=t["ilhas_mares"], cred_circulo=t["cred_circulo"], cred_proprio=t["cred_proprio"], leg=leg,
-                       poster_pdf=t["poster_pdf"], poster_dica=t["poster_dica"], voltar=t["voltar"], **{"f_" + k: t["f_" + k] for k in keys})
+                       poster_pdf=t["poster_pdf"], poster_dica=t["poster_dica"], pm_lado=t["pm_lado"], pm_topo=t["pm_topo"], voltar=t["voltar"], **{"f_" + k: t["f_" + k] for k in keys})
     pals = ":root{" + ";".join(f"--{v}:{PAL['modernista'][v]}" for v in P11.COLORS) + "}"
     pals += "".join(f".p-{n}{{" + ";".join(f"--{v}:{p[v]}" for v in P11.COLORS) + "}" for n, p in PAL.items())
     data = "<script>const T=%s,LAB=%s,PALS=%s,SEAS=%s;</script>" % tuple(
@@ -278,13 +292,13 @@ def site():
     out = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poster</title>
 <style>{pals}{CSS}{SITE_CSS}</style></head><body>
-<div class="barra"><a id="volta" href="mapa_topologico.html"></a><button id="pdf" type="button"></button><span class="dica" id="dica"></span></div>
+<div class="barra"><a id="volta" href="mapa_topologico.html"></a><select id="modelo"><option value="lado"></option><option value="topo"></option></select><button id="pdf" type="button"></button><span class="dica" id="dica"></span></div>
 <div class="folha"><div class="poster">
 <div class="alto" id="alto">
 <div class="lado"><h1 data-t="titulo"></h1><p class="sub" data-t="sub"></p>
 <div id="mundo"></div><div class="proj" data-t="proj"></div>
 <div class="leg" id="leg"></div>
-<p><span data-t="regras"></span> <span id="ilhas"></span></p><p id="cred"></p>
+<p class="regras"><span data-t="regras"></span> <span id="ilhas"></span></p><p id="cred"></p>
 <p class="url">arthurwelle.github.io/topological_world</p></div></div>
 <div class="baixo"><h2 data-t="metodo"></h2><div id="met"></div></div>
 </div></div>

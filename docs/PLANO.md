@@ -2393,3 +2393,7 @@ Here is how much of TeX's memory you used:
  98i,10n,128p,3594b,710s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on RELATORIO_JornadaPequenosNegocios_v3.pdf (82 pages).
+
+### Dois modelos de pôster
+
+Na barra do `poster.html`, um seletor troca o modelo (fica no endereço como `modelo=topo`): o de sempre (mapa à esquerda, título e textos na coluna da direita) ou título no topo, mapa topológico na largura toda (até 2050 px de altura), mapa comum, legenda e textos em três colunas logo abaixo, e a metodologia até o fim da folha.
