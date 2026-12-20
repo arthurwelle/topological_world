@@ -1,5 +1,5 @@
-"""A0 posters: the topological map large, with every name written out, the ordinary map,
-and the methodology in small print along the bottom.
+"""A1 posters (laid out at A0 size, printed at 1/√2): the topological map large, with every name written out, the ordinary map,
+and below, a short methodology at 9 pt.
 
 python scripts/16_poster.py [lang]   ->  poster/poster_<shape>_<lang>.html
 Then scripts/16_poster.mjs prints each one to PDF and Inkscape turns the PDF into SVG.
@@ -15,7 +15,7 @@ P11 = importlib.import_module("11_pagina_unica")
 G = P11.G
 
 LANG = sys.argv[1] if len(sys.argv) > 1 else "en"
-# shape, palette; all A0 portrait (841 x 1189 mm)
+# shape, palette; all A1 portrait (594 x 841 mm), drawn as A0 (841 x 1189 mm) and zoomed down for print
 OPTIONS = [("diagonais", "modernista"), ("circulo", "papel"), ("mares", "modernista"), ("circulo_mares", "modernista")]
 FORMS = {f[0]: f for f in P11.FORMS}
 PAL = json.load(open("scripts/paletas.json", encoding="utf8"))
@@ -68,6 +68,68 @@ def world(proj="goode"):
     return f'<svg class="mundo" viewBox="{vb}">' + "".join(body) + "</svg>"
 
 
+def block(art, i):
+    """Where the element that opens at i ends, counting nested tags of the same name."""
+    tag = re.match(r"<(\w+)", art[i:]).group(1)
+    depth = 0
+    for m in re.compile(rf"<(/?){tag}\b").finditer(art, i):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return art.index(">", m.end()) + 1
+
+
+def few_drawings(art, lang):
+    """On the poster only two cases keep their pair of drawings, French Guiana and Gaza, and they
+    move to the front of their list; every other case and figure keeps its text only."""
+    sep = art.index(f'<h2 id="separados-{lang}"')
+    pars = [m.start() for m in re.finditer(r'<div class="par">', art)]
+    keep = [p for p in pars if p > sep][3:5]
+    for p in reversed(pars):
+        if p not in keep:
+            art = art[:p] + art[block(art, p):]
+    # the two kept cases go first in their grid
+    sep = art.index(f'<h2 id="separados-{lang}"')
+    grid = art.index('<div class="casos">', sep) + len('<div class="casos">')
+    cases = []
+    i = grid
+    while art.startswith('<div class="caso">', i):
+        j = block(art, i)
+        cases.append(art[i:j])
+        i = j
+    cases = [c for c in cases if 'class="par"' in c] + [c for c in cases if 'class="par"' not in c]
+    art = art[:grid] + "".join(cases) + art[i:]
+    # the remaining figures keep only their caption, and the grids of little diagrams only their text
+    d = art.index(f'<h2 id="dentro-{lang}"')
+    fig = r'<figure>\s*<svg.*?</svg>\s*<figcaption>(.*?)</figcaption>\s*</figure>'
+    art = art[:d] + re.sub(fig, r"<p>\1</p>", art[d:], flags=re.S)
+    for m in reversed(list(re.finditer(r'<div class="fora">', art))):
+        j = block(art, m.start())
+        art = art[:m.start()] + re.sub(r"<svg.*?</svg>", "", art[m.start():j], flags=re.S).replace('class="fora"', 'class="fora sem"') + art[j:]
+    # a table does not fit a narrow column: each row becomes a paragraph, its cells named by the headings
+    colon, stop = ("：", "。") if lang in ("zh", "ja") else (": ", ". ")
+    def rows(m):
+        heads = re.findall(r'<th scope="col">(.*?)</th>', m.group())
+        out = ""
+        for tr in re.findall(r"<tr><th scope=\"row\">.*?</tr>", m.group(), re.S):
+            name = re.match(r'<tr><th scope="row">(.*?)</th>', tr).group(1)
+            cells = re.findall(r"<td>(.*?)</td>", tr, re.S)
+            parts = [h + colon + c.rstrip(".。") for h, c in zip(heads[1:], cells)]
+            out += f'<p class="linha"><b>{name}</b>{colon}' + stop.join(parts) + "</p>"
+        return out
+    return re.sub(r'<div class="rolagem"><table.*?</table></div>', rows, art, flags=re.S)
+
+
+def short(art, lang):
+    """The poster keeps the methodology short enough to read on A1: the end of the water section
+    (doubly landlocked countries, the seas as pieces) and the sections from the checks to the limits
+    stay only on the page."""
+    i = art.index(f'<h2 id="agua-{lang}"')
+    i = art.index("\n<h3>", i)
+    art = art[:i] + art[art.index(f'<h2 id="encostar-{lang}"'):]
+    art = art[:art.index(f'<h2 id="conferencia-{lang}"')] + art[art.index(f'<h2 id="fontes-{lang}"'):]
+    return few_drawings(art, lang)
+
+
 def methodology(lang):
     """The methodology article of one language, with its own styles and shared drawings."""
     src = open("metodologia.html", encoding="utf8").read()
@@ -77,7 +139,7 @@ def methodology(lang):
     defs = re.search(r'<svg aria-hidden="true" style="position:absolute;width:0;height:0">.*?</svg>', src, re.S).group()
     art = re.search(rf'<article lang="[^"]+"[^>]* data-l="{lang}"[^>]*>(.*?)</article>', src, re.S).group(1)
     art = art[art.index("</nav>") + 6:]                                       # the poster has its own title
-    art = re.sub(r'<a class="erro".*?</a>', "", art)
+    art = short(re.sub(r'<a class="erro".*?</a>', "", art), lang)
     extra = """
 .pag{max-width:none;margin:0;padding:0;font:17px/1.45 var(--fonte);color:var(--texto);column-gap:56px;column-rule:1px solid var(--borda)}
 .pag>p:first-of-type{font-size:1.1em}
@@ -89,40 +151,39 @@ figure,.caso,.conta,.trio,.fora>*,.passos li,.arvore>div,tr,.par,svg,.pontos,.ch
 .trio{gap:14px;margin:16px 0}.fora{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px}
 .tracejadas figure{flex-basis:200px}
 .rolagem{overflow:visible;margin:16px 0}table{width:100%}a{text-decoration:none}
+.pag{line-height:1.38;column-gap:44px}.pag h2{margin:26px 0 8px;padding-top:6px;font-size:1.5em}.pag h3{margin:14px 0 4px}
+.casos{grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0}
+.caso:not(:has(.par))>h3{display:inline;margin:0}.caso:not(:has(.par))>h3::after{content:" — "}.caso:not(:has(.par))>p{display:inline}.caso:not(:has(.par))>div{margin-top:4px}
+.fora.sem{display:block}.fora.sem>div{border:0;padding:0;margin:0 0 6px}.fora.sem p{margin:0}
+.linha{margin:0 0 8px}.chip{font-size:.9em}
+.caso p,.fora p,.arvore p,.trio p,.trio figcaption,figcaption,.caso h3,.arvore small{font-size:1em}
 """
     return f'<template shadowrootmode="open"><style>{css}{extra}</style>{defs}<div class="pag">{art}</div></template>'
 
 
-CSS = """@page{size:841mm 1189mm;margin:0}
+CSS = """@page{size:594mm 841mm;margin:0}
+@media print{.poster{zoom:.70627}}
 *{box-sizing:border-box}html,body{margin:0;background:var(--mar)}
 :root{--fonte:Arial,Helvetica,"Liberation Sans","Microsoft YaHei","Noto Sans SC",sans-serif;--borda:color-mix(in srgb,var(--texto) 45%,var(--mar))}
 :root:lang(ja){--fonte:Arial,Helvetica,"Yu Gothic","Noto Sans JP",sans-serif}
 :root:lang(ar){--fonte:"Segoe UI",Tahoma,Arial,"Noto Sans Arabic",sans-serif}
-.poster{width:841mm;height:1189mm;overflow:hidden;padding:96px 104px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:72px;background:var(--mar);color:var(--texto);font-family:var(--fonte)}
-.alto{display:grid;grid-template-columns:2250px minmax(0,1fr);gap:96px;align-items:start}
-.topo{display:block;width:100%;height:auto}
-.lado h1{font-size:104px;line-height:1.02;margin:0 0 36px;letter-spacing:-1px}
-.lado .sub{font-size:42px;line-height:1.3;margin:0 0 56px}
+.poster{width:841mm;height:1189mm;overflow:hidden;padding:96px 104px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:64px;background:var(--mar);color:var(--texto);font-family:var(--fonte)}
+.alto{position:relative;min-height:0}
+.topo{display:block;position:absolute}
+.canto{position:absolute;top:0;left:0}.canto>.g{margin:0 0 44px}.canto>.g:last-child,.g>:last-child{margin-bottom:0}
+.alto h1{font-size:104px;line-height:1.02;margin:0 0 36px;letter-spacing:-1px}
+.alto .sub{font-size:40px;line-height:1.3;margin:0}
 .mundo{display:block;width:100%;height:auto}
-.proj{font-size:21px;margin:10px 0 30px;opacity:.85}
-.leg{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:27px;margin:0 0 48px}
+.proj{font-size:21px;margin:10px 0 0;opacity:.85}
+.leg{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:27px;margin:0}
 .leg i{display:inline-block;width:24px;height:24px;margin-right:10px;vertical-align:-3px;border:1px solid var(--linha)}
 .leg .tr{width:60px;height:12px;margin-right:10px;overflow:visible;vertical-align:2px}.leg .disputa{stroke:var(--texto);stroke-width:3;stroke-dasharray:9 6}.leg .ponte,.leg .canal{stroke-width:4;stroke-dasharray:.1 8}
-.lado p{font-size:26px;line-height:1.4;margin:0 0 22px}
-.lado .url{font-size:32px;font-weight:700;margin-top:40px}
+.alto p{font-size:26px;line-height:1.4;margin:0 0 22px}
+.alto .url{font-size:32px;font-weight:700;margin-top:30px}
 .baixo{position:relative;min-height:0;min-width:0;overflow:hidden;border-top:3px solid var(--texto);padding-top:36px}
 .baixo>h2{font-size:52px;margin:0 0 26px}
 #met{display:block;transform-origin:0 0}
 [dir=rtl] #met{transform-origin:100% 0;margin-left:auto}
-.topo-p .poster{gap:56px}
-.topo-p .alto{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:72px;row-gap:0;align-items:start}
-.topo-p .lado{display:contents}
-.topo-p .lado h1{grid-column:1/3;grid-row:1;margin:0 0 40px;font-size:120px}
-.topo-p .lado .sub{grid-column:3;grid-row:1;align-self:end;margin:0 0 48px;font-size:36px}
-.topo-p .topo{grid-column:1/-1;grid-row:2;max-height:2050px;margin:0 0 56px}
-.topo-p .mundo{grid-column:1;grid-row:3}.topo-p .proj{grid-column:1;grid-row:4}
-.topo-p .leg{grid-column:2;grid-row:3;margin-bottom:28px}.topo-p .regras{grid-column:2;grid-row:4/6}
-.topo-p #cred{grid-column:3;grid-row:3}.topo-p .url{grid-column:3;grid-row:4;margin-top:0}
 :root:lang(ar) .nomes .agua,:root:lang(ar) .nomes .ilha,:root:lang(ar) .nomes .nomemar{font-style:normal}
 .pais{stroke:var(--linha);stroke-linejoin:round;stroke-width:1.3}.lago,.mar{stroke:var(--linha)}
 .mar{stroke:color-mix(in srgb,var(--texto) 45%,var(--mar))}.lago{fill:var(--lago);stroke-width:1.3}
@@ -136,31 +197,83 @@ CSS = """@page{size:841mm 1189mm;margin:0}
 .esfera{fill:color-mix(in srgb,var(--texto) 6%,var(--mar));stroke:var(--linha);stroke-width:.6}
 """
 
-# fit the methodology into the band: the largest scale at which its columns fit
-JS = """<script>
-function encaixa(){
+CANTOS = "".join(f'<div class="canto" id="c-{k}"></div>' for k in ("tl", "tr", "bl", "br"))
+
+# the methodology first, at a fixed reading size; then the map as large as the rest of the sheet allows
+JS = r"""<script>
+// 17px at A0 is 12px on the A1 sheet: 9 pt. The band takes the height that text needs in five columns.
+function metodo(){
   const band=document.querySelector('.baixo'),m=document.getElementById('met'),inner=m.shadowRoot.querySelector('.pag');
-  // for each number of columns, the largest scale at which the text fits the band; the best of all wins
-  const W=band.clientWidth,H=band.clientHeight-band.querySelector('h2').offsetHeight-90;
-  const fits=(z,n)=>{inner.style.width=W/z+'px';inner.style.columnCount=n;inner.style.height='auto';inner.style.columnFill='balance';
-    return inner.scrollHeight*z<=H&&inner.scrollWidth<=W/z+2};
-  let best=[0.2,10];
-  for(let n=4;n<=10;n++){
-    // columns never narrower than 900px of page: the tables and chip lists need it
-    let lo=0.2,hi=Math.min(1.2,W/(n*956));
-    if(hi<=lo||!fits(lo,n))continue;
-    for(let i=0;i<14;i++){const m=(lo+hi)/2;fits(m,n)?lo=m:hi=m}
-    if(lo>best[0])best=[lo,n];
-  }
-  const [z,n]=best;
-  // when the column width, not the height, set the scale, the band has room left: grow the text until it is full
-  let lo=17,hi=30;
-  for(let i=0;i<10;i++){const f=(lo+hi)/2;inner.style.fontSize=f+'px';fits(z,n)?lo=f:hi=f}
-  inner.style.fontSize=lo+'px';fits(z,n);
-  const w=W/z;
-  m.style.transform='scale('+z+')';m.style.width=w+'px';
-  document.body.dataset.escala=z.toFixed(2);document.body.dataset.colunas=n;
+  const W=band.clientWidth;
+  m.style.transform='none';m.style.width=W+'px';
+  Object.assign(inner.style,{width:W+'px',fontSize:'17px',columnFill:'balance'});
+  const need=n=>{inner.style.columnCount=n;let lo=300,hi=6000;
+    for(let i=0;i<16;i++){const h=(lo+hi)/2;inner.style.height=h+'px';inner.scrollWidth<=W+2?hi=h:lo=h}return Math.ceil(hi)};
+  const n=5,h=need(n);inner.style.columnCount=n;inner.style.height=h+'px';
+  const h2=band.querySelector('h2'),cs=getComputedStyle(band);
+  band.style.height=(parseFloat(cs.paddingTop)+parseFloat(cs.borderTopWidth)+h2.offsetHeight+parseFloat(getComputedStyle(h2).marginBottom)+h+12)+'px';
+  document.body.dataset.escala='1.00';document.body.dataset.colunas=n;
 }
+// the map as large as it can be, with boxes of text in the corners of the space above the
+// methodology; a box may reach into the map's square as long as it does not touch the drawing
+function arruma(){
+  const alto=document.querySelector('.alto'),svg=alto.querySelector('.topo'),rtl=getComputedStyle(alto).direction==='rtl';
+  const topoM=document.documentElement.classList.contains('topo-p');
+  const W=alto.clientWidth,H=alto.clientHeight,gap=56,m=30;
+  const C={tl:document.getElementById('c-tl'),tr:document.getElementById('c-tr'),bl:document.getElementById('c-bl'),br:document.getElementById('c-br')};
+  const G=Object.fromEntries(['tit','leg','mun','txt','cre'].map(k=>[k,document.getElementById('g-'+k)])),g=k=>G[k];
+  // ways to share the boxes among the corners; the one that leaves the largest map wins
+  const ways=topoM?[{tl:['tit'],tr:['leg'],bl:['mun'],br:['txt','cre']},{tl:['tit'],tr:['leg','txt'],bl:['mun'],br:['cre']},
+                    {tl:['tit'],tr:['leg'],bl:['mun','cre'],br:['txt']},{tl:['tit','leg'],tr:['txt'],bl:['mun'],br:['cre']}]
+    :[{tr:['tit','leg'],br:['mun','txt','cre']},{tr:['tit','leg'],bl:['mun'],br:['txt','cre']},
+      {tr:['tit','leg','txt'],br:['mun','cre']},{tr:['tit'],bl:['mun'],br:['leg','txt','cre']}];
+  let put;
+  const share=w=>{put=Object.fromEntries(Object.keys(C).map(k=>[k,w[k]||[]]));
+    for(const k in C){C[k].replaceChildren(...put[k].map(g));C[k].style.display=put[k].length?'':'none'}};
+  const vb=svg.viewBox.baseVal,asp=vb.width/vb.height,round=!svg.classList.contains('retas');
+  // how far the drawing reaches from the centre, in viewBox units
+  const cx=vb.x+vb.width/2,cy=vb.y+vb.height/2;let rc=0;
+  if(round)for(const e of svg.querySelectorAll('path,text,circle,polygon,polyline,line')){
+    if(e.closest('defs,pattern,clipPath,mask'))continue;
+    let b;try{b=e.getBBox()}catch(_){continue}
+    if(!b.width&&!b.height)continue;
+    rc=Math.max(rc,Math.hypot(Math.max(Math.abs(b.x-cx),Math.abs(b.x+b.width-cx)),Math.max(Math.abs(b.y-cy),Math.abs(b.y+b.height-cy))));
+  }
+  rc=Math.min(rc||vb.width/2,Math.hypot(vb.width,vb.height)/2);
+  const wmax=topoM?(W-gap)/2:W*.55;
+  const plan=D=>{
+    const mw=D*asp;if(mw>W)return null;
+    const x0=topoM?(W-mw)/2:0,y0=(H-D)/2,s=D/vb.height;
+    const ox=x0+(cx-vb.x)*s,oy=y0+(cy-vb.y)*s,r=rc*s+m;
+    const hit=(x,y,w,h)=>round?Math.hypot(Math.max(x-ox,0,ox-x-w),Math.max(y-oy,0,oy-y-h))<r
+      :!(x+w+m<=x0||x>=x0+mw+m||y+h+m<=y0||y>=y0+D+m);
+    const out={};
+    for(const k in C){if(!put[k].length)continue;const el=C[k];let ok=null;
+      // the ordinary map is not drawn narrower than 520px; text boxes not narrower than 360px
+      const wmin=put[k].includes('mun')?520:360;
+      for(let w=wmax;w>=wmin;w-=24){el.style.width=w+'px';const h=el.offsetHeight;
+        const x=k[1]==='l'?0:W-w,y=k[0]==='t'?0:H-h;
+        if(h<=H&&el.scrollWidth<=w+1&&!hit(x,y,w,h)){ok=[x,y,w,h];break}}
+      if(!ok)return null;out[k]=ok}
+    const v=Object.values(out);
+    for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const a=v[i],b=v[j];
+      if(a[0]<b[0]+b[2]+gap&&b[0]<a[0]+a[2]+gap&&a[1]<b[1]+b[3]+gap&&b[1]<a[1]+a[3]+gap)return null}
+    return {D,mw,x0,y0,out};
+  };
+  let best=null,bw=null;
+  for(const w of ways){share(w);
+    let lo=H*.3,hi=Math.min(H,W/asp),b=plan(lo);
+    if(best&&!plan(best.D+1))continue;
+    for(let i=0;i<13;i++){const D=(lo+hi)/2,p=plan(D);p?(lo=D,b=p):hi=D}
+    if(b&&(!best||b.D>best.D)){best=b;bw=w}}
+  if(!best)return;
+  share(bw);best=plan(best.D);
+  const fl=(x,w)=>rtl?W-x-w:x;
+  Object.assign(svg.style,{left:fl(best.x0,best.mw)+'px',top:best.y0+'px',width:best.mw+'px',height:best.D+'px'});
+  for(const k in best.out){const [x,y,w]=best.out[k];Object.assign(C[k].style,{left:fl(x,w)+'px',top:y+'px',width:w+'px'})}
+  document.body.dataset.mapa=Math.round(best.D);
+}
+function encaixa(){metodo();arruma()}
 document.fonts.ready.then(encaixa);
 </script>"""
 
@@ -185,12 +298,12 @@ def page(key, pal, lang):
 <html lang="{HTML_LANG.get(lang, lang)}"><head><meta charset="utf-8"><title>{html.escape(t["titulo"])} — {html.escape(t["f_" + key])}</title>
 <style>{root}{CSS}</style></head><body>
 <div class="poster">
-<div class="alto">{topo(key, lang)}
-<div class="lado"><h1>{html.escape(t["titulo"])}</h1><p class="sub">{html.escape(sub)}</p>
-{world()}<div class="proj">{html.escape(t["pj_goode"] + ": " + t["pn_goode"])}</div>
-<div class="leg">{leg}</div>
-<p>{html.escape(t["regras"])} {html.escape(ilhas)}</p><p>{html.escape(cred)}</p>
-<p class="url">arthurwelle.github.io/topological_world</p></div></div>
+<div class="alto">{topo(key, lang)}{CANTOS}
+<div class="g" id="g-tit"><h1>{html.escape(t["titulo"])}</h1><p class="sub">{html.escape(sub)}</p></div>
+<div class="g" id="g-mun">{world()}<div class="proj">{html.escape(t["pj_goode"] + ": " + t["pn_goode"])}</div></div>
+<div class="g" id="g-leg"><div class="leg">{leg}</div></div>
+<div class="g" id="g-txt"><p class="regras">{html.escape(t["regras"])} {html.escape(ilhas)}</p></div>
+<div class="g" id="g-cre"><p id="cred">{html.escape(cred)}</p><p class="url">arthurwelle.github.io/<wbr>topological_world</p></div></div>
 <div class="baixo"><h2>{html.escape(t["metodo"])}</h2><div id="met">{methodology(lang)}</div></div>
 </div>{JS}</body></html>"""
 
@@ -273,7 +386,7 @@ def site():
     src = open("metodologia.html", encoding="utf8").read()
     for lang in IDIOMAS:
         art = re.search(rf'<article lang="[^"]+"[^>]* data-l="{lang}"[^>]*>(.*?)</article>', src, re.S).group(1)
-        art = re.sub(r'<a class="erro".*?</a>', "", art[art.index("</nav>") + 6:])
+        art = short(re.sub(r'<a class="erro".*?</a>', "", art[art.index("</nav>") + 6:]), lang)
         arts += f'<template id="m-{lang}">{art}</template>'
     T = {}
     for lang in IDIOMAS:
@@ -294,12 +407,12 @@ def site():
 <style>{pals}{CSS}{SITE_CSS}</style></head><body>
 <div class="barra"><a id="volta" href="mapa_topologico.html"></a><select id="modelo"><option value="lado"></option><option value="topo"></option></select><button id="pdf" type="button"></button><span class="dica" id="dica"></span></div>
 <div class="folha"><div class="poster">
-<div class="alto" id="alto">
-<div class="lado"><h1 data-t="titulo"></h1><p class="sub" data-t="sub"></p>
-<div id="mundo"></div><div class="proj" data-t="proj"></div>
-<div class="leg" id="leg"></div>
-<p class="regras"><span data-t="regras"></span> <span id="ilhas"></span></p><p id="cred"></p>
-<p class="url">arthurwelle.github.io/topological_world</p></div></div>
+<div class="alto" id="alto">{CANTOS}
+<div class="g" id="g-tit"><h1 data-t="titulo"></h1><p class="sub" data-t="sub"></p></div>
+<div class="g" id="g-mun"><div id="mundo"></div><div class="proj" data-t="proj"></div></div>
+<div class="g" id="g-leg"><div class="leg" id="leg"></div></div>
+<div class="g" id="g-txt"><p class="regras"><span data-t="regras"></span> <span id="ilhas"></span></p></div>
+<div class="g" id="g-cre"><p id="cred"></p><p class="url">arthurwelle.github.io/<wbr>topological_world</p></div></div>
 <div class="baixo"><h2 data-t="metodo"></h2><div id="met"></div></div>
 </div></div>
 {tops}{worlds}<template id="m-base">{base}</template>{arts}

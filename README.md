@@ -6,7 +6,7 @@ Um mapa em que só importa quem faz fronteira com quem. Tamanho, forma e distân
 
 ## Como ver
 
-**No site: https://arthurwelle.github.io/topological_world/** ([metodologia](https://arthurwelle.github.io/topological_world/metodologia.html), [pôster A0](https://arthurwelle.github.io/topological_world/poster.html))
+**No site: https://arthurwelle.github.io/topological_world/** ([metodologia](https://arthurwelle.github.io/topological_world/metodologia.html), [pôster A1](https://arthurwelle.github.io/topological_world/poster.html))
 
 Ou baixe o repositório e abra no navegador:
 

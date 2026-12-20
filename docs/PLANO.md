@@ -208,7 +208,7 @@ A saída da Bolívia para o mar não está na tabela da Esri (é reivindicação
 Na barra lateral, antes de Metodologia, o seletor "Alguns dados" pinta os países por um dado, nos dois mapas, com legenda e fonte. `scripts/21_dados_tema.py` grava `dados/processados/dados_tema.json` (classes, cores e textos nas 8 línguas). Temas: IDH (PNUD via Our World in Data, faixas do PNUD com a mais alta dividida em 0,900, senão Peru e Noruega ficariam iguais), casamento entre pessoas do mesmo sexo (OWID), mão de direção (lista da Wikipédia "Left- and right-hand traffic") e língua oficial (mledoze; com mais de uma, vale a primeira de inglês, espanhol, árabe, francês, português, russo). CSVs do OWID em `dados/brutos/dados_tema/`. O tema vai no endereço (`dado=idh`). Guardados em `legacy/dados_tema/temas_guardados.py`: direitos LGBT+ (índice de Velasco; saiu por ficar parecido demais com o de casamento) e a ideia do século da independência (classes demais para a paleta). O pôster ainda usa as cores dos continentes.
 
 ## 4g. Pôsteres
-Quatro pôsteres A0 em retrato (84,1 x 118,9 cm), em `poster/`: quadrado com diagonais (Modernista), círculo (Papel), com mares (Modernista) e círculo com mares (Modernista). O mapa topológico ocupa a maior parte, com todos os nomes por extenso: os pedaços separados só viram código abaixo de 3 unidades, não de 9. Ao lado, título, mapa comum (Goode), legenda, regras e créditos. Embaixo, a metodologia inteira com seus esquemas, em colunas e letra pequena (cerca de 6 pt), para ler de perto; a escala é a maior que faz caber.
+Pôsteres A1 em retrato (59,4 x 84,1 cm). A página é montada no tamanho A0 e reduzida a 1/√2 na impressão (`@media print{.poster{zoom:.70627}}`), então 17 px na tela viram 9 pt no papel. Embaixo, a metodologia em 5 colunas com o texto fixo em 9 pt: a faixa tem a altura que esse texto pede. Para caber, o pôster leva uma versão curta: saem "A dois países do mar", "E se o mar também fosse peça?", "Como conferimos", "Como os desenhos nascem", "Outros mapas, outras escolhas" e "Limites" (ficam só no HTML); só Guiana Francesa e Gaza mantêm o par de mapinhas, os outros casos e esquemas ficam só no texto, e a tabela das disputas vira parágrafos (`short` e `few_drawings` em `16_poster.py`). Em cima, o mapa topológico o maior possível, com todos os nomes por extenso (os pedaços separados só viram código abaixo de 3 unidades).
 
 ```
 python scripts/16_poster.py en
@@ -216,7 +216,7 @@ node scripts/16_poster.mjs poster/poster_diagonais_en.html poster/poster_circulo
 inkscape poster/poster_<forma>_en.pdf --export-type=svg --export-filename=poster/poster_<forma>_en.svg
 ```
 
-No site, o botão "Baixar pôster (A0)" abre `poster.html` com a forma, a paleta e a língua do mapa; a página monta o pôster no navegador e o botão "Salvar PDF" abre a janela de impressão no tamanho A0 (`python scripts/16_poster.py site`).
+No site, o botão "Baixar pôster (A1)" abre `poster.html` com a forma, a paleta e a língua do mapa; a página monta o pôster no navegador e o botão "Salvar PDF" abre a janela de impressão no tamanho A1 (`python scripts/16_poster.py site`).
 
 O PDF é vetorial e vai direto para a gráfica. O SVG vem do PDF pelo Inkscape (importador poppler, o padrão) e mantém o texto como texto; só a amostra hachurada da legenda vira imagem.
 
@@ -2396,4 +2396,4 @@ Output written on RELATORIO_JornadaPequenosNegocios_v3.pdf (82 pages).
 
 ### Dois modelos de pôster
 
-Na barra do `poster.html`, um seletor troca o modelo (fica no endereço como `modelo=topo`): o de sempre (mapa à esquerda, título e textos na coluna da direita) ou título no topo, mapa topológico na largura toda (até 2050 px de altura), mapa comum, legenda e textos em três colunas logo abaixo, e a metodologia até o fim da folha.
+Na barra do `poster.html`, um seletor troca o modelo (fica no endereço como `modelo=topo`). Nos dois, o título, a legenda, o mapa comum, as regras e os créditos são caixas nos cantos do espaço acima da metodologia, e um script (`arruma`) procura o maior mapa em que nenhuma caixa encosta no desenho: no círculo as caixas entram nos cantos vazios do quadrado em volta dele. Testa algumas maneiras de dividir as caixas entre os cantos e fica com a que deixa o mapa maior. Modelo "lado a lado": mapa encostado num lado, caixas no outro (espelhado em árabe). Modelo "título no topo": mapa no centro, título no canto de cima.

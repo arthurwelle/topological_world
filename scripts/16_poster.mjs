@@ -22,7 +22,7 @@ for(const f of process.argv.slice(2)){
   const info=await ev(`'escala '+document.body.dataset.escala+', colunas '+document.body.dataset.colunas+', metodologia '+Math.round(document.getElementById('met').getBoundingClientRect().height)+' de '+document.querySelector('.baixo').clientHeight+' px'`);
   const shot=(await c('Page.captureScreenshot',{format:'png'})).data;
   fs.writeFileSync(f.replace(/\.html$/,'_previa.png'),Buffer.from(shot,'base64'));
-  const pdf=await c('Page.printToPDF',{paperWidth:841/25.4,paperHeight:1189/25.4,marginTop:0,marginBottom:0,marginLeft:0,marginRight:0,printBackground:true,preferCSSPageSize:true});
+  const pdf=await c('Page.printToPDF',{paperWidth:594/25.4,paperHeight:841/25.4,marginTop:0,marginBottom:0,marginLeft:0,marginRight:0,printBackground:true,preferCSSPageSize:true});
   fs.writeFileSync(f.replace(/\.html$/,'.pdf'),Buffer.from(pdf.data,'base64'));
   console.log(path.basename(f),'|',info);
 }
