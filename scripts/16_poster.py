@@ -215,59 +215,74 @@ function metodo(){
   document.body.dataset.escala='1.00';document.body.dataset.colunas=n;
 }
 // the map as large as it can be, with boxes of text in the corners of the space above the
-// methodology; a box may reach into the map's square as long as it does not touch the drawing
+// methodology; a box may reach into the map's square as long as it does not touch the drawing.
+// Every way of sharing the boxes among the corners and every place for the map is tried.
 function arruma(){
   const alto=document.querySelector('.alto'),svg=alto.querySelector('.topo'),rtl=getComputedStyle(alto).direction==='rtl';
   const topoM=document.documentElement.classList.contains('topo-p');
   const W=alto.clientWidth,H=alto.clientHeight,gap=56,m=30;
   const C={tl:document.getElementById('c-tl'),tr:document.getElementById('c-tr'),bl:document.getElementById('c-bl'),br:document.getElementById('c-br')};
-  const G=Object.fromEntries(['tit','leg','mun','txt','cre'].map(k=>[k,document.getElementById('g-'+k)])),g=k=>G[k];
-  // ways to share the boxes among the corners; the one that leaves the largest map wins
-  const ways=topoM?[{tl:['tit'],tr:['leg'],bl:['mun'],br:['txt','cre']},{tl:['tit'],tr:['leg','txt'],bl:['mun'],br:['cre']},
-                    {tl:['tit'],tr:['leg'],bl:['mun','cre'],br:['txt']},{tl:['tit','leg'],tr:['txt'],bl:['mun'],br:['cre']}]
-    :[{tr:['tit','leg'],br:['mun','txt','cre']},{tr:['tit','leg'],bl:['mun'],br:['txt','cre']},
-      {tr:['tit','leg','txt'],br:['mun','cre']},{tr:['tit'],bl:['mun'],br:['leg','txt','cre']}];
-  let put;
-  const share=w=>{put=Object.fromEntries(Object.keys(C).map(k=>[k,w[k]||[]]));
-    for(const k in C){C[k].replaceChildren(...put[k].map(g));C[k].style.display=put[k].length?'':'none'}};
-  const vb=svg.viewBox.baseVal,asp=vb.width/vb.height,round=!svg.classList.contains('retas');
-  // how far the drawing reaches from the centre, in viewBox units
-  const cx=vb.x+vb.width/2,cy=vb.y+vb.height/2;let rc=0;
-  if(round)for(const e of svg.querySelectorAll('path,text,circle,polygon,polyline,line')){
+  const K=['tit','leg','mun','txt','cre'],G=Object.fromEntries(K.map(k=>[k,document.getElementById('g-'+k)]));
+  const vb=svg.viewBox.baseVal,asp=vb.width/vb.height;
+  // the drawing's outline, row by row: for each of N rows of the viewBox, the leftmost and rightmost
+  // point drawn there. Paths are sampled along their length, so a ring counts by its edge, not its box.
+  const N=160,rh=vb.height/N,lo=new Float64Array(N).fill(Infinity),hi=new Float64Array(N).fill(-Infinity);
+  const mark=(x,y0,y1,x1)=>{for(let r=Math.max(0,Math.floor((y0-vb.y)/rh));r<=Math.min(N-1,Math.floor((y1-vb.y)/rh));r++){
+    if(x<lo[r])lo[r]=x;if(x1>hi[r])hi[r]=x1}};
+  // element coordinates, with their own and their groups' transforms, into the viewBox's
+  const inv=svg.getScreenCTM().inverse();
+  for(const e of svg.querySelectorAll('path,text,circle,polygon,polyline,line,rect')){
     if(e.closest('defs,pattern,clipPath,mask'))continue;
     let b;try{b=e.getBBox()}catch(_){continue}
     if(!b.width&&!b.height)continue;
-    rc=Math.max(rc,Math.hypot(Math.max(Math.abs(b.x-cx),Math.abs(b.x+b.width-cx)),Math.max(Math.abs(b.y-cy),Math.abs(b.y+b.height-cy))));
+    const M=inv.multiply(e.getScreenCTM()),P=(x,y)=>new DOMPoint(x,y).matrixTransform(M);
+    if(e.tagName==='path'&&(b.width>vb.width/8||b.height>vb.height/8)){
+      const L=e.getTotalLength(),n=Math.min(600,Math.ceil(L/(rh/2)));
+      for(let i=0;i<=n;i++){const q=P(...(p=>[p.x,p.y])(e.getPointAtLength(L*i/n)));mark(q.x,q.y,q.y,q.x)}
+    }else{const c=[P(b.x,b.y),P(b.x+b.width,b.y),P(b.x,b.y+b.height),P(b.x+b.width,b.y+b.height)];
+      const xs=c.map(q=>q.x),ys=c.map(q=>q.y);mark(Math.min(...xs),Math.min(...ys),Math.max(...ys),Math.max(...xs))}
   }
-  rc=Math.min(rc||vb.width/2,Math.hypot(vb.width,vb.height)/2);
-  const wmax=topoM?(W-gap)/2:W*.55;
-  const plan=D=>{
-    const mw=D*asp;if(mw>W)return null;
-    const x0=topoM?(W-mw)/2:0,y0=(H-D)/2,s=D/vb.height;
-    const ox=x0+(cx-vb.x)*s,oy=y0+(cy-vb.y)*s,r=rc*s+m;
-    const hit=(x,y,w,h)=>round?Math.hypot(Math.max(x-ox,0,ox-x-w),Math.max(y-oy,0,oy-y-h))<r
-      :!(x+w+m<=x0||x>=x0+mw+m||y+h+m<=y0||y>=y0+D+m);
+  // the height of each box at each width, measured once; a corner holds its boxes one above the other
+  const wmax=W*.6,step=24,memo={},sep=44;
+  const one=(k,w)=>{const key=k+'|'+w;if(key in memo)return memo[key];
+    const el=C.tl;el.style.display='';el.style.width=w+'px';el.replaceChildren(G[k]);
+    return memo[key]=el.scrollWidth<=w+1?el.offsetHeight:Infinity};
+  const size=(list,w)=>list.reduce((t,k)=>t+one(k,w),0)+sep*(list.length-1);
+  // every way to share the boxes among the corners: the title first in its corner, at the top
+  // (top left with the title on top, top right with the map beside it), the others anywhere
+  const tc=topoM?'tl':'tr',ways=[];
+  for(let a=0;a<256;a++){const w={tl:[],tr:[],bl:[],br:[]};w[tc].push('tit');
+    ['leg','mun','txt','cre'].forEach((k,i)=>w[['tl','tr','bl','br'][(a>>(2*i))&3]].push(k));ways.push(w)}
+  // where the map sits in the free space: beside the boxes, or anywhere with the title on top
+  const xs=topoM?[0,.5,1]:[0],ys=[0,.5,1];
+  const plan=(way,D,ax,ay)=>{
+    const mw=D*asp;if(mw>W||D>H)return null;
+    const x0=(W-mw)*ax,y0=(H-D)*ay,s=D/vb.height;
+    // does a box, with its margin, meet the drawing in any row?
+    const hit=(x,y,w,h)=>{const r0=Math.max(0,Math.floor((y-m-y0)/s/rh)),r1=Math.min(N-1,Math.floor((y+h+m-y0)/s/rh));
+      const a=(x-m-x0)/s+vb.x,b=(x+w+m-x0)/s+vb.x;
+      for(let r=r0;r<=r1;r++)if(lo[r]<=b&&hi[r]>=a)return true;return false};
     const out={};
-    for(const k in C){if(!put[k].length)continue;const el=C[k];let ok=null;
+    for(const k in way){const list=way[k];if(!list.length)continue;let ok=null;
       // the ordinary map is not drawn narrower than 520px; text boxes not narrower than 360px
-      const wmin=put[k].includes('mun')?520:360;
-      for(let w=wmax;w>=wmin;w-=24){el.style.width=w+'px';const h=el.offsetHeight;
+      const wmin=list.includes('mun')?520:360;
+      for(let w=Math.floor(wmax/step)*step;w>=wmin;w-=step){const h=size(list,w);
         const x=k[1]==='l'?0:W-w,y=k[0]==='t'?0:H-h;
-        if(h<=H&&el.scrollWidth<=w+1&&!hit(x,y,w,h)){ok=[x,y,w,h];break}}
+        if(h<=H&&!hit(x,y,w,h)){ok=[x,y,w,h];break}}
       if(!ok)return null;out[k]=ok}
     const v=Object.values(out);
     for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const a=v[i],b=v[j];
       if(a[0]<b[0]+b[2]+gap&&b[0]<a[0]+a[2]+gap&&a[1]<b[1]+b[3]+gap&&b[1]<a[1]+a[3]+gap)return null}
-    return {D,mw,x0,y0,out};
+    return {D,mw,x0,y0,out,way};
   };
-  let best=null,bw=null;
-  for(const w of ways){share(w);
-    let lo=H*.3,hi=Math.min(H,W/asp),b=plan(lo);
-    if(best&&!plan(best.D+1))continue;
-    for(let i=0;i<13;i++){const D=(lo+hi)/2,p=plan(D);p?(lo=D,b=p):hi=D}
-    if(b&&(!best||b.D>best.D)){best=b;bw=w}}
+  let best=null;
+  for(const way of ways)for(const ax of xs)for(const ay of ys){
+    if(best&&!plan(way,best.D+2,ax,ay))continue;
+    let lo=best?best.D+2:H*.3,hi=Math.min(H,W/asp),b=plan(way,lo,ax,ay);if(!b)continue;
+    for(let i=0;i<12;i++){const D=(lo+hi)/2,p=plan(way,D,ax,ay);p?(lo=D,b=p):hi=D}
+    best=b}
   if(!best)return;
-  share(bw);best=plan(best.D);
+  for(const k in C){C[k].replaceChildren(...best.way[k].map(g=>G[g]));C[k].style.display=best.way[k].length?'':'none'}
   const fl=(x,w)=>rtl?W-x-w:x;
   Object.assign(svg.style,{left:fl(best.x0,best.mw)+'px',top:best.y0+'px',width:best.mw+'px',height:best.D+'px'});
   for(const k in best.out){const [x,y,w]=best.out[k];Object.assign(C[k].style,{left:fl(x,w)+'px',top:y+'px',width:w+'px'})}
