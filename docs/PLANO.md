@@ -190,9 +190,13 @@ Quadrado com mares (script 14) com os mesmos ajustes: troca Irlanda, Bahamas e C
 
 Em todas as paletas, a borda entre mares usa uma mistura de 45% do texto com o fundo (antes usava `--linha`, que em Noite e Vinho é a cor do fundo e sumia). Os oceanos que não são o Pacífico ganham um terceiro tom (5% do texto). O pôster segue a projeção escolhida no mapa comum (`proj=` no endereço).
 
-Ajustes seguintes nas duas versões com mares: canais em linha reta de um mar ao outro, com o nome do país inteiro por cima (sem partir); Gibraltar pequeno também no quadrado (função `gibraltar` do script 19); Ilha Hans recortada para o lado canadense ficar voltado às Américas e o dinamarquês à Europa (função `hans`; como o Atlântico fica do lado das Américas, uma faixa fina junto a ele continua dinamarquesa, para o Canadá tocar só o Ártico). No quadrado, Irlanda e Cabo Verde trocam de lugar (as Bahamas ficam onde estavam).
+Ajustes seguintes nas duas versões com mares: canais em linha reta de um mar ao outro, com o nome do país inteiro por cima (sem partir); Gibraltar pequeno também no quadrado (função `gibraltar` do script 19); Ilha Hans recortada por uma linha reta, cada parte com a sua área (função `hans`): o corte gira até o lado canadense tocar só o mar que já tocava (no círculo, 110° a partir da direção das Américas; no quadrado, 120°). A faixa fina dinamarquesa só volta se nenhum ângulo servir. No quadrado, Irlanda e Cabo Verde trocam de lugar (as Bahamas ficam onde estavam).
 
 ## 4f3. Ilhas divididas entre dois países
+Outros ajustes com mares: no círculo, Antígua e Barbuda e Barbados (faces entre o Caribe e o Atlântico) encolhem até o tamanho das ilhas vizinhas, em direção ao ponto onde os dois mares se encontram (`SMALL_FACES`); o nome da Rússia vai para o braço oeste, não para o topo do mapa (`NAME_AREA` no script 11). No quadrado, a linha do canal do Panamá passa abaixo do nome (`low` em `canals`), e a fileira do Pacífico sobe: a Nova Zelândia fica logo abaixo da Austrália.
+
+Siglas no pôster: um nome que sairia abaixo de 6 pt na folha A1 vira as iniciais na língua do mapa (SVG, TT, RU…), se elas couberem bem maiores, com uma nota de rodapé abaixo da legenda ("SVG: São Vicente e Granadinas"). Nomes de uma palavra e as línguas chinesa, japonesa e árabe ficam por extenso. Os pedaços separados que não cabem também usam as iniciais do país (na página, antes era o código ISO).
+
 Na Ilha Hans (Canadá e Dinamarca) e em São Martinho (França e Países Baixos), o nome da ilha é escrito atravessando a fronteira, perpendicular a ela, em itálico, até 90% do tamanho do menor nome de país vizinho. Os nomes dos países são encaixados no que sobra de cada peça. Nomes em `ILHAS_NOMES` (`scripts/idiomas.py`).
 
 Paleta Modernista: as Américas passaram de cinza (#ccc9c6, quase a cor do mar) para violeta (#8e6cc9), conferido para daltonismo contra as outras quatro cores.

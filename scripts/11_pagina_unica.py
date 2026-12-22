@@ -32,6 +32,24 @@ SEAS = ("mares", "circulo_mares")          # versions where the seas are pieces
 # islands shared by two countries: their name crosses the border, smaller than the countries'
 ILHAS = [("Ilha Hans", {"Ilha Hans"}, {"Ilha Hans", "Groenlândia"}),
          ("Ilha de São Martinho", {"Saint-Martin"}, {"Sint Maarten"})]
+# where in a piece its name goes, as shares of the piece's box (x0, y0, x1, y1): on the circle with seas
+# Russia's name sits on its wide western arm, not at the top of the map
+NAME_AREA = {("circulo_mares", "RU"): (0, 0, .42, 1)}
+# words left out of initials
+STOP = {"e", "de", "do", "da", "dos", "das", "and", "the", "of", "y", "del", "la", "las", "los", "el",
+        "et", "du", "des", "le", "les", "und", "der", "die", "das"}
+
+
+def sigla(name, lang):
+    """Initials of a name in the map's language (São Vicente e Granadinas: SVG, Reino Unido: RU);
+    None for one word, and in Chinese, Japanese and Arabic, whose names are short or have no initials."""
+    if lang in ("zh", "ja", "ar"):
+        return None
+    words = [re.sub(r"^[dl][’']", "", w) for w in re.split(r"[\s\-‑]+", name)]
+    words = [w for w in words if w and w.lower() not in STOP]
+    return "".join(w[0].upper() for w in words) if len(words) >= 2 else None
+
+
 COLORS = ["mar", "texto", "linha", "tinta", "asia", "europa", "africa", "americas", "oceania", "lago", "marca"]
 PIECE = re.compile(r'(<g class="pais \w+" data-c="(..)") data-n="([^"]+)"><title>[^<]*</title>(<path d="([^"]+)"[^>]*/>)?')
 # borders drawn dashed in the Esri Vector Basemaps (scripts/20_disputas.py)
@@ -169,8 +187,12 @@ def crossings(pcs, lang):
     return free, out
 
 
-def labels(job, part_min=9):
+def labels(job, part_min=9, sigla_min=0):
+    """Names of one shape in one language. A detached part whose name is smaller than part_min
+    gets its country's initials (or code); with sigla_min, so does any piece whose name would be
+    smaller than that, if the initials come out clearly larger. notes: initials -> name."""
     (key, page, angles, _), lang = job
+    notes = {}
     G.ANGLES, G.CENTRE = angles, not key.startswith("circulo")
     N, out, small = nomes(lang), [], []
     body = read(page)[1]
@@ -184,9 +206,24 @@ def labels(job, part_min=9):
     for i, (c, part, g) in enumerate(pcs):
         if i in free:                                   # leave room for the island's name
             g = max(getattr(g.difference(free[i]), "geoms", [g.difference(free[i])]), key=lambda q: q.area)
+        if not part and (key, c) in NAME_AREA:
+            x0, y0, x1, y1 = g.bounds
+            u0, v0, u1, v1 = NAME_AREA[key, c]
+            g = g.intersection(box(x0 + u0 * (x1 - x0), y0 + v0 * (y1 - y0), x0 + u1 * (x1 - x0), y0 + v1 * (y1 - y0)))
+            g = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
         f = G.fit(g, N[c], options=quebras(N[c], lang), width=width)
+        s = sigla(N[c], lang)
+        if s and notes.get(s, N[c]) != N[c]:          # the same initials already stand for another name
+            s = None
         if part and (not f or f[0] < part_min):
-            f = G.fit(g, c, 14)
+            f = G.fit(g, s or c, 14)
+            if s:
+                notes[s] = N[c]
+        elif sigla_min and s and f[0] < sigla_min:
+            f2 = G.fit(g, s, max(14, 1.5 * sigla_min))
+            if f2 and f2[0] > 1.25 * f[0]:
+                f = f2
+                notes[s] = N[c]
         z, x, y, a, lines = f
         if z < 7:
             small.append(f"{N[c]} {z:.1f}")
@@ -206,7 +243,7 @@ def labels(job, part_min=9):
         if f[0] < 7:
             small.append(f"{n} {f[0]:.1f}")
         write(f, "agua")
-    return key, lang, out, small
+    return key, lang, out, small, notes
 
 
 def clean(svg):
@@ -251,7 +288,7 @@ def main():
                       f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{icon}"/></svg><span data-t="f_{key}"></span></label>')
     tags = {f[0]: {} for f in FORMS}
     with multiprocessing.Pool(6) as pool:
-        for key, lang, out, small in pool.imap_unordered(labels, [(f, l) for f in FORMS for l in IDIOMAS], chunksize=1):
+        for key, lang, out, small, _ in pool.imap_unordered(labels, [(f, l) for f in FORMS for l in IDIOMAS], chunksize=1):
             tags[key][lang] = out
             if small:
                 print(key, lang, "nomes menores que 7:", len(small), small[:6])

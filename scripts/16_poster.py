@@ -6,7 +6,7 @@ Then scripts/16_poster.mjs prints each one to PDF and Inkscape turns the PDF int
 python scripts/16_poster.py site     ->  poster.html, the site's poster page: it builds the
 poster of the shape, palette and language in its address, ready to save as PDF.
 """
-import html, importlib, json, re, sys
+import functools, html, importlib, json, re, sys
 
 sys.path.insert(0, "scripts")
 from idiomas import HTML_LANG, RTL, TEXTOS
@@ -21,10 +21,28 @@ FORMS = {f[0]: f for f in P11.FORMS}
 PAL = json.load(open("scripts/paletas.json", encoding="utf8"))
 
 
+def sigla_min(key):
+    """Name size, in map units, below which a piece is named by its initials: 6 pt on the A1 sheet,
+    with the map about 2370 px tall on the A0-sized page that is printed at 1/sqrt 2."""
+    h = float(P11.read(FORMS[key][1])[0].split()[3])
+    return 6 / (2370 / h * .70627 * .75)
+
+
+@functools.lru_cache(None)
+def poster_labels(key, lang):
+    """The page's names, but detached parts keep their name down to a much smaller size (on paper
+    a name 3 units tall can still be read up close), and pieces whose name would come out smaller
+    than 6 pt are named by their initials, explained in a note."""
+    _, _, labs, _, notes = P11.labels((FORMS[key], lang), part_min=3, sigla_min=sigla_min(key))
+    return labs, [f"{s}: {n}" for s, n in sorted(notes.items())]
+
+
+def notes_html(notes):
+    return f'<p class="siglas">{html.escape(" · ".join(notes))}</p>' if notes else ""
+
+
 def labels(key, lang):
-    """The page's names, but detached parts keep their name down to a much smaller size:
-    on paper a name 3 units tall can still be read up close."""
-    _, _, labs, _ = P11.labels((FORMS[key], lang), part_min=3)
+    labs, _ = poster_labels(key, lang)
     out = []
     for z, a, x, y, s, *k in labs:
         tr = f' transform="rotate({a} {x} {y[0]})"' if a else ""
@@ -175,6 +193,7 @@ CSS = """@page{size:594mm 841mm;margin:0}
 .alto .sub{font-size:40px;line-height:1.3;margin:0}
 .mundo{display:block;width:100%;height:auto}
 .proj{font-size:21px;margin:10px 0 0;opacity:.85}
+.alto .siglas{font-size:21px;line-height:1.35;margin:16px 0 0}
 .leg{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:27px;margin:0}
 .leg i{display:inline-block;width:24px;height:24px;margin-right:10px;vertical-align:-3px;border:1px solid var(--linha)}
 .leg .tr{width:60px;height:12px;margin-right:10px;overflow:visible;vertical-align:2px}.leg .disputa{stroke:var(--texto);stroke-width:3;stroke-dasharray:9 6}.leg .ponte,.leg .canal{stroke-width:4;stroke-dasharray:.1 8}
@@ -316,7 +335,7 @@ def page(key, pal, lang):
 <div class="alto">{topo(key, lang)}{CANTOS}
 <div class="g" id="g-tit"><h1>{html.escape(t["titulo"])}</h1><p class="sub">{html.escape(sub)}</p></div>
 <div class="g" id="g-mun">{world()}<div class="proj">{html.escape(t["pj_goode"] + ": " + t["pn_goode"])}</div></div>
-<div class="g" id="g-leg"><div class="leg">{leg}</div></div>
+<div class="g" id="g-leg"><div class="leg">{leg}</div>{notes_html(poster_labels(key, lang)[1])}</div>
 <div class="g" id="g-txt"><p class="regras">{html.escape(t["regras"])} {html.escape(ilhas)}</p></div>
 <div class="g" id="g-cre"><p id="cred">{html.escape(cred)}</p><p class="url">arthurwelle.github.io/<wbr>topological_world</p></div></div>
 <div class="baixo"><h2>{html.escape(t["metodo"])}</h2><div id="met">{methodology(lang)}</div></div>
@@ -324,9 +343,7 @@ def page(key, pal, lang):
 
 
 def label_job(job):
-    key, lang = job
-    _, _, labs, _ = P11.labels((FORMS[key], lang), part_min=3)
-    return key, lang, labs
+    return (*job, *poster_labels(*job))
 
 
 SITE_CSS = """
@@ -359,7 +376,8 @@ document.querySelectorAll('[data-t="proj"]').forEach(e=>e.textContent=t.proj[pj]
 for(const k of ['titulo','sub','metodo','regras'])document.querySelectorAll('[data-t="'+k+'"]').forEach(e=>e.textContent=t[k]);
 $('ilhas').textContent=SEAS.includes(forma)?t.ilhas_mares:t.ilhas;
 $('cred').textContent=forma==='circulo'?t.cred_circulo:t.cred_proprio;
-$('leg').innerHTML=t.leg;if(!SEAS.includes(forma))document.querySelectorAll('#leg .lig').forEach(e=>e.remove());
+$('leg').innerHTML=t.leg;
+if(SIG[forma][lang].length)$('leg').insertAdjacentHTML('afterend','<p class="siglas">'+esc(SIG[forma][lang].join(' · '))+'</p>');if(!SEAS.includes(forma))document.querySelectorAll('#leg .lig').forEach(e=>e.remove());
 $('pdf').textContent=t.poster_pdf;$('dica').textContent=t.poster_dica;$('volta').textContent=t.voltar;
 $('volta').href='mapa_topologico.html#'+[forma,pal,'lang='+lang].join('/');
 $('pdf').onclick=()=>print();
@@ -383,9 +401,10 @@ def site():
     from idiomas import IDIOMAS
     keys = [f[0] for f in P11.FORMS]
     lab = {k: {} for k in keys}
+    sig = {k: {} for k in keys}
     with multiprocessing.Pool(6) as pool:
-        for key, lang, labs in pool.imap_unordered(label_job, [(k, l) for k in keys for l in IDIOMAS], chunksize=1):
-            lab[key][lang] = labs
+        for key, lang, labs, notes in pool.imap_unordered(label_job, [(k, l) for k in keys for l in IDIOMAS], chunksize=1):
+            lab[key][lang], sig[key][lang] = labs, notes
             print("rotulos", key, lang)
     tops = ""
     for key in keys:
@@ -415,8 +434,8 @@ def site():
                        poster_pdf=t["poster_pdf"], poster_dica=t["poster_dica"], pm_lado=t["pm_lado"], pm_topo=t["pm_topo"], voltar=t["voltar"], **{"f_" + k: t["f_" + k] for k in keys})
     pals = ":root{" + ";".join(f"--{v}:{PAL['modernista'][v]}" for v in P11.COLORS) + "}"
     pals += "".join(f".p-{n}{{" + ";".join(f"--{v}:{p[v]}" for v in P11.COLORS) + "}" for n, p in PAL.items())
-    data = "<script>const T=%s,LAB=%s,PALS=%s,SEAS=%s;</script>" % tuple(
-        json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (T, lab, list(PAL), list(P11.SEAS)))
+    data = "<script>const T=%s,LAB=%s,SIG=%s,PALS=%s,SEAS=%s;</script>" % tuple(
+        json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in (T, lab, sig, list(PAL), list(P11.SEAS)))
     out = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Poster</title>
 <style>{pals}{CSS}{SITE_CSS}</style></head><body>

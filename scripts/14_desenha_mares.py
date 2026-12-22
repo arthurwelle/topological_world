@@ -157,7 +157,9 @@ def main():
     gap = small * .3
     run = sum(w) + gap * (len(w) - 1)
     lo, hi = -RING + 14, side + RING - 14
-    at = min(max(poly[main_id["AU"]].centroid.y - run / 2, lo), hi - run)
+    # New Zealand just below Australia, every other island above it
+    assert PACIFIC[-1] == "NZ"
+    at = min(max(poly[main_id["AU"]].bounds[3] + 2 * gap - (run - w[-1]), lo), hi - run)
     x = side + RING / 2 - 4
     for c, wc in zip(PACIFIC, w):
         y = at + wc / 2
@@ -199,7 +201,7 @@ def main():
             tr = f' transform="rotate({a} {x:.1f} {y:.1f})"' if a else ""
             text += f'<text class="nomemar" font-size="{z:.1f}"{tr}>' + "".join(f'<tspan x="{x:.1f}" y="{y0 + j * 1.12 * z:.1f}">{t}</tspan>' for j, t in enumerate(lines)) + "</text>"
     body = body.replace("</defs>", "</defs>" + water, 1)[:-4] + text + "</g>"
-    extra = M19.canals(poly, code, main_id) + M19.links(poly, code, meta, main_id)
+    extra = M19.canals(poly, code, main_id, low={"PA": .78}) + M19.links(poly, code, meta, main_id)
     body = body.replace('<g class="nomes">', extra + '<g class="nomes">', 1)
     a = side + 2 * RING
     G.save(("topo_mundo_mares", "mapa_ligado_mares"), f"{-RING - 8:.0f} {-RING - 8:.0f} {a + 16:.0f} {a + 16:.0f}", body,

@@ -32,6 +32,8 @@ LINKS = [("GB", "FR", "Eurotúnel", ("m_nor",)), ("DK", "SE", "Ponte do Øresund
          ("BH", "SA", "Ponte Rei Fahd", None), ("SG", "Malásia Peninsular (Malásia)", "Passagens de Johor", None)]
 # islands shared by two countries drawn as one small disc: (piece, piece, width in smallest islands)
 SMALL_SHARED = [("Saint-Martin (França)", "Sint Maarten (Países Baixos)", 1.6)]
+# pieces between two seas drawn as small as the islands around them: (code, width in smallest islands)
+SMALL_FACES = [("AG", 1.15), ("BB", 1.15)]
 BIG_PACIFIC = {"NZ": 2}                    # Pacific islands drawn larger than the rest
 DRY = {0, OUT}                             # the outside of the square
 LEVELS = [1, .7, .45, .25, 0, None]        # bulge kept; 0 = chord, None = the old line
@@ -276,28 +278,35 @@ def main(style):
         print(NOMES_MARES[code[host]]["pt"], len(items), "ilhas")
     seas_of = {i: h for h, items in inside.items() if meta[h - 1]["mar"] for i in items}
     small = min(new[i].bounds[2] - new[i].bounds[0] for i in seas_of if i not in pairs)
-    # shared islands made small: both halves shrink together, the sea takes back the rest
+    # shared islands and the small faces between two seas made small: the sea takes back the rest
     nid = lambda n: next(i for i in poly if i != OUT and meta[i - 1]["nome"] == n)
-    for n1, n2, k in SMALL_SHARED:
-        a, b = nid(n1), nid(n2)
-        both = unary_union([poly[a], poly[b]])
+    for group, k in [((nid(n1), nid(n2)), k) for n1, n2, k in SMALL_SHARED] + [((main_id[c],), k) for c, k in SMALL_FACES]:
+        both = unary_union([poly[i] for i in group])
         f = min(1, k * small / (both.bounds[2] - both.bounds[0]))
-        wet = [j for j in poly if j not in (a, b) and (j == OUT or meta[j - 1]["mar"]) and poly[j].distance(both) < .5]
+        wet = [j for j in poly if j not in group and (j == OUT or meta[j - 1]["mar"]) and poly[j].distance(both) < .5]
         coast = {j: both.boundary.intersection(poly[j].buffer(.5)) for j in wet}
         if len(wet) == 2:                      # shrink toward where the two seas meet on its coast
             p1, p2 = shapely.ops.nearest_points(*coast.values())
             c = Point((p1.x + p2.x) / 2, (p1.y + p2.y) / 2)
         else:
             c = both.centroid
-        for i in (a, b):
-            poly[i] = shapely.affinity.scale(poly[i], f, f, origin=c)
-        freed = both.difference(unary_union([poly[a], poly[b]]))
+        for i in group:                        # shrunk toward a point of its rim, a curved face may poke out: keep it inside
+            g = shapely.affinity.scale(poly[i], f, f, origin=c).intersection(both)
+            poly[i] = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+        freed = both.difference(unary_union([poly[i] for i in group]))
         pts = [(q, j) for j in wet for g in getattr(coast[j], "geoms", [coast[j]])
                for q in (g.interpolate(t) for t in np.arange(0, g.length, .5))]
         cells = shapely.voronoi_polygons(shapely.MultiPoint([q for q, _ in pts]), extend_to=both.buffer(5))
+        got = {}
         for j in wet:                          # every bit of freed ground goes to the nearer sea
             mine = unary_union([cl for cl in cells.geoms for q, k in pts if k == j and cl.contains(q)])
-            poly[j] = poly[j].union(freed.intersection(mine))
+            got[j] = freed.intersection(mine)
+        bits = [b for j in wet for b in getattr(got[j], "geoms", [got[j]]) if b.geom_type == "Polygon" and b.area > 1e-6]
+        for b in bits:                         # a bit cut off from its sea joins the sea it touches most
+            j = max(wet, key=lambda j: b.buffer(.05).intersection(poly[j].boundary).length)
+            poly[j] = poly[j].union(b)
+        for j in wet:
+            poly[j] = max(getattr(poly[j], "geoms", [poly[j]]), key=lambda q: q.area)
     gibraltar(poly, meta, main_id, Point(0, 0).buffer(small / 2, 32))
     # the swaps: every island keeps the size of its group, only the places change
     whole = lambda i: unary_union([new[i]] + ([new[pairs[i][0]]] if i in pairs else []))
@@ -426,9 +435,9 @@ def gibraltar(poly, meta, main_id, mark):
 
 
 def hans(poly, meta, main_id):
-    """Hans Island with Greenland: cut the pair again so Canada's part faces the Americas and
-    Denmark's faces Europe, keeping each part's area.  Tries cuts near that direction and keeps
-    the first one where Canada's part still touches only the seas it touched before."""
+    """Hans Island with Greenland: cut the pair again with one straight line, keeping each part's
+    area, so Canada's part faces the Americas as far as it can while still touching only the seas
+    it touched before (the cut may turn all the way round for that)."""
     ca = next(i for i in poly if i != OUT and meta[i - 1]["nome"].startswith("Ilha Hans"))
     dk = next(i for i in poly if i != OUT and meta[i - 1]["nome"].startswith("Groenlândia"))
     both = unary_union([poly[ca], poly[dk]]).buffer(.01).buffer(-.01)
@@ -442,7 +451,9 @@ def hans(poly, meta, main_id):
     share = poly[ca].area / both.area
     x0, y0, x1, y1 = both.bounds
     big = 2 * math.hypot(x1 - x0, y1 - y0)
-    for turn in (0, 15, -15, 30, -30, 45, -45, 60, -60):
+    # a straight cut first, the nearest to that direction that works; a thin Danish band only if none does
+    turns = sorted(range(-180, 180, 10), key=abs)
+    for band, turn in [(False, t) for t in turns] + [(True, t) for t in (0, 15, -15, 30, -30, 45, -45, 60, -60)]:
         t = base + math.radians(turn)
         u = np.array([math.cos(t), math.sin(t)])
         lo, hi = -big, big                         # slide the cut until Canada's side has its area
@@ -455,25 +466,31 @@ def hans(poly, meta, main_id):
             lo, hi = (m, hi) if a.area > share * both.area else (lo, m)
         a = max(getattr(a, "geoms", [a]), key=lambda q: q.area)
         extra = touch(a) - want                    # a sea Canada's part must not reach: a thin band of it stays Danish
-        if extra:
+        if extra and band:
             a = a.difference(unary_union([poly[j] for j in extra]).buffer(8, join_style=2))
             a = max(getattr(a, "geoms", [a]), key=lambda q: q.area)
         b = both.difference(a)
         if b.geom_type == "Polygon" and touch(a) == want and touch(b) >= touch(poly[dk]):
             poly[ca], poly[dk] = a, b
-            print("Ilha Hans recortada, giro", turn)
+            print("Ilha Hans recortada, giro", turn, "com faixa" if band else "corte reto")
             return
     raise AssertionError("Ilha Hans: nenhum corte serve")
 
 
-def canals(poly, code, main_id):
-    """Straight dotted line across the country, from one sea to the other; the name is drawn on top."""
+def canals(poly, code, main_id, low=None):
+    """Straight dotted line across the country, from one sea to the other; the name is drawn on top.
+    low: for some countries, the height of the line as a share of the country's (0 top, 1 bottom),
+    so it passes under the name instead of through it."""
     out = ""
     for c, (name, s1, s2) in CANALS.items():
         g = poly[main_id[c]]
         def mouth(sea):
             line = shapely.line_merge(g.boundary.intersection(poly[OUT if sea == "o_pac" else main_id[sea]].buffer(.5)))
             line = max(getattr(line, "geoms", [line]), key=lambda q: q.length)
+            if low and c in low:               # the point of that coast nearest the chosen height
+                y = g.bounds[1] + low[c] * (g.bounds[3] - g.bounds[1])
+                pts = [np.array(line.interpolate(t, normalized=True).coords[0]) for t in np.linspace(.05, .95, 91)]
+                return min(pts, key=lambda p: abs(p[1] - y))
             return np.array(line.interpolate(.5, normalized=True).coords[0])
         a, b = mouth(s1), mouth(s2)
         if g.buffer(.6).contains(LineString([a, b])):
