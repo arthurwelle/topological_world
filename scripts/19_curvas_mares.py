@@ -31,10 +31,16 @@ CANALS = {"PA": ("Canal do Panamá", "m_car", "o_pac"), "EG": ("Canal de Suez", 
 LINKS = [("GB", "FR", "Eurotúnel", ("m_nor",)), ("DK", "SE", "Ponte do Øresund", None),
          ("BH", "SA", "Ponte Rei Fahd", None), ("SG", "Malásia Peninsular (Malásia)", "Passagens de Johor", None)]
 # islands shared by two countries drawn as one small disc: (piece, piece, width in smallest islands)
-SMALL_SHARED = [("Saint-Martin (França)", "Sint Maarten (Países Baixos)", 1.6)]
+SMALL_SHARED = [("Saint-Martin (França)", "Sint Maarten (Países Baixos)", 1.9)]
 # pieces between two seas drawn as small as the islands around them: (code, width in smallest islands)
-SMALL_FACES = [("AG", 1.15), ("BB", 1.15)]
+SMALL_FACES = [("AG", 1.25), ("BB", 1.15)]
 BIG_PACIFIC = {"NZ": 2}                    # Pacific islands drawn larger than the rest
+INTO = {"m_okh": ("RU", 34, 170)}         # thin seas on the rim made thicker: a band of a large neighbour along the rim
+                                          # (neighbour, band thickness, reach along the rim), so the name is larger
+HANS_GROW = 26                            # Hans Island with Greenland made larger into the seas around them
+PAC_SIZE = 1.35                           # Pacific islands, in Indian Ocean islands: the ring has room
+# seas whose islands are made larger: first size tried, in typical pieces (elsewhere .7, placed as boxes)
+ISLAND = {"o_ind": 1.0, "m_car": 1.0, "m_ido": 1.0}
 DRY = {0, OUT}                             # the outside of the square
 LEVELS = [1, .7, .45, .25, 0, None]        # bulge kept; 0 = chord, None = the old line
 
@@ -260,11 +266,11 @@ def main(style):
     for host, items in inside.items():
         if not meta[host - 1]["mar"]:
             for i in items:                    # country inside a country
-                q = disc_in(retas.enclave(poly[host], typical * .5))
+                q = disc_in(retas.enclave(poly[host], typical * M14.ENCLAVE.get(code[i], .56)))
                 new[i] = q; poly[host] = poly[host].difference(q)
             continue
         todo = [(i, 1.0, *M14.SHARED[code[i]]) if i in pairs else (i, 1.0, *share(i, host)) for i in items]
-        got = M14.islands(poly[host], NOMES_MARES[code[host]]["pt"], todo, typical * .7, 8)
+        got = M14.islands(poly[host], NOMES_MARES[code[host]]["pt"], todo, typical * ISLAND.get(code[host], .7), 8, round_=code[host] in ISLAND)
         for i, q in got.items():
             c = clear(disc_in(q), poly[host])
             poly[host] = poly[host].difference(c)
@@ -341,12 +347,22 @@ def main(style):
     if best:
         g = best[1].buffer(best[2], 32).difference(poly[ben])
         poly[lk] = g; poly[ind] = sea.difference(g)
+    for c, (h, d, reach) in INTO.items():  # the neighbour gives a band of its rim, away from every other piece
+        i, h = main_id[c], main_id[h]
+        others = unary_union([g for j, g in poly.items() if j not in (i, h)])
+        band = Point(0, 0).buffer(R + 1, 256).difference(Point(0, 0).buffer(R - d, 256))
+        grow = band.intersection(poly[h]).intersection(poly[i].buffer(reach)).difference(others.buffer(8))
+        g = poly[i].union(grow).buffer(-6).buffer(6).union(poly[i])   # no thin hooks into the neighbour
+        g = g.union(g.buffer(10).buffer(-10).intersection(poly[h]).difference(others.buffer(8)))   # nor notches
+        poly[i] = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+        g = poly[h].difference(poly[i])
+        poly[h] = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
     # Pacific islands around the right side of the ring, north to south
     ring = Point(0, 0).buffer(R + RING, 256).difference(unary_union(list(poly.values())).buffer(.02).buffer(-.02))
     ring = max(getattr(ring, "geoms", [ring]), key=lambda q: q.area)
-    # as small as the islands of the Indian Ocean, close together, beside Australia
+    # a little larger than the islands of the Indian Ocean, close together, beside Australia
     ind = main_id["o_ind"]
-    size = float(np.median([new[i].bounds[2] - new[i].bounds[0] for i, h in seas_of.items() if h == ind]))
+    size = PAC_SIZE * float(np.median([new[i].bounds[2] - new[i].bounds[0] for i, h in seas_of.items() if h == ind]))
     order = M14.PACIFIC
     rr = R + RING / 2
     aus = poly[main_id["AU"]].centroid
@@ -354,7 +370,7 @@ def main(style):
     mid = math.atan2(aus.y, aus.x)
     low = max((math.atan2(y, x) for x, y in poly[main_id["AU"]].exterior.coords),
               key=lambda t: (t - mid + math.pi) % (2 * math.pi))
-    w = [size * BIG_PACIFIC.get(c, 1) for c in order]
+    w = [min(size * BIG_PACIFIC.get(c, 1), RING - 14) for c in order]
     gap = size * .3
     assert order[-1] == "NZ"
     at = -(sum(w[:-1]) + gap * (len(w) - 1) + w[-1] / 2)  # arc length from New Zealand's centre, along the ring
@@ -365,7 +381,7 @@ def main(style):
         assert ring.contains(q.buffer(6)), c
         poly[main_id[c]] = q; ring = ring.difference(q)
     poly[OUT] = ring
-    hans(poly, meta, main_id)
+    hans(poly, meta, main_id, HANS_GROW)
     print("Sri Lanka toca", sorted(code[j] for j in poly if j != main_id["LK"] and poly[j].distance(poly[main_id["LK"]]) < .3))
     # lighter files: fewer points, with shared borders kept identical on both sides
     ids = [i for i in poly if i != OUT]
@@ -434,7 +450,7 @@ def gibraltar(poly, meta, main_id, mark):
         poly[j] = poly[j].difference(mark)
 
 
-def hans(poly, meta, main_id):
+def hans(poly, meta, main_id, grow=0):
     """Hans Island with Greenland: cut the pair again with one straight line, keeping each part's
     area, so Canada's part faces the Americas as far as it can while still touching only the seas
     it touched before (the cut may turn all the way round for that)."""
@@ -443,6 +459,19 @@ def hans(poly, meta, main_id):
     both = unary_union([poly[ca], poly[dk]]).buffer(.01).buffer(-.01)
     seas = [j for j in poly if (j == OUT or meta[j - 1]["mar"]) and poly[j].distance(both) < .5]
     touch = lambda g: {j for j in seas if g.distance(poly[j]) < .3 and g.boundary.intersection(poly[j].buffer(.3)).length > 2}
+    if grow:                                   # larger, into the seas it touches only, away from every other piece
+        near = touch(both)
+        dry = unary_union([g for j, g in poly.items() if j not in near and j not in (ca, dk)])
+        g = both.union(both.buffer(grow).intersection(unary_union([poly[j] for j in near])).difference(dry.buffer(6)))
+        g = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+        for j in near:
+            s = poly[j].difference(g)
+            poly[j] = max(getattr(s, "geoms", [s]), key=lambda q: q.area)
+        k = math.sqrt(g.area / both.area)
+        a = shapely.affinity.scale(poly[ca], k, k, origin=both.centroid).intersection(g)
+        poly[ca] = max(getattr(a, "geoms", [a]), key=lambda q: q.area)
+        poly[dk] = g.difference(poly[ca])
+        both = g
     want = touch(poly[ca])
     c = both.centroid
     am = unary_union([poly[main_id[k]] for k in ("US", "MX", "BR")]).centroid

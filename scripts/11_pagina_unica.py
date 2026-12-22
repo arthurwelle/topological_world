@@ -178,7 +178,7 @@ def crossings(pcs, lang):
         # keep it near the border: inside both pieces, close to the middle of the shared line
         mid = line.interpolate(.5, normalized=True)
         zone = shapely.unary_union([g1, g2]).intersection(mid.buffer(max(line.length, 60)))
-        f = G.fit(zone, text, .9 * min(sizes), options=quebras(text, lang), width=width)
+        f = G.fit(zone, text, .9 * max(sizes), options=quebras(text, lang), width=width)
         if f:
             out.append(f)
             keep = label_box(f).buffer(.12 * f[0])
