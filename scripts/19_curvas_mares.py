@@ -37,8 +37,9 @@ SMALL_FACES = [("AG", 1.25), ("BB", 1.15)]
 BIG_PACIFIC = {"NZ": 2}                    # Pacific islands drawn larger than the rest
 INTO = {"m_okh": ("RU", 34, 170)}         # thin seas on the rim made thicker: a band of a large neighbour along the rim
                                           # (neighbour, band thickness, reach along the rim), so the name is larger
-HANS_GROW = 26                            # Hans Island with Greenland made larger into the seas around them
+HANS_GROW = 0                             # Hans Island with Greenland made larger into the seas around them (0: as drawn)
 PAC_SIZE = 1.35                           # Pacific islands, in Indian Ocean islands: the ring has room
+PAC_DOWN = 12                             # degrees the Pacific chain moves south, away from Russia
 # seas whose islands are made larger: first size tried, in typical pieces (elsewhere .7, placed as boxes)
 ISLAND = {"o_ind": 1.0, "m_car": 1.0, "m_ido": 1.0}
 DRY = {0, OUT}                             # the outside of the square
@@ -375,7 +376,7 @@ def main(style):
     assert order[-1] == "NZ"
     at = -(sum(w[:-1]) + gap * (len(w) - 1) + w[-1] / 2)  # arc length from New Zealand's centre, along the ring
     for c, wc in zip(order, w):
-        a = low + (at + wc / 2) / rr
+        a = low + math.radians(PAC_DOWN) + (at + wc / 2) / rr
         at += wc + gap
         q = Point(rr * math.cos(a), rr * math.sin(a)).buffer(wc / 2, 32)
         assert ring.contains(q.buffer(6)), c
