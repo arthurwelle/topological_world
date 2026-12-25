@@ -30,6 +30,10 @@ FORMS = [
 DEFAULT = "diagonais"
 SEAS = ("mares", "circulo_mares")          # versions where the seas are pieces
 # islands shared by two countries: their name crosses the border, smaller than the countries'
+ON_LINE = {"Ilha Hans", "Ilha de São Martinho"}      # islands whose name lies on the border, in the line's inverse colour
+ON_LINE_SIZE = {"Ilha de São Martinho": .8}   # a little smaller than the room allows
+# how far the name may go past the island, over the sea, and its largest size in the larger country name
+ON_LINE_OUT = {("circulo_mares", "Ilha Hans"): (7, 1.25)}
 ILHAS = [("Ilha Hans", {"Ilha Hans"}, {"Ilha Hans", "Groenlândia"}),
          ("Ilha de São Martinho", {"Saint-Martin"}, {"Sint Maarten"})]
 # where in a piece its name goes, as shares of the piece's box (x0, y0, x1, y1): on the circle with seas
@@ -153,7 +157,30 @@ def label_box(f):
     return shapely.affinity.translate(q, x, y)
 
 
-def crossings(pcs, lang):
+def largest(g):
+    return max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+
+
+def on_line(g1, g2, line, text, cap, lang, out=-1.5):
+    """The island's name lying on the border itself, along it, centred on its middle, as large as
+    the two pieces together allow (and at most cap)."""
+    (x0, y0), (x1, y1) = line.coords[0], line.coords[-1]
+    a = math.degrees(math.atan2(y1 - y0, x1 - x0))
+    a = a - 180 if a >= 90 else a + 180 if a < -90 else a      # never upside down
+    mid = line.interpolate(.5, normalized=True)
+    room = shapely.unary_union([g1, g2]).buffer(out)          # out > 0: may reach a little over the sea
+    best = None
+    for lines, _ in quebras(text, lang):
+        lo, hi = 0, cap
+        for _ in range(30):
+            z = (lo + hi) / 2
+            lo, hi = (z, hi) if room.contains(label_box((z, mid.x, mid.y, a, lines))) else (lo, z)
+        if lo > 1 and (best is None or lo > best[0]):
+            best = (lo, mid.x, mid.y, round(a), lines)
+    return best
+
+
+def crossings(pcs, lang, key=""):
     """Names of islands split between two countries, written across the border.
 
     Returns {piece index: area kept free} and the fitted names."""
@@ -178,10 +205,14 @@ def crossings(pcs, lang):
         # keep it near the border: inside both pieces, close to the middle of the shared line
         mid = line.interpolate(.5, normalized=True)
         zone = shapely.unary_union([g1, g2]).intersection(mid.buffer(max(line.length, 60)))
-        # Hans Island keeps the smaller of the two names; Saint Martin may reach the larger
-        f = G.fit(zone, text, .9 * (min if name == "Ilha Hans" else max)(sizes), options=quebras(text, lang), width=width)
+        if name in ON_LINE:
+            over, k = ON_LINE_OUT.get((key, name), (-1.5, .9))
+            f = on_line(g1, g2, line, text, k * max(sizes), lang, over)
+            f = f and (f[0] * ON_LINE_SIZE.get(name, 1),) + f[1:]
+        else:
+            f = G.fit(zone, text, .9 * max(sizes), options=quebras(text, lang), width=width)
         if f:
-            out.append(f)
+            out.append(f + ((name in ON_LINE),))
             keep = label_box(f).buffer(.12 * f[0])
             free[pair[0]] = free[pair[1]] = keep
     G.ANGLES, G.CENTRE = angles, centre
@@ -203,7 +234,7 @@ def labels(job, part_min=9, sigla_min=0):
         y0 = y - (len(lines) - 1) * .56 * z + .35 * z
         out.append([round(float(z), 1), a, round(float(x), 1), [round(float(y), 1), round(float(y0), 1)], html.escape("\n".join(lines), quote=False)] + ([kind] if kind else []))
     pcs = pieces(body, 218 if key in SEAS else 212)
-    free, extra = crossings(pcs, lang)
+    free, extra = crossings(pcs, lang, key)
     for i, (c, part, g) in enumerate(pcs):
         if i in free:                                   # leave room for the island's name
             g = max(getattr(g.difference(free[i]), "geoms", [g.difference(free[i])]), key=lambda q: q.area)
@@ -229,18 +260,18 @@ def labels(job, part_min=9, sigla_min=0):
         if z < 7:
             small.append(f"{N[c]} {z:.1f}")
         write(f)
-    for f in extra:
-        write(f, "ilha")
+    for *f, line in extra:
+        write(f, "ilha corte" if line else "ilha")
     for _, s, d in SEA.findall(body):
         g, n = outline(d), NOMES_MARES[s][lang]
         if s == "o_pac":                                # the name goes on the upper side of the ring
             x0, y0, x1, y1 = g.bounds
-            top = box(x0 + 200, y0, x1 - 200, y0 + 118)
+            top = largest(g.intersection(box(x0 + 200, y0, x1 - 200, y0 + 118)))   # the band above the map, one line
             if key == "circulo_mares":                  # on the disc: the part of the ring at the bottom
                 top = g.intersection(box(x0, y1 - 150, x1, y1))
                 top = max(getattr(top, "geoms", [top]), key=lambda q: q.area)
             g = top
-        f = G.fit(g, n, 44, options=quebras(n, lang), width=width)
+        f = G.fit(g, n, 44, options=[([n], 1)] if s == "o_pac" and key == "mares" else quebras(n, lang), width=width)
         if f[0] < 7:
             small.append(f"{n} {f[0]:.1f}")
         write(f, "agua")

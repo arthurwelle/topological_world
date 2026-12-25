@@ -35,10 +35,13 @@ SMALL_SHARED = [("Saint-Martin (França)", "Sint Maarten (Países Baixos)", 1.9)
 # pieces between two seas drawn as small as the islands around them: (code, width in smallest islands)
 SMALL_FACES = [("AG", 1.25), ("BB", 1.15)]
 BIG_PACIFIC = {"NZ": 2}                    # Pacific islands drawn larger than the rest
-INTO = {"m_okh": ("RU", 34, 170)}         # thin seas on the rim made thicker: a band of a large neighbour along the rim
+WARP = ("m_okh", 22, 30)                  # thin sea on the rim, how far the land beside it moves in, half-width in degrees
+WARP_AT = None
+LK_ON_LINE = True                          # the bay/ocean border drawn straight, end to end, and Sri Lanka laid across it
+INTO = {}                                  # e.g. {"m_okh": ("RU", 34, 170)}: thin seas on the rim made thicker: a band of a large neighbour along the rim
                                           # (neighbour, band thickness, reach along the rim), so the name is larger
 HANS_GROW = 0                             # Hans Island with Greenland made larger into the seas around them (0: as drawn)
-PAC_SIZE = 1.35                           # Pacific islands, in Indian Ocean islands: the ring has room
+PAC_SIZE = 1.0                            # Pacific islands, in Indian Ocean islands; New Zealand stays as large as the ring allows
 PAC_DOWN = 12                             # degrees the Pacific chain moves south, away from Russia
 # seas whose islands are made larger: first size tried, in typical pieces (elsewhere .7, placed as boxes)
 ISLAND = {"o_ind": 1.0, "m_car": 1.0, "m_ido": 1.0}
@@ -49,13 +52,33 @@ LEVELS = [1, .7, .45, .25, 0, None]        # bulge kept; 0 = chord, None = the o
 FRAME = (0, 1)                             # low and high coordinate of the square's rim, set in main
 
 
+def largest(g):
+    return max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+
+
 def to_disc(p, side, R):
     """Square onto disc (elliptical grid mapping): the rim of the square lands on the circle."""
     lo, hi = FRAME
     c, h = (lo + hi) / 2, (hi - lo) / 2
     u, v = (p[:, 0] - c) / h, (p[:, 1] - c) / h
     u, v = np.clip(u, -1, 1), np.clip(v, -1, 1)
-    return np.c_[u * np.sqrt(1 - v * v / 2), v * np.sqrt(1 - u * u / 2)] * R
+    return warp(np.c_[u * np.sqrt(1 - v * v / 2), v * np.sqrt(1 - u * u / 2)] * R, R)
+
+
+def warp(q, R):
+    """Land beside a thin sea on the rim moved a little towards the centre, along each radius: the
+    circle and the middle of the disc stay, nothing crosses, so every border is kept and the sea,
+    between the land and the circle, grows."""
+    if WARP_AT is None:
+        return q
+    _, d, half = WARP
+    r = np.hypot(q[:, 0], q[:, 1])
+    t = np.arctan2(q[:, 1], q[:, 0])
+    w = np.clip(1 - np.abs((t - WARP_AT + np.pi) % (2 * np.pi) - np.pi) / math.radians(half), 0, 1)
+    s = np.clip((r / R - .45) / .5, 0, 1)
+    rim = np.clip((R - r) / 3, 0, 1)                        # the circle itself does not move
+    k = 1 - d * (w * w * (3 - 2 * w)) * (s * s * (3 - 2 * s)) * rim / np.maximum(r, 1e-9)
+    return q * k[:, None]
 
 
 def dense(p, step=4):
@@ -142,6 +165,13 @@ def main(style):
     XY = np.column_stack([d["x"], d["y"]])
     rimnodes = {n for u, v, r, lf in d["segs"] if (r in DRY) != (lf in DRY) for n in (u, v)}
     FRAME = (XY[list(rimnodes)].min(), XY[list(rimnodes)].max())
+    global WARP_AT
+    WARP_AT = None
+    if WARP:                                   # where the thin sea is, on the disc before the move
+        f = next(i for i, m in enumerate(meta, 1) if m["c"] == WARP[0] and not m["extra"])
+        g = retas.polygons_diagonal("dados/processados/mares.json", 0)[f]
+        c = Polygon(dense_ring(g, side, R)).centroid
+        WARP_AT = math.atan2(c.y, c.x)
     snap = {n: q / np.hypot(*q) * R for n, q in zip(rimnodes, to_disc(XY[list(rimnodes)], side, R))}
     pts = to_disc(np.column_stack([d["x"], d["y"]]), side, R)
     code = {i: m["c"] for i, m in enumerate(meta, 1)}; code[OUT] = "o_pac"
@@ -348,6 +378,8 @@ def main(style):
     if best:
         g = best[1].buffer(best[2], 32).difference(poly[ben])
         poly[lk] = g; poly[ind] = sea.difference(g)
+        if LK_ON_LINE:
+            straight_bay(poly, ind, ben, lk, ara, best[1], best[2])
     for c, (h, d, reach) in INTO.items():  # the neighbour gives a band of its rim, away from every other piece
         i, h = main_id[c], main_id[h]
         others = unary_union([g for j, g in poly.items() if j not in (i, h)])
@@ -449,6 +481,39 @@ def gibraltar(poly, meta, main_id, mark):
     poly[es] = spain.difference(mark)
     for j in wet:
         poly[j] = poly[j].difference(mark)
+
+
+def straight_bay(poly, ind, ben, lk, ara, c, r):
+    """The border between the Bay of Bengal and the Indian Ocean, as if Sri Lanka were not there:
+    one straight line between its two ends; then Sri Lanka, same size, laid across that line."""
+    sea = unary_union([poly[ind], poly[lk]])
+    shared = shapely.ops.linemerge(poly[ben].boundary.intersection(sea.buffer(.05)))
+    parts = [g for g in getattr(shared, "geoms", [shared]) if g.length > 1]
+    ends = [Point(g.coords[k]) for g in parts for k in (0, -1)]
+    p, q = max(((a, b) for a in ends for b in ends), key=lambda t: t[0].distance(t[1]))
+    chord = LineString([p, q])
+    whole = unary_union([sea, poly[ben]])
+    side = shapely.ops.split(whole, LineString([shapely.affinity.scale(chord, 3, 3).coords[0], shapely.affinity.scale(chord, 3, 3).coords[1]]))
+    bay = poly[ben].representative_point()
+    far = max(poly[ben].exterior.coords, key=lambda t: chord.distance(Point(t)))   # the bay's far end, surely on its side
+    mine = [g for g in side.geoms if g.buffer(.01).contains(Point(far)) or g.intersection(poly[ben]).area > .5 * g.area]
+    new_ben = unary_union(mine).intersection(whole)
+    # Sri Lanka's centre on the line, nearest its place now, then pushed into the bay only as far as
+    # it must to keep away from the Arabian Sea
+    t = chord.project(c)
+    o = chord.interpolate(t)
+    nx, ny = -(q.y - p.y) / chord.length, (q.x - p.x) / chord.length
+    if new_ben.contains(Point(o.x + nx, o.y + ny)) is False:
+        nx, ny = -nx, -ny
+    for k in np.arange(0, .6 * r, .25):
+        cc = Point(o.x + k * nx, o.y + k * ny)
+        if cc.distance(poly[ara]) - r > 6 and whole.buffer(-1).contains(cc.buffer(r)):
+            break
+    disc = cc.buffer(r, 32)
+    print("Sri Lanka sobre a linha: deslocado", round(k, 1), "para dentro do golfo; fim da linha", [tuple(round(v) for v in (p.x, p.y)), tuple(round(v) for v in (q.x, q.y))])
+    g = new_ben.difference(disc); poly[ben] = max(getattr(g, "geoms", [g]), key=lambda z: z.area)
+    poly[lk] = disc
+    g = whole.difference(poly[ben]).difference(disc); poly[ind] = max(getattr(g, "geoms", [g]), key=lambda z: z.area)
 
 
 def hans(poly, meta, main_id, grow=0):

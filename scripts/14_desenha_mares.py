@@ -29,7 +29,10 @@ ISLAND = .9                    # first size tried for the islands, in typical pi
 ENCLAVE = {"VA": .75}          # size of a country inside a country, in typical pieces (default .56)
 GROW = {"LI": 1.15}            # pieces widened into the neighbours they already touch, so the name is larger
 # seas whose islands lie along a diagonal band: (angle of the boxes, width share)
-ALONG = {"o_ind": (45, 1.2)}
+PAC_TALL = .855   # Pacific islands but New Zealand: height, in Indian Ocean islands
+PAC_WIDE = 73     # and width
+BESIDE = {"SG": ("Malásia Peninsular (Malásia)", 26)}   # islands next to the piece a link joins them to, and extra gap
+ALONG = {"o_ind": (45, 1.2), "m_sch": (-45, 1.2)}
 
 
 def label_room(g, name):
@@ -37,7 +40,7 @@ def label_room(g, name):
     return f[0] if f and f[1] is not None else 0
 
 
-def islands(host, name, items, size, least=15, turn=0, round_=False):
+def islands(host, name, items, size, least=15, turn=0, round_=False, near={}):
     """Place squares (key, width share, wish x, wish y) inside a sea, near their true
     relative position, leaving the largest possible room for the sea's name. With turn, the
     boxes are laid along that angle (degrees): rectangles along a diagonal band. With round_, the
@@ -65,6 +68,9 @@ def islands(host, name, items, size, least=15, turn=0, round_=False):
                 b = shapely.box(X - w / 2 - GAP, Y - h / 2 - GAP, X + w / 2 + GAP, Y + h / 2 + GAP)
             ok = shapely.contains(host, b)
             far = np.hypot((X - x0) / (x1 - x0) - u, (Y - y0) / (y1 - y0) - v)
+            if k in near and ok.any():         # only the spots nearest its wish, whatever room it leaves,
+                lo = far[ok].min() + near[k] / (x1 - x0)   # but a little further off, for the link line
+                ok &= (far >= lo) & (far <= lo + .06) if (ok & (far >= lo)).any() else far <= far[ok].min() + .06
             edge = shapely.distance(host.boundary, shapely.points(X[ok], Y[ok])) / (x1 - x0)
             spots.append((X[ok], Y[ok], far[ok], w, h, edge))
         tries = []
@@ -127,6 +133,11 @@ def main():
     def share(i, host):
         y, x = np.where(l == i); Y, X = np.where(l == host)
         return (x.mean() - X.min()) / np.ptp(X), (y.mean() - Y.min()) / np.ptp(Y)
+    def beside(i, host):                   # wish: the point of the sea nearest the piece it is linked to
+        j = next(k for k, m in enumerate(meta, 1) if m["nome"] == BESIDE[code[i]][0])
+        p = shapely.Point(shapely.shortest_line(poly[host], poly[j]).coords[0])
+        x0, y0, x1, y1 = poly[host].bounds
+        return (p.x - x0) / (x1 - x0), (p.y - y0) / (y1 - y0)
     inside = collections.defaultdict(list)
     for a, b in d["loops"]:
         i, host = (a, b) if b == OUT or b in poly else (b, a)
@@ -144,8 +155,10 @@ def main():
                 poly[host] = poly[host].difference(new[i])
             continue
         turn, wide = ALONG.get(code[host], (0, 1.15))
-        todo = [(i, SHARE_W.get(code[i], 1.7), *SHARED[code[i]]) if i in pairs else (i, wide, *share(i, host)) for i in items]
-        got = islands(poly[host], NOMES_MARES[code[host]]["pt"], todo, typical * ISLAND, turn=turn)
+        todo = [(i, SHARE_W.get(code[i], 1.7), *SHARED[code[i]]) if i in pairs
+                else (i, wide, *beside(i, host)) if code[i] in BESIDE else (i, wide, *share(i, host)) for i in items]
+        got = islands(poly[host], NOMES_MARES[code[host]]["pt"], todo, typical * ISLAND, turn=turn,
+                      near={i: BESIDE[code[i]][1] for i in items if code[i] in BESIDE})
         for i, q in got.items():
             poly[host] = poly[host].difference(q)
             if i in pairs:
@@ -194,7 +207,8 @@ def main():
     ring = max(getattr(ring, "geoms", [ring]), key=lambda q: q.area)
     # close together beside Australia, about as big as the Indian Ocean islands and as wide as the
     # Pacific's right side allows, so a long name fits on one line; New Zealand 84 tall
-    w = [84 if c == "NZ" else small for c in PACIFIC]
+    # every island but New Zealand halfway between the first size (square, Indian Ocean size) and the widest
+    w = [84 if c == "NZ" else PAC_TALL * small for c in PACIFIC]
     wide = RING - 26
     gap = small * .3
     run = sum(w) + gap * (len(w) - 1)
@@ -206,7 +220,8 @@ def main():
     for c, wc in zip(PACIFIC, w):
         y = at + wc / 2
         at += wc + gap
-        q = box(x - wide / 2, y - wc / 2, x + wide / 2, y + wc / 2)
+        half = wide / 2 if c == "NZ" else PAC_WIDE / 2
+        q = box(x - half, y - wc / 2, x + half, y + wc / 2)
         assert ring.contains(q.buffer(8)), c
         poly[main_id[c]] = q; ring = ring.difference(q)
     poly[OUT] = ring

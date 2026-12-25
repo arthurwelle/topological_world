@@ -58,7 +58,7 @@ section{align-self:start}
 .nomes{font-family:var(--fonte);text-anchor:middle;fill:var(--tinta);pointer-events:none}
 .retas .pais,.retas .lago{stroke-width:2.4;stroke-linejoin:miter}
 .mar{cursor:pointer;stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:color-mix(in srgb,var(--texto) 5%,var(--mar))}.mar[data-m=o_pac]{fill:var(--mar)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}.faixa{stroke:none}.disputa{fill:none;stroke:var(--linha);stroke-width:1.3;stroke-dasharray:5 4;pointer-events:none}.retas .disputa{stroke-width:2.4;stroke-dasharray:8 6}.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}.canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}.ponte{stroke:color-mix(in srgb,var(--texto) 55%,var(--mar));stroke-width:2.6;stroke-dasharray:.1 6}
-:root:lang(zh) .nomes .agua,:root:lang(ja) .nomes .agua,:root:lang(ar) .nomes .agua,:root:lang(ar) .nomes .nomemar,:root:lang(ar) .nomes .ilha{font-style:normal}
+:root:lang(zh) .nomes .agua,:root:lang(ja) .nomes .agua,:root:lang(ar) .nomes .agua,:root:lang(ar) .nomes .nomemar,:root:lang(ar) .nomes .ilha{font-style:normal}.nomes .corte{fill:rgb(from var(--linha) calc(255 - r) calc(255 - g) calc(255 - b));stroke:var(--linha);stroke-width:.24em;stroke-linejoin:round;paint-order:stroke}
 .mundo .pais{stroke-width:.5}.mundo circle{stroke-width:.8}
 .ativo .pais{opacity:.5}.ativo .pais.viz{opacity:1}
 .ativo .mar.viz{fill:color-mix(in srgb,var(--texto) 30%,var(--mar))}.ativo .mar.on{fill:color-mix(in srgb,var(--texto) 42%,var(--mar))}
