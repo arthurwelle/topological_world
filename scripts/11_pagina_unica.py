@@ -4,7 +4,7 @@ Run after 04, 09 and 14: python scripts/11_pagina_unica.py
 Reads mapa_ligado*.html, scripts/{modelo_unico.html,paletas.json,idiomas.py}; writes mapa_topologico.html.
 Names are placed again for every language, since their lengths differ.
 """
-import csv, html, importlib, itertools, json, multiprocessing, re, sys
+import csv, html, importlib, itertools, json, multiprocessing, re, sys, urllib.parse
 import shapely.affinity
 from shapely import make_valid
 import math
@@ -13,7 +13,7 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 import collections
 sys.path.insert(0, "scripts")
-from idiomas import HTML_LANG, ILHAS_NOMES, IDIOMAS, LUGARES, RTL, TEXTOS, nomes, quebras
+from idiomas import HTML_LANG, ILHAS_NOMES, IDIOMAS, LIGACOES, LUGARES, RTL, TEXTOS, nomes, quebras
 from mares import NOMES_MARES
 from paises import CONT, HACHURADOS, NOMES
 G = importlib.import_module("04_gera_saida")
@@ -117,7 +117,7 @@ def disputed(body, page, band=1.5):
         if parts:
             line = shapely.MultiLineString(parts)
             lines[m1.start()].append(line); lines[m2.start()].append(line)
-            out.append(f'<path class="disputa" d="{d_of(line)}"/>')
+            out.append(f'<path class="disputa" data-d="{" ".join(sorted((c1, c2)))}" d="{d_of(line)}"/>')
     tag = re.sub(r"\W", "", page)
     clips, edits = [], []
     for k, (m, c, g) in enumerate(found):
@@ -289,6 +289,32 @@ def clean(svg):
     return svg
 
 
+LINE = re.compile(r'<path class="(ponte|canal)" d="([^"]+)"><title>([^<]+)</title></path>|<path class="disputa" data-d="([^"]+)" d="([^"]+)"/>')
+
+
+def targets(svg):
+    """Page only: over every dotted or dashed line, a wider invisible line that the pointer can
+    find, keyed to its tooltip (data-k: a bridge, tunnel or canal; data-d: a disputed border)."""
+    hits = []
+    def sub(m):
+        if m[1]:
+            assert m[3] in LIGACOES, m[3]
+            hits.append(f'<path class="alvo" data-k="{m[3]}" d="{m[2]}"/>')
+            return f'<path class="{m[1]}" d="{m[2]}"/>'
+        hits.append(f'<path class="alvo" data-d="{m[4]}" d="{m[5]}"/>')
+        return m[0]
+    svg = LINE.sub(sub, svg)
+    return svg + (f'<g class="alvos">{"".join(hits)}</g>' if hits else "")
+
+
+def disputes():
+    """Name of each disputed border for the tooltip: the title of its Wikipedia article, in each language (else English)."""
+    wiki = json.load(open("dados/processados/disputas_wiki.json", encoding="utf8"))
+    title = lambda u: urllib.parse.unquote(u.rsplit("/", 1)[1]).replace("_", " ")
+    assert set(wiki) == {" ".join(sorted(p)) for p in DISPUTAS}
+    return {k: {l: title(v.get(l, v["en"])) for l in IDIOMAS} for k, v in wiki.items()}
+
+
 PROJ = json.load(open("dados/processados/projecoes.json"))
 
 
@@ -315,7 +341,7 @@ def main():
         assert defs in (None, d) and world in (None, w)
         defs, world = d, w
         maps.append(f'<svg class="topo{"" if key.startswith("circulo") else " retas"}" data-f="{key}" viewBox="{vb}" role="img"'
-                    f'{"" if key == DEFAULT else " hidden"}>{clean(body)}<g class="nomes"></g></svg>')
+                    f'{"" if key == DEFAULT else " hidden"}>{targets(clean(body))}<g class="nomes"></g></svg>')
         radios.append(f'<label><input type="radio" name="forma" value="{key}"{" checked" if key == DEFAULT else ""}>'
                       f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{icon}"/></svg><span data-t="f_{key}"></span></label>')
     tags = {f[0]: {} for f in FORMS}
@@ -336,7 +362,8 @@ def main():
             "PROJECOES": "".join(f'<option value="{k}"{" selected" if k == "goode" else ""} data-t="pj_{k}"></option>' for k in PROJ), "MUNDOS": worlds(),
             "IDIOMAS": "".join(f'<option value="{k}" lang="{HTML_LANG.get(k, k)}">{v}</option>' for k, v in IDIOMAS.items()),
             "DADOS": js({c: viz[c] for c in NOMES}),
-            "NOMES": js({l: nomes(l) for l in IDIOMAS}), "LUGARES": js(LUGARES), "TEXTOS": js(TEXTOS),
+            "NOMES": js({l: nomes(l) for l in IDIOMAS}), "LUGARES": js(LUGARES), "TEXTOS": js(TEXTOS), "DISPUTAS": js(disputes()),
+            "LIGACOES": js({k: {"a": a, "n": dict(zip(IDIOMAS, n)), "f": dict(zip(IDIOMAS, f))} for k, (a, n, f) in LIGACOES.items()}),
             "ETIQUETAS": js(tags), "MARES": js(json.load(open("dados/processados/mar_vizinhos.json"))), "NOMESMARES": js(NOMES_MARES), "HTMLLANG": js(HTML_LANG), "RTL": js(sorted(RTL)), "TEMAS": js(json.load(open("dados/processados/dados_tema.json", encoding="utf8")))}.items():
         assert t.count(f"%{k}%") == 1, k
         t = t.replace(f"%{k}%", v)

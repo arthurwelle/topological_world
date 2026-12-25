@@ -57,7 +57,7 @@ section{align-self:start}
 .hach{fill:url(#h);stroke:none;pointer-events:none}#h path{stroke:var(--tinta)}
 .nomes{font-family:var(--fonte);text-anchor:middle;fill:var(--tinta);pointer-events:none}
 .retas .pais,.retas .lago{stroke-width:2.4;stroke-linejoin:miter}
-.mar{cursor:pointer;stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:color-mix(in srgb,var(--texto) 5%,var(--mar))}.mar[data-m=o_pac]{fill:var(--mar)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}.faixa{stroke:none}.disputa{fill:none;stroke:var(--linha);stroke-width:1.3;stroke-dasharray:5 4;pointer-events:none}.retas .disputa{stroke-width:2.4;stroke-dasharray:8 6}.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}.canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}.ponte{stroke:color-mix(in srgb,var(--texto) 55%,var(--mar));stroke-width:2.6;stroke-dasharray:.1 6}
+.mar{cursor:pointer;stroke-width:2.4;fill:color-mix(in srgb,var(--texto) 11%,var(--mar))}.mar.oceano{fill:color-mix(in srgb,var(--texto) 5%,var(--mar))}.mar[data-m=o_pac]{fill:var(--mar)}.nomes .agua{fill:var(--texto);font-style:italic}.nomes .ilha{font-style:italic}.faixa{stroke:none}.disputa{fill:none;stroke:var(--linha);stroke-width:1.3;stroke-dasharray:5 4;pointer-events:none}.retas .disputa{stroke-width:2.4;stroke-dasharray:8 6}.canal,.ponte{fill:none;stroke-linecap:round;pointer-events:none}.alvos path{fill:none;stroke:transparent;stroke-width:14px;stroke-linecap:round;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:help}.alvos path:hover{stroke:color-mix(in srgb,var(--texto) 22%,transparent)}#dica{position:fixed;z-index:30;max-width:290px;padding:8px 11px;background:var(--mar);color:var(--texto);border:1px solid var(--linha);border-radius:6px;box-shadow:0 3px 12px rgb(0 0 0/.25);font-size:14px;line-height:1.35;pointer-events:none}#dica b{display:block;margin-bottom:2px}#dica small{display:block;margin-top:4px;opacity:.75}#dica[hidden]{display:none}.canal{stroke:#2f6fe4;stroke-width:3;stroke-dasharray:.1 6}.ponte{stroke:color-mix(in srgb,var(--texto) 55%,var(--mar));stroke-width:2.6;stroke-dasharray:.1 6}
 :root:lang(zh) .nomes .agua,:root:lang(ja) .nomes .agua,:root:lang(ar) .nomes .agua,:root:lang(ar) .nomes .nomemar,:root:lang(ar) .nomes .ilha{font-style:normal}.nomes .corte{fill:rgb(from var(--linha) calc(255 - r) calc(255 - g) calc(255 - b));stroke:var(--linha);stroke-width:.24em;stroke-linejoin:round;paint-order:stroke}
 .mundo .pais{stroke-width:.5}.mundo circle{stroke-width:.8}
 .ativo .pais{opacity:.5}.ativo .pais.viz{opacity:1}
@@ -100,9 +100,11 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 </main>
 </div>
 <a id="erro" target="_blank" rel="noopener" data-t="erro"></a>
+<div id="dica" role="tooltip" hidden></div>
 <script>
+// DS: name of each disputed border; LG: bridges, tunnels and canals (a: what they join, n: name, f: a fact);
 // M: countries (c) and seas (m) around each sea; NM: names of the seas; D: neighbours; N: names; L: detached parts; T: texts; E: labels [size, angle, x, [centre, first baseline], text], in the order of the pieces
-const D=%DADOS%,N=%NOMES%,L=%LUGARES%,T=%TEXTOS%,E=%ETIQUETAS%,H=%HTMLLANG%,RTL=%RTL%,M=%MARES%,NM=%NOMESMARES%,DT=%TEMAS%;
+const D=%DADOS%,N=%NOMES%,L=%LUGARES%,T=%TEXTOS%,DS=%DISPUTAS%,LG=%LIGACOES%,E=%ETIQUETAS%,H=%HTMLLANG%,RTL=%RTL%,M=%MARES%,NM=%NOMESMARES%,DT=%TEMAS%;
 const $=s=>document.getElementById(s),$$=s=>[...document.querySelectorAll(s)],raiz=document.documentElement;
 const todos=$$('.pais'),aguas=$$('.mar'),mapas=$$('.topo'),mundos=$$('.mundo'),proj=$('proj'),svgs=[...mapas,...mundos],formas=$$('[name=forma]'),cores=$('cores'),dado=$('dado'),idioma=$('idioma'),busca=$('busca'),info=$('info');
 const por={};todos.forEach(e=>(por[e.dataset.c]??=[]).push(e));
@@ -214,11 +216,30 @@ function procura(q,primeiro){
 busca.addEventListener('input',()=>{fixo=procura(chave(busca.value));mostra(fixo)});
 busca.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const c=procura(chave(busca.value),true);if(!c)return;fixo=c;busca.value=N[lang][c]||NM[c][lang];mostra(fixo)});
 const alvo=e=>e.target.closest&&e.target.closest('.pais,.mar'),codigo=p=>p.dataset.c||p.dataset.m;
+const dica=$('dica'),linha=e=>e.target.closest&&e.target.closest('.alvo');
 svgs.forEach(s=>{
   s.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const p=alvo(e);p?mostra(codigo(p),p):mostra(fixo)});
   s.addEventListener('pointerleave',()=>mostra(fixo));
-  s.addEventListener('click',e=>{const p=alvo(e);fixo=p&&codigo(p)!==fixo?codigo(p):null;mostra(fixo,fixo?p:null)});
+  s.addEventListener('click',e=>{const a=linha(e);if(a){poeDica(a,e.clientX,e.clientY);return}const p=alvo(e);fixo=p&&codigo(p)!==fixo?codigo(p):null;mostra(fixo,fixo?p:null)});
 });
+// tooltip of the dashed and dotted lines (disputed borders, bridges, tunnels, canals): hover, or tap on a touch screen
+function poeDica(a,x,y){
+  if(dica.hidden||dica.de!==a||dica.lang!==lang){
+    const t=T[lang],n=N[lang],el=(g,s)=>Object.assign(document.createElement(g),{textContent:s});let r;
+    if(a.dataset.d){const p=a.dataset.d.split(' ');r=[t.t_disputa,ordem(p.map(c=>n[c])).join(' – '),DS[a.dataset.d][lang],['small',t.d_fonte]]}
+    else{const k=LG[a.dataset.k],m=!!NM[k.a[0]],q=k.a.map(c=>m?NM[c][lang]:n[c]);r=[k.n[lang],troca(t.d_liga,{a:q[0],b:q[1]}),k.f[lang]];if(!m)r.push(['small',t.d_nao])}
+    dica.replaceChildren(el('b',r[0]),...r.slice(1).map(s=>Array.isArray(s)?el(...s):el('div',s)));
+    dica.de=a;dica.lang=lang;dica.hidden=false;
+  }
+  const w=dica.offsetWidth,h=dica.offsetHeight;
+  dica.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+'px';
+  dica.style.top=(y+18+h>innerHeight-8?Math.max(8,y-h-12):y+18)+'px';
+}
+svgs.forEach(s=>{
+  s.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const a=linha(e);if(a)poeDica(a,e.clientX,e.clientY);else dica.hidden=true});
+  s.addEventListener('pointerleave',()=>{dica.hidden=true});
+});
+document.addEventListener('pointerdown',e=>{if(!linha(e))dica.hidden=true});
 // address, in any order: #losango/noite/lang=de/BR (a two-letter code alone is a country)
 function endereco(inicio){
   const h=decodeURIComponent(location.hash.slice(1)).split('/').map(x=>x==='daltonismo'?'contraste':x),c=h.map(x=>x.toUpperCase()).find(x=>D[x]);

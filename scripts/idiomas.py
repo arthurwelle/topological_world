@@ -7,6 +7,47 @@ from paises import NOMES
 
 IDIOMAS = {"pt": "Português", "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch", "zh": "中文", "ja": "日本語", "ar": "العربية"}
 HTML_LANG = {"pt": "pt-BR", "zh": "zh-Hans"}
+# bridges, tunnels and canals drawn dotted on the maps with seas, for the tooltip: the name in the drawing (pt),
+# what it joins (countries, or seas for a canal), and its name and a short fact in each language (pt en es fr de zh ja ar)
+LIGACOES = {
+    "Eurotúnel": (("GB", "FR"),
+                  ["Eurotúnel", "Channel Tunnel", "Eurotúnel", "Tunnel sous la Manche", "Eurotunnel", "英法海底隧道", "英仏海峡トンネル", "نفق المانش"],
+                  ["Túnel ferroviário de 50 km, aberto em 1994.", "Rail tunnel, 50 km, opened in 1994.", "Túnel ferroviario de 50 km, abierto en 1994.",
+                   "Tunnel ferroviaire de 50 km, ouvert en 1994.", "Eisenbahntunnel, 50 km, eröffnet 1994.", "铁路隧道，长50公里，1994年通车。",
+                   "鉄道トンネル、全長50 km、1994年開通。", "نفق للسكك الحديدية طوله 50 كم، افتُتح عام 1994."]),
+    "Ponte do Øresund": (("DK", "SE"),
+                         ["Ponte do Øresund", "Øresund Bridge", "Puente de Øresund", "Pont de l’Øresund", "Öresundbrücke", "厄勒海峡大桥", "オーレスン橋", "جسر أوريسند"],
+                         ["Ponte e túnel, rodovia e ferrovia, 16 km, aberta em 2000.", "Bridge and tunnel for road and rail, 16 km, opened in 2000.",
+                          "Puente y túnel, carretera y ferrocarril, 16 km, abierto en 2000.", "Pont et tunnel, route et rail, 16 km, ouvert en 2000.",
+                          "Brücke und Tunnel für Straße und Bahn, 16 km, eröffnet 2000.", "公路铁路两用的桥梁和隧道，全长16公里，2000年通车。",
+                          "道路・鉄道の橋とトンネル、全長16 km、2000年開通。", "جسر ونفق للسيارات والقطارات طولهما 16 كم، افتُتحا عام 2000."]),
+    "Ponte Rei Fahd": (("BH", "SA"),
+                       ["Ponte Rei Fahd", "King Fahd Causeway", "Calzada del Rey Fahd", "Chaussée du roi Fahd", "König-Fahd-Damm", "法赫德国王大桥",
+                        "キング・ファハド・コーズウェイ", "جسر الملك فهد"],
+                       ["Pontes e aterros, rodovia, 25 km, aberta em 1986.", "Road bridges and embankments, 25 km, opened in 1986.",
+                        "Puentes y terraplenes, carretera, 25 km, abierta en 1986.", "Ponts et digues routiers, 25 km, ouverts en 1986.",
+                        "Straßenbrücken und Dämme, 25 km, eröffnet 1986.", "公路桥梁和堤道，全长25公里，1986年通车。",
+                        "道路の橋と盛土、全長25 km、1986年開通。", "جسور وطرق مردومة للسيارات طولها 25 كم، افتُتحت عام 1986."]),
+    "Passagens de Johor": (("SG", "MY"),
+                           ["Passagens de Johor", "Johor–Singapore crossings", "Pasos de Johor", "Passages de Johor", "Johor-Übergänge", "柔佛—新加坡通道",
+                            "ジョホール・シンガポール間の連絡路", "معابر جوهور"],
+                           ["Duas ligações rodoviárias: a Causeway (1924, 1 km, também ferrovia) e a Second Link (1998, 2 km).",
+                            "Two road links: the Causeway (1924, 1 km, also rail) and the Second Link (1998, 2 km).",
+                            "Dos enlaces por carretera: la Causeway (1924, 1 km, también ferrocarril) y el Second Link (1998, 2 km).",
+                            "Deux liaisons routières : la Causeway (1924, 1 km, aussi ferroviaire) et le Second Link (1998, 2 km).",
+                            "Zwei Straßenverbindungen: der Causeway (1924, 1 km, auch Bahn) und der Second Link (1998, 2 km).",
+                            "两条公路通道：新柔长堤（1924年，1公里，兼走铁路）和第二通道（1998年，2公里）。",
+                            "2本の道路：ジョホール・コーズウェイ（1924年、1 km、鉄道も通る）とセカンド・リンク（1998年、2 km）。",
+                            "رابطان بريان: الجسر البري (1924، كم واحد، وتمر به سكة حديد) والرابط الثاني (1998، 2 كم)."]),
+    "Canal do Panamá": (("m_car", "o_pac"),
+                        ["Canal do Panamá", "Panama Canal", "Canal de Panamá", "Canal de Panama", "Panamakanal", "巴拿马运河", "パナマ運河", "قناة بنما"],
+                        ["82 km, aberto em 1914.", "82 km, opened in 1914.", "82 km, abierto en 1914.", "82 km, ouvert en 1914.", "82 km, eröffnet 1914.",
+                         "全长82公里，1914年通航。", "全長82 km、1914年開通。", "طولها 82 كم، افتُتحت عام 1914."]),
+    "Canal de Suez": (("m_med", "m_ver"),
+                      ["Canal de Suez", "Suez Canal", "Canal de Suez", "Canal de Suez", "Sueskanal", "苏伊士运河", "スエズ運河", "قناة السويس"],
+                      ["193 km, aberto em 1869.", "193 km, opened in 1869.", "193 km, abierto en 1869.", "193 km, ouvert en 1869.", "193 km, eröffnet 1869.",
+                       "全长193公里，1869年通航。", "全長193 km、1869年開通。", "طولها 193 كم، افتُتحت عام 1869."]),
+}
 RTL = {"ar"}                                  # languages written right to left
 MLEDOZE = {"es": "spa", "fr": "fra", "de": "deu", "zh": "zho", "ja": "jpn", "ar": "ara"}
 par = lambda s: dict(x.strip().split("=") for x in s.split(";"))
@@ -241,6 +282,11 @@ _T = {
     "t_disputa": ["Fronteira disputada", "Disputed border", "Frontera disputada", "Frontière contestée", "Umstrittene Grenze", "有争议的边界", "係争中の国境"],
     "t_ponte": ["Ponte ou túnel entre países", "Bridge or tunnel between countries", "Puente o túnel entre países", "Pont ou tunnel entre pays",
                 "Brücke oder Tunnel zwischen Ländern", "国家之间的桥梁或隧道", "国と国を結ぶ橋・トンネル"],
+    "d_liga": ["Liga {a} e {b}.", "Links {a} and {b}.", "Une {a} y {b}.", "Relie {a} et {b}.", "Verbindet {a} und {b}.", "连接{a}和{b}。", "{a}と{b}を結ぶ。"],
+    "d_nao": ["Não conta como fronteira.", "Not counted as a border.", "No cuenta como frontera.", "Ne compte pas comme frontière.",
+              "Zählt nicht als Grenze.", "不算作边界。", "国境には数えない。"],
+    "d_fonte": ["Fonte: Esri Vector Basemaps (2024).", "Source: Esri Vector Basemaps (2024).", "Fuente: Esri Vector Basemaps (2024).",
+                "Source : Esri Vector Basemaps (2024).", "Quelle: Esri Vector Basemaps (2024).", "来源：Esri Vector Basemaps（2024）。", "出典：Esri Vector Basemaps（2024年）。"],
     "t_canal": ["Canal entre mares", "Canal between seas", "Canal entre mares", "Canal entre mers", "Kanal zwischen Meeren", "连接海洋的运河", "海と海を結ぶ運河"],
     "cred_proprio": ["Desenho próprio, calculado a partir da rede de fronteiras. Fronteiras: mledoze/countries (ODbL). Fronteiras disputadas: Esri Vector Basemaps (2024). Posições iniciais e mapa comum: Natural Earth. Ideia original: The Topologist's Map of the World, de Tom Comerford (2020).",
                      "Original drawing, computed from the network of borders. Borders: mledoze/countries (ODbL). Disputed borders: Esri Vector Basemaps (2024). Starting positions and ordinary map: Natural Earth. Original idea: The Topologist's Map of the World, by Tom Comerford (2020).",
@@ -258,6 +304,7 @@ _T = {
                      "配置は Tom Comerford「The Topologist's Map of the World」（2020年）に基づき、描き直して修正しました。国境データ：mledoze/countries（ODbL）。係争中の国境：Esri Vector Basemaps（2024年）。通常の地図：Natural Earth。"],
 }
 _AR = {'titulo': 'خريطة طوبولوجية للعالم', 'intro': 'المهم فقط من يجاور من. الحجم والشكل والمسافة لا تعني شيئًا. مرِّر المؤشر فوق دولة لترى موقعها في الخريطة الأخرى، وانقر لتثبيت الاختيار.', 'controles': 'الإعدادات', 'mostrar': 'إظهار الإعدادات', 'ocultar': 'إخفاء الإعدادات', 'poster': 'تنزيل الملصق (A1)', 'poster_pdf': 'حفظ PDF', 'poster_dica': 'في نافذة الطباعة اختر «حفظ بتنسيق PDF» والهوامش «بلا». يتبع الملصق الشكل والألوان واللغة المختارة في الخريطة.', 'voltar': 'العودة إلى الخريطة', 'erro': 'وجدت خطأ؟', 'metodo': 'المنهجية', 'idioma': 'اللغة', 'formato': 'الشكل', 'cores': 'الألوان', 'buscar': 'ابحث عن دولة', 'f_diagonais': 'مربع بأقطار', 'f_quadrado': 'مربع', 'f_losango': 'معيَّن', 'f_retangulo': 'مستطيل', 'f_circulo': 'دائرة', 'f_circulo_mares': 'دائرة مع البحار والمحيطات', 'f_mares': 'مع البحار والمحيطات', 'ilhas_mares': 'يحيط المحيط الهادئ بكل ما عداه. تقع كل جزيرة داخل بحرها، ولا يُوصَل أي جزء من دولة عبر الماء. لذلك تصبح ألاسكا وأيرلندا الشمالية وأربعة أجزاء أخرى هنا قطعًا مستقلة، وهو ما لا يحدث في الخرائط البرية وحدها. حدود البحار مأخوذة من Natural Earth، مع ضم البحار الصغيرة إلى الكبيرة.', 'costa': 'الساحل: {l}.', 'mar_p': '{n} دول ساحلية: {l}.', 'mar_0': 'لا توجد دولة ساحلية.', 'mar_m': 'يتصل بـ: {l}.', 'p_atlas': 'أطلس', 'p_papel': 'ورق', 'p_noite': 'ليل', 'p_pastel': 'باستيل', 'p_modernista': 'حداثي', 'p_contraste': 'تباين', 'p_cinza': 'رمادي', 'p_areia': 'رمل', 'p_vinho': 'نبيذي', 'p_outono': 'خريف', 'comum': 'خريطة العالم المعتادة', 'projecao': 'الإسقاط', 'pj_equalearth': 'Equal Earth', 'pj_winkel': 'فينكل تريبل', 'pj_robinson': 'روبنسون', 'pj_goode': 'غود المتجانس', 'pj_dymaxion': 'ديماكسيون (فولر)', 'pj_imago': 'إيماغو (على غرار AuthaGraph)', 'pn_equalearth': 'المساحات بنسبها الحقيقية؛ شجعت الجمعية العامة للأمم المتحدة على استخدامه في سبتمبر 2026.', 'pn_winkel': 'حل وسط بين المساحات والزوايا والمسافات؛ معتمد لدى ناشيونال جيوغرافيك منذ 1998.', 'pn_robinson': 'حل وسط رُسم بالعين (1963): لا المساحات ولا الزوايا دقيقة، لكن الأشكال مألوفة.', 'pn_goode': 'مساحات دقيقة؛ تُقطع المحيطات كي تقل تشوهات القارات.', 'pn_dymaxion': 'الكرة الأرضية مفرودة على عشريني الوجوه (باكمينستر فولر): القارات شبه كاملة، والشمال ليس في الأعلى.', 'pn_imago': 'نسخة مفتوحة (كونيمونه، 2017) من AuthaGraph لهاجيمي ناروكاوا: رباعي سطوح مفرود في مستطيل.', 'nenhum': 'لم تُختر أي دولة.', 'sem': 'لا حدود برية.', 'viz1': 'جار واحد: {l}.', 'vizn': '{n} جيران: {l}.', 'peca': 'الجزء: {p}. ', 'sep': '، ', 'asia': 'آسيا', 'europa': 'أوروبا', 'africa': 'أفريقيا', 'americas': 'الأمريكتان', 'oceania': 'أوقيانوسيا', 'fora': 'خارج قائمة الأمم المتحدة', 'caspio': 'بحر قزوين', 'regras': 'تشمل الخريطة الدول الأعضاء في الأمم المتحدة وعددها 193، والفاتيكان وفلسطين (دولتان مراقبتان)، إضافة إلى كوسوفو وتايوان والصحراء الغربية. تظهر أرض الصومال داخل الصومال. الأقاليم المنفصلة عن دولتها تُرسم جزءًا مستقلًا حين تنشئ حدودًا لم تكن لتوجد بدونها، مثل غويانا الفرنسية وكالينينغراد. الجسور والأنفاق لا تُحسب حدودًا.', 'ilhas': 'مواقع الجزر على الحافة تقريبية فقط.', 'dados': 'بعض البيانات', 'continentes': 'القارات', 'sem_dado': 'لا بيانات', 't_disputa': 'حدود متنازع عليها', 't_ponte': 'جسر أو نفق بين دولتين', 't_canal': 'قناة بين بحرين', 'cred_proprio': "رسم أصلي محسوب من شبكة الحدود. الحدود: mledoze/countries (ODbL). الحدود المتنازع عليها: Esri Vector Basemaps (2024). المواقع الأولية والخريطة المعتادة: Natural Earth. الفكرة الأصلية: The Topologist's Map of the World لتوم كومرفورد (2020).", 'cred_circulo': "التوزيع مأخوذ من The Topologist's Map of the World لتوم كومرفورد (2020)، أُعيد رسمه وصُحِّح. الحدود: mledoze/countries (ODbL). الحدود المتنازع عليها: Esri Vector Basemaps (2024). الخريطة المعتادة: Natural Earth."}
+_AR.update(d_liga="يربط {a} و{b}.", d_nao="لا يُحتسب حدودًا.", d_fonte="المصدر: Esri Vector Basemaps (2024).")
 _AR.update(pm_lado="الخريطة والعنوان جنبًا إلى جنب", pm_topo="العنوان في الأعلى والخريطة بعرض الصفحة")
 for _k, _v in _AR.items():
     if len(_T[_k]) < len(IDIOMAS):
