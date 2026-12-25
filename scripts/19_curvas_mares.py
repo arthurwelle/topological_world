@@ -38,6 +38,13 @@ BIG_PACIFIC = {"NZ": 2}                    # Pacific islands drawn larger than t
 WARP = ("m_okh", 22, 30)                  # thin sea on the rim, how far the land beside it moves in, half-width in degrees
 WARP_AT = None
 MOVE_BORDER = {}                          # e.g. {("DO", "HT"): 6}: the first piece takes this much of the second, along their whole border
+# Ireland beside Great Britain: the option used by each map (square, circle); env TOPO_IE=0 leaves Ireland where the placer put it
+IE_CHOICE = {False: "2", True: "1"}
+SL = range(-200, 201, 20)
+IE_OPTIONS = {"1": dict(k=1.0, least=1.0, push=True, close=20, slide=SL),    # Britain slides along the North Sea, Ireland as it is
+              "2": dict(k=.85, least=.85, push=True, close=20, slide=SL),   # Ireland a little smaller
+              "3": dict(k=.7, least=.7, push=True, close=20, slide=SL,      # square: smaller still; circle: larger
+                        circle=dict(k=1.3, least=1.3))}
 LK_ON_LINE = True                          # the bay/ocean border drawn straight, end to end, and Sri Lanka laid across it
 INTO = {}                                  # e.g. {"m_okh": ("RU", 34, 170)}: thin seas on the rim made thicker: a band of a large neighbour along the rim
                                           # (neighbour, band thickness, reach along the rim), so the name is larger
@@ -356,6 +363,7 @@ def main(style):
         for j in [i] + ([pairs[i][0]] if i in pairs else []):
             new[j] = shapely.affinity.translate(new[j], dx, dy)
     poly.update(new)
+    ireland_near(poly, code, main_id, pairs, True)
     # Sri Lanka: on the Bay of Bengal's edge but as far from the Arabian Sea as the ocean allows,
     # so it is not read as touching it
     lk, ind, ben, ara = (main_id[k] for k in ("LK", "o_ind", "m_ben", "m_ara"))
@@ -516,6 +524,139 @@ def straight_bay(poly, ind, ben, lk, ara, c, r):
     g = new_ben.difference(disc); poly[ben] = max(getattr(g, "geoms", [g]), key=lambda z: z.area)
     poly[lk] = disc
     g = whole.difference(poly[ben]).difference(disc); poly[ind] = max(getattr(g, "geoms", [g]), key=lambda z: z.area)
+
+
+def slide_britain(poly, uk, atl, nor, t, gap):
+    """Britain moved t units along the border of the Atlantic and the North Sea (both seas keep
+    touching it); its old place goes to the two seas, split by the straight line across it."""
+    old = poly[uk]
+    seg = poly[atl].buffer(.05).intersection(poly[nor].boundary)
+    seg = [g for g in getattr(seg, "geoms", [seg]) if g.geom_type == "LineString" and g.length > .5]
+    seg = shapely.ops.linemerge(seg)
+    seg = [g for g in getattr(seg, "geoms", [seg]) if g.distance(old) < 1]
+    ends = [Point(g.coords[k]) for g in seg for k in (0, -1)]
+    ends = sorted(ends, key=lambda q: q.distance(old))[:2]
+    c = old.centroid
+    path = shapely.ops.linemerge(seg + [LineString([ends[0], c, ends[1]])])
+    if path.geom_type != "LineString":
+        return None
+    at = path.project(c) + t
+    if not 0 <= at <= path.length:
+        return None
+    q = path.interpolate(at)
+    new = shapely.affinity.translate(old, q.x - c.x, q.y - c.y)
+    room = unary_union([poly[atl], poly[nor], old])
+    if not room.contains(new.buffer(gap)):
+        return None
+    chord = LineString(ends)
+    cut = shapely.ops.split(old, shapely.affinity.scale(chord, 4, 4))
+    out = dict(poly)
+    A, N = poly[atl], poly[nor]
+    for g in cut.geoms:
+        if g.buffer(.1).intersection(poly[atl].boundary).length >= g.buffer(.1).intersection(poly[nor].boundary).length:
+            A = A.union(g)
+        else:
+            N = N.union(g)
+    for j, g in ((atl, A), (nor, N)):
+        g = g.difference(new)
+        parts = sorted(getattr(g, "geoms", [g]), key=lambda z: -z.area)
+        if len(parts) > 1 and parts[1].area > 5:     # Britain may not cut a sea in two
+            return None
+        out[j] = parts[0]
+    out[uk] = new
+    return out
+
+
+def ireland_spot(poly, ie, ni, uk, sea, isl, opt, round_, gap):
+    """The spot for Ireland nearest Britain: (distance, x, y, turn, island in the way, scale)."""
+    group = unary_union([poly[ie], poly[ni]])
+    c0 = group.centroid
+    north = poly[opt["nor"]]
+    core = poly[uk].intersection(north.buffer(opt["core"])) if "core" in opt else poly[uk]
+    region = unary_union([poly[sea], group.buffer(.01), poly[uk].difference(core)]
+                         + ([poly[j] for j in isl] if opt.get("push") else []))
+    x0, y0, x1, y1 = poly[uk].buffer(opt.get("reach", 260)).intersection(region.envelope).bounds
+    X, Y = np.meshgrid(np.arange(x0, x1, 2.), np.arange(y0, y1, 2.)); X, Y = X.ravel(), Y.ravel()
+    P = shapely.points(X, Y)
+    inside = shapely.contains(region, P)
+    X, Y, P = X[inside], Y[inside], P[inside]
+    d = shapely.distance(core, P)
+    best = first = None
+    for k in np.arange(opt["k"], opt.get("least", .6) - .01, -.05):
+        best = None
+        base = unary_union([shapely.affinity.scale(poly[j], k, k, origin=c0) for j in (ie, ni)])
+        for rot in ((0,) if round_ else opt.get("rots", (0, 45, 90, 135))):
+            shape = shapely.affinity.rotate(base, rot, origin=c0).buffer(gap, join_style="mitre")
+            xy = np.asarray(shape.exterior.coords) - [c0.x, c0.y]
+            cand = shapely.polygons(xy[None] + np.stack([X, Y], 1)[:, None])
+            ok = shapely.contains(region, cand)
+            for n in np.argsort(np.where(ok, d, np.inf))[:200]:
+                if not ok[n]:
+                    break
+                hit = [j for j in isl if cand[n].intersects(poly[j])]
+                if len(hit) > 1 or (hit and poly[hit[0]].area > group.area * 1.1):
+                    continue
+                if best is None or d[n] < best[0]:
+                    best = (d[n], X[n], Y[n], rot, hit, k, core, region)
+                break
+        first = first or best
+        if best and best[0] <= opt.get("close", 1e9):
+            return best
+    return first
+
+
+def ireland_near(poly, code, main_id, pairs, round_, gap=11):
+    """Move Ireland (with Northern Ireland) next to Great Britain, Northern Ireland facing it."""
+    import os
+    choice = os.environ.get("TOPO_IE", IE_CHOICE[round_])
+    opt = IE_OPTIONS.get(choice)
+    if not opt:
+        return
+    opt = dict(opt, **opt.get("circle" if round_ else "square", {}))
+    ie, uk = main_id["IE"], main_id["GB"]
+    ni, sea = pairs[ie]
+    nor = opt["nor"] = main_id["m_nor"]
+    holes = [Polygon(h) for h in poly[sea].interiors]
+    isl = [j for j in poly if j not in (ie, ni, sea) and any(h.contains(poly[j].representative_point()) for h in holes)]
+    tries = [(0, poly)]
+    for t in opt.get("slide", ()):
+        p2 = slide_britain(poly, uk, sea, nor, t, gap)
+        if p2:
+            tries.append((t, p2))
+    found = []
+    for t, p2 in tries:
+        b = ireland_spot(p2, ie, ni, uk, sea, isl, opt, round_, gap)
+        if b:
+            found.append((b[0] + .3 * abs(t), t, p2, b))
+            print("  deslize", t, "distancia", round(b[0], 1), "tamanho", round(b[5], 2))
+    _, t, p2, best = min(found, key=lambda f: f[0])
+    poly.update(p2)
+    dist, x, y, rot, hit, k, core, region = best
+    c0 = unary_union([poly[ie], poly[ni]]).centroid
+    moved = {}
+    for j in (ie, ni):
+        g = shapely.affinity.rotate(shapely.affinity.scale(poly[j], k, k, origin=c0), rot, origin=c0)
+        moved[j] = shapely.affinity.translate(g, x - c0.x, y - c0.y)
+    # Northern Ireland on the side facing Britain: discs turn freely, boxes by half turns
+    c = Point(x, y)
+    tp = shapely.ops.nearest_points(core, c)[0]
+    want = math.atan2(tp.y - y, tp.x - x)
+    a, bb = moved[ie].centroid, moved[ni].centroid
+    turn = math.degrees(want - math.atan2(bb.y - a.y, bb.x - a.x))
+    if not round_:
+        turn = 180 * round(turn / 180)
+    for j in (ie, ni):
+        moved[j] = shapely.affinity.rotate(moved[j], turn, origin=c)
+    for j in hit:
+        g = poly[j]
+        poly[j] = shapely.affinity.translate(g, c0.x - g.centroid.x, c0.y - g.centroid.y)
+    g = poly[uk].difference(unary_union(list(moved.values())).buffer(gap))
+    poly[uk] = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+    new_sea = region.difference(unary_union(list(moved.values()) + [poly[j] for j in isl] + [poly[uk]]))
+    poly[sea] = max(getattr(new_sea, "geoms", [new_sea]), key=lambda q: q.area)
+    poly.update(moved)
+    print("Irlanda junto ao Reino Unido: opcao", choice, "deslize", t, "distancia", round(dist, 1),
+          "tamanho", round(k, 2), "girada", rot, "trocou de lugar com", [code[j] for j in hit])
 
 
 def move_border(poly, main_id, moves):

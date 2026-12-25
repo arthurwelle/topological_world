@@ -187,6 +187,7 @@ def main():
             new[j] = shapely.affinity.translate(new[j], dx, dy)
     poly[sea] = poly[sea].union(before).difference(unary_union([new[j] for j in moved]))   # the sea fills the old places
     poly.update(new)
+    M19.ireland_near(poly, code, main_id, pairs, False)
     ind = main_id["o_ind"]
     small = float(np.median([math.sqrt(new[i].area) for i, h in seas_of.items() if h == ind and i not in pairs]))
     tiny = min(new[i].bounds[2] - new[i].bounds[0] for i in seas_of if i not in pairs)
