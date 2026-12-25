@@ -48,6 +48,20 @@ LIGACOES = {
                       ["193 km, aberto em 1869.", "193 km, opened in 1869.", "193 km, abierto en 1869.", "193 km, ouvert en 1869.", "193 km, eröffnet 1869.",
                        "全长193公里，1869年通航。", "全長193 km、1869年開通。", "طولها 193 كم، افتُتحت عام 1869."]),
 }
+# other names accepted in the challenge, besides the name in every language: short forms, old names, common mistakes
+APELIDOS = {
+    "US": ["USA", "EUA", "EEUU", "America", "United States of America", "Estados Unidos da América"],
+    "GB": ["UK", "Inglaterra", "England", "Grã-Bretanha", "Great Britain", "Britain", "Grande-Bretagne", "Großbritannien", "Gran Bretaña"],
+    "NL": ["Holanda", "Holland", "Hollande"], "CZ": ["República Tcheca", "Czech Republic", "Chequia", "Tschechische Republik"],
+    "MM": ["Burma", "Birmânia", "Birmania", "Birmanie"], "CI": ["Ivory Coast", "Côte d’Ivoire", "Cote d'Ivoire", "Elfenbeinküste"],
+    "SZ": ["Swaziland", "Suazilândia", "Suazilandia"], "MK": ["Macedônia", "Macedonia", "Macédoine", "Mazedonien"], "TR": ["Turkey", "Turquie", "Türkei"],
+    "CV": ["Cape Verde", "Cap-Vert"], "TL": ["East Timor", "Timor Leste", "Timor Oriental"], "CD": ["RDC", "DRC", "Zaire", "Congo-Kinshasa"],
+    "CG": ["Congo-Brazzaville"], "VA": ["Vatican", "Vaticano", "Santa Sé", "Holy See", "Vatikan"], "AE": ["UAE", "EAU", "Emirados", "Emiratos"],
+    "CF": ["RCA", "CAR"], "BA": ["Bósnia", "Bosnia"], "IR": ["Pérsia", "Persia"], "LK": ["Ceilão", "Ceylon"], "BY": ["Bielorrússia", "Bielorrusia", "Biélorussie", "Weißrussland"],
+    "TW": ["Formosa"], "KP": ["North Korea"], "KR": ["South Korea"], "DO": ["Dominicana"], "VN": ["Vietname"], "MD": ["Moldávia"],
+    "PS": ["Palestine", "Palestina"], "GQ": ["Equatorial Guinea"], "ST": ["São Tomé", "Sao Tome"], "KN": ["São Cristóvão", "Saint Kitts"],
+    "VC": ["São Vicente", "Saint Vincent"], "AG": ["Antígua", "Antigua"], "TT": ["Trinidad"], "BH": ["Barém"], "KG": ["Quirguízia", "Kirghizia"],
+}
 RTL = {"ar"}                                  # languages written right to left
 MLEDOZE = {"es": "spa", "fr": "fra", "de": "deu", "zh": "zho", "ja": "jpn", "ar": "ara"}
 par = lambda s: dict(x.strip().split("=") for x in s.split(";"))
@@ -282,6 +296,31 @@ _T = {
     "t_disputa": ["Fronteira disputada", "Disputed border", "Frontera disputada", "Frontière contestée", "Umstrittene Grenze", "有争议的边界", "係争中の国境"],
     "t_ponte": ["Ponte ou túnel entre países", "Bridge or tunnel between countries", "Puente o túnel entre países", "Pont ou tunnel entre pays",
                 "Brücke oder Tunnel zwischen Ländern", "国家之间的桥梁或隧道", "国と国を結ぶ橋・トンネル"],
+    "desafio": ["Desafio", "Challenge", "Desafío", "Défi", "Herausforderung", "挑战", "チャレンジ"],
+    "d_intro": ["Os nomes somem. Clique num país ou mar e escreva o nome, em qualquer língua.", "The names disappear. Click a country or a sea and type its name, in any language.",
+                "Los nombres desaparecen. Haz clic en un país o un mar y escribe su nombre, en cualquier idioma.",
+                "Les noms disparaissent. Cliquez sur un pays ou une mer et écrivez son nom, dans n’importe quelle langue.",
+                "Die Namen verschwinden. Klicke auf ein Land oder ein Meer und schreibe seinen Namen, in einer beliebigen Sprache.",
+                "名称会隐藏。点击一个国家或海洋，用任何语言写出它的名字。", "名前が消えます。国や海をクリックして、好きな言語で名前を入力してください。"],
+    "d_pergunta_mar": ["Que mar é este?", "Which sea is this?", "¿Qué mar es este?", "Quelle est cette mer ?", "Welches Meer ist das?", "这是哪片海？", "この海は？"],
+    "d_mares": ["Mares e oceanos: {a} de {t}", "Seas and oceans: {a} of {t}", "Mares y océanos: {a} de {t}", "Mers et océans : {a} sur {t}", "Meere und Ozeane: {a} von {t}",
+                "海洋：{t}个中已答出{a}个", "海：{t}中{a}"],
+    "d_pergunta": ["Que país é este?", "Which country is this?", "¿Qué país es este?", "Quel est ce pays ?", "Welches Land ist das?", "这是哪个国家？", "この国は？"],
+    "d_responder": ["Responder", "Answer", "Responder", "Répondre", "Antworten", "回答", "答える"],
+    "d_mostrar": ["Mostrar resposta", "Show answer", "Mostrar respuesta", "Voir la réponse", "Lösung zeigen", "显示答案", "答えを見る"],
+    "d_certo": ["Certo: {n}.", "Right: {n}.", "Correcto: {n}.", "Exact : {n}.", "Richtig: {n}.", "答对了：{n}。", "正解：{n}。"],
+    "d_errado": ["Não é. Tente de novo.", "Not quite. Try again.", "No es. Inténtalo de nuevo.", "Ce n’est pas ça. Réessayez.", "Leider nicht. Versuch es noch einmal.",
+                 "不对，再试一次。", "違います。もう一度どうぞ。"],
+    "d_outro": ["Não: {n} fica em outro lugar.", "No: {n} is somewhere else.", "No: {n} está en otro lugar.", "Non : {n} est ailleurs.", "Nein: {n} liegt woanders.",
+                "不对：{n}在别处。", "違います：{n}は別の場所です。"],
+    "d_era": ["Era {n}.", "It was {n}.", "Era {n}.", "C’était {n}.", "Es war {n}.", "答案是{n}。", "正解は{n}でした。"],
+    "d_achado": ["{n}: já encontrado.", "{n}: already found.", "{n}: ya encontrado.", "{n} : déjà trouvé.", "{n}: schon gefunden.", "{n}：已经答出。", "{n}：正解済み。"],
+    "d_placar": ["{a} de {t} países", "{a} of {t} countries", "{a} de {t} países", "{a} pays sur {t}", "{a} von {t} Ländern", "{t}个国家中已答出{a}个", "{t}か国中{a}か国"],
+    "d_erros": ["Erros: {e} · respostas vistas: {r}", "Wrong guesses: {e} · answers shown: {r}", "Errores: {e} · respuestas vistas: {r}",
+                "Erreurs : {e} · réponses vues : {r}", "Fehlversuche: {e} · gezeigte Lösungen: {r}", "答错：{e} · 看过答案：{r}", "不正解：{e} · 答えを見た数：{r}"],
+    "d_recomeca": ["Recomeçar", "Start over", "Empezar de nuevo", "Recommencer", "Neu anfangen", "重新开始", "最初から"],
+    "d_fim": ["Todos os países! Parabéns.", "Every country! Well done.", "¡Todos los países! Enhorabuena.", "Tous les pays ! Bravo.", "Alle Länder! Glückwunsch.",
+              "全部答完！太棒了。", "全部の国を当てました！おめでとう。"],
     "escritos": ["Nomes no mapa", "Names on the map", "Nombres en el mapa", "Noms sur la carte", "Namen auf der Karte", "地图上的名称", "地図上の名前"],
     "d_liga": ["Liga {a} e {b}.", "Links {a} and {b}.", "Une {a} y {b}.", "Relie {a} et {b}.", "Verbindet {a} und {b}.", "连接{a}和{b}。", "{a}と{b}を結ぶ。"],
     "d_nao": ["Não conta como fronteira.", "Not counted as a border.", "No cuenta como frontera.", "Ne compte pas comme frontière.",
@@ -305,6 +344,10 @@ _T = {
                      "配置は Tom Comerford「The Topologist's Map of the World」（2020年）に基づき、描き直して修正しました。国境データ：mledoze/countries（ODbL）。係争中の国境：Esri Vector Basemaps（2024年）。通常の地図：Natural Earth。"],
 }
 _AR = {'titulo': 'خريطة طوبولوجية للعالم', 'intro': 'المهم فقط من يجاور من. الحجم والشكل والمسافة لا تعني شيئًا. مرِّر المؤشر فوق دولة لترى موقعها في الخريطة الأخرى، وانقر لتثبيت الاختيار.', 'controles': 'الإعدادات', 'mostrar': 'إظهار الإعدادات', 'ocultar': 'إخفاء الإعدادات', 'poster': 'تنزيل الملصق (A1)', 'poster_pdf': 'حفظ PDF', 'poster_dica': 'في نافذة الطباعة اختر «حفظ بتنسيق PDF» والهوامش «بلا». يتبع الملصق الشكل والألوان واللغة المختارة في الخريطة.', 'voltar': 'العودة إلى الخريطة', 'erro': 'وجدت خطأ؟', 'metodo': 'المنهجية', 'idioma': 'اللغة', 'formato': 'الشكل', 'cores': 'الألوان', 'buscar': 'ابحث عن دولة', 'f_diagonais': 'مربع بأقطار', 'f_quadrado': 'مربع', 'f_losango': 'معيَّن', 'f_retangulo': 'مستطيل', 'f_circulo': 'دائرة', 'f_circulo_mares': 'دائرة مع البحار والمحيطات', 'f_mares': 'مع البحار والمحيطات', 'ilhas_mares': 'يحيط المحيط الهادئ بكل ما عداه. تقع كل جزيرة داخل بحرها، ولا يُوصَل أي جزء من دولة عبر الماء. لذلك تصبح ألاسكا وأيرلندا الشمالية وأربعة أجزاء أخرى هنا قطعًا مستقلة، وهو ما لا يحدث في الخرائط البرية وحدها. حدود البحار مأخوذة من Natural Earth، مع ضم البحار الصغيرة إلى الكبيرة.', 'costa': 'الساحل: {l}.', 'mar_p': '{n} دول ساحلية: {l}.', 'mar_0': 'لا توجد دولة ساحلية.', 'mar_m': 'يتصل بـ: {l}.', 'p_atlas': 'أطلس', 'p_papel': 'ورق', 'p_noite': 'ليل', 'p_pastel': 'باستيل', 'p_modernista': 'حداثي', 'p_contraste': 'تباين', 'p_cinza': 'رمادي', 'p_areia': 'رمل', 'p_vinho': 'نبيذي', 'p_outono': 'خريف', 'comum': 'خريطة العالم المعتادة', 'projecao': 'الإسقاط', 'pj_equalearth': 'Equal Earth', 'pj_winkel': 'فينكل تريبل', 'pj_robinson': 'روبنسون', 'pj_goode': 'غود المتجانس', 'pj_dymaxion': 'ديماكسيون (فولر)', 'pj_imago': 'إيماغو (على غرار AuthaGraph)', 'pn_equalearth': 'المساحات بنسبها الحقيقية؛ شجعت الجمعية العامة للأمم المتحدة على استخدامه في سبتمبر 2026.', 'pn_winkel': 'حل وسط بين المساحات والزوايا والمسافات؛ معتمد لدى ناشيونال جيوغرافيك منذ 1998.', 'pn_robinson': 'حل وسط رُسم بالعين (1963): لا المساحات ولا الزوايا دقيقة، لكن الأشكال مألوفة.', 'pn_goode': 'مساحات دقيقة؛ تُقطع المحيطات كي تقل تشوهات القارات.', 'pn_dymaxion': 'الكرة الأرضية مفرودة على عشريني الوجوه (باكمينستر فولر): القارات شبه كاملة، والشمال ليس في الأعلى.', 'pn_imago': 'نسخة مفتوحة (كونيمونه، 2017) من AuthaGraph لهاجيمي ناروكاوا: رباعي سطوح مفرود في مستطيل.', 'nenhum': 'لم تُختر أي دولة.', 'sem': 'لا حدود برية.', 'viz1': 'جار واحد: {l}.', 'vizn': '{n} جيران: {l}.', 'peca': 'الجزء: {p}. ', 'sep': '، ', 'asia': 'آسيا', 'europa': 'أوروبا', 'africa': 'أفريقيا', 'americas': 'الأمريكتان', 'oceania': 'أوقيانوسيا', 'fora': 'خارج قائمة الأمم المتحدة', 'caspio': 'بحر قزوين', 'regras': 'تشمل الخريطة الدول الأعضاء في الأمم المتحدة وعددها 193، والفاتيكان وفلسطين (دولتان مراقبتان)، إضافة إلى كوسوفو وتايوان والصحراء الغربية. تظهر أرض الصومال داخل الصومال. الأقاليم المنفصلة عن دولتها تُرسم جزءًا مستقلًا حين تنشئ حدودًا لم تكن لتوجد بدونها، مثل غويانا الفرنسية وكالينينغراد. الجسور والأنفاق لا تُحسب حدودًا.', 'ilhas': 'مواقع الجزر على الحافة تقريبية فقط.', 'dados': 'بعض البيانات', 'continentes': 'القارات', 'sem_dado': 'لا بيانات', 't_disputa': 'حدود متنازع عليها', 't_ponte': 'جسر أو نفق بين دولتين', 't_canal': 'قناة بين بحرين', 'cred_proprio': "رسم أصلي محسوب من شبكة الحدود. الحدود: mledoze/countries (ODbL). الحدود المتنازع عليها: Esri Vector Basemaps (2024). المواقع الأولية والخريطة المعتادة: Natural Earth. الفكرة الأصلية: The Topologist's Map of the World لتوم كومرفورد (2020).", 'cred_circulo': "التوزيع مأخوذ من The Topologist's Map of the World لتوم كومرفورد (2020)، أُعيد رسمه وصُحِّح. الحدود: mledoze/countries (ODbL). الحدود المتنازع عليها: Esri Vector Basemaps (2024). الخريطة المعتادة: Natural Earth."}
+_AR.update(desafio="تحدٍّ", d_intro="تختفي الأسماء. انقر على دولة أو بحر واكتب اسمه بأي لغة.", d_pergunta_mar="ما هذا البحر؟", d_mares="البحار والمحيطات: {a} من {t}", d_pergunta="ما هذه الدولة؟", d_responder="أجب",
+           d_mostrar="أظهر الإجابة", d_certo="صحيح: {n}.", d_errado="ليست هي. حاول مرة أخرى.", d_outro="لا: {n} في مكان آخر.", d_era="كانت {n}.",
+           d_achado="{n}: عُثر عليها من قبل.", d_placar="{a} من {t} دولة", d_erros="أخطاء: {e} · إجابات معروضة: {r}", d_recomeca="ابدأ من جديد",
+           d_fim="كل الدول! أحسنت.")
 _AR.update(escritos="الأسماء على الخريطة", d_liga="يربط {a} و{b}.", d_nao="لا يُحتسب حدودًا.", d_fonte="المصدر: Esri Vector Basemaps (2024).")
 _AR.update(pm_lado="الخريطة والعنوان جنبًا إلى جنب", pm_topo="العنوان في الأعلى والخريطة بعرض الصفحة")
 for _k, _v in _AR.items():

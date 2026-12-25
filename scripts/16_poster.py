@@ -47,7 +47,7 @@ def labels(key, lang):
     for z, a, x, y, s, *k in labs:
         tr = f' transform="rotate({a} {x} {y[0]})"' if a else ""
         sp = "".join(f'<tspan x="{x}" y="{y[1] + i * 1.12 * z:.1f}">{l}</tspan>' for i, l in enumerate(s.split("\n")))
-        out.append(f'<text{f" class={chr(34)}{k[0]}{chr(34)}" if k else ""} font-size="{z}"{tr}>{sp}</text>')
+        out.append(f'<text{f" class={chr(34)}{k[0]}{chr(34)}" if k and k[0] else ""} font-size="{z}"{tr}>{sp}</text>')
     return "".join(out)
 
 
@@ -405,7 +405,7 @@ def site():
     sig = {k: {} for k in keys}
     with multiprocessing.Pool(6) as pool:
         for key, lang, labs, notes in pool.imap_unordered(label_job, [(k, l) for k in keys for l in IDIOMAS], chunksize=1):
-            lab[key][lang], sig[key][lang] = labs, notes
+            lab[key][lang], sig[key][lang] = [e[:5] + e[5:6] * bool(e[5:6] and e[5]) for e in labs], notes   # without the codes
             print("rotulos", key, lang)
     tops = ""
     for key in keys:

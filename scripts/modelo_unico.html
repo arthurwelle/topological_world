@@ -25,7 +25,7 @@ fieldset label{position:relative;display:flex;align-items:center;gap:10px;min-he
 fieldset label:hover{background:var(--toque)}
 fieldset input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 fieldset label:has(:checked){background:var(--texto);color:var(--mar)}
-.caixa{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px;border-radius:4px;cursor:pointer}.caixa:hover{background:var(--toque)}.caixa input{width:18px;height:18px;margin:0;accent-color:var(--texto);cursor:pointer}body.sem-nomes .topo .nomes{display:none}
+.caixa{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px;border-radius:4px;cursor:pointer}.caixa:hover{background:var(--toque)}.caixa input{width:18px;height:18px;margin:0;accent-color:var(--texto);cursor:pointer}body.sem-nomes .topo .nomes{display:none}.botao{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;margin-top:4px;padding:4px 10px;border:1px solid var(--linha);border-radius:4px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.botao svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.botao:hover{background:var(--toque)}.botao[aria-pressed=true]{background:var(--texto);color:var(--mar)}body.desafio .topo .nomes{display:block}body.desafio .topo .nomes text:not(.achou){display:none}body.desafio .mundo{pointer-events:none}body.desafio .mundo .pais:not(.achou){fill:color-mix(in srgb,var(--texto) 14%,var(--mar))}body.desafio .alvos,body.desafio .campo:has(#busca){display:none}body.desafio .caixa{opacity:.5;cursor:default}.topo .pais.pergunta,.topo .mar.pergunta{fill:var(--marca);stroke:var(--tinta)}#chute{position:fixed;z-index:31;width:270px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:10px 12px;background:var(--mar);color:var(--texto);border:1px solid var(--linha);border-radius:6px;box-shadow:0 3px 14px rgb(0 0 0/.3);font-size:15px}#chute[hidden],#chute [hidden]{display:none}#chute form{display:flex;gap:6px;margin:8px 0 4px}#chute input{flex:1;min-width:0;font:inherit;padding:5px 7px;border:1px solid var(--linha);border-radius:4px;background:var(--mar);color:var(--texto)}#chute form button,.refaz{font:inherit;padding:5px 10px;border:1px solid var(--linha);border-radius:4px;background:var(--texto);color:var(--mar);cursor:pointer}.refaz{margin-top:8px;background:none;color:inherit;font-size:14px}#chutefecha{position:absolute;top:2px;inset-inline-end:6px;border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer}#retorno{min-height:1.3em;font-size:14px}#retorno.ok{font-weight:700}#revela{border:0;background:none;padding:0;color:inherit;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}#chute.treme{animation:treme .3s}@keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media (prefers-reduced-motion:reduce){#chute.treme{animation:none}}
 fieldset svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
 fieldset label:has(:focus-visible),button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
 .amostra{display:flex;height:16px;margin-top:8px}
@@ -79,6 +79,7 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <label class="campo"><span data-t="buscar"></span><input id="busca" type="text" list="lista" autocomplete="off"><datalist id="lista"></datalist></label>
 <fieldset><legend data-t="formato"></legend>%FORMAS%</fieldset>
 <label class="caixa"><input type="checkbox" id="escritos" checked><span data-t="escritos"></span></label>
+<button id="desafio" class="botao" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2A8 8 0 1 0 10 18A8 8 0 1 0 10 2ZM7.5 7.6A2.5 2.5 0 1 1 11 9.9C10.3 10.2 10 10.7 10 11.4V12M10 14.6V14.8"/></svg><span data-t="desafio"></span></button>
 <div><label class="campo"><span data-t="cores"></span><select id="cores">%CORES%</select></label><div class="amostra" aria-hidden="true"><i style="background:var(--mar)"></i><i style="background:var(--asia)"></i><i style="background:var(--europa)"></i><i style="background:var(--africa)"></i><i style="background:var(--americas)"></i><i style="background:var(--oceania)"></i></div></div>
 <label class="campo"><span data-t="idioma"></span><select id="idioma">%IDIOMAS%</select></label>
 <label class="campo"><span data-t="dados"></span><select id="dado"><option value=""></option></select></label>
@@ -103,22 +104,26 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 </div>
 <a id="erro" target="_blank" rel="noopener" data-t="erro"></a>
 <div id="dica" role="tooltip" hidden></div>
+<div id="chute" role="dialog" aria-labelledby="chuteq" hidden><button type="button" id="chutefecha" aria-label="×">×</button><b id="chuteq" data-t="d_pergunta"></b><form id="chuteform"><input id="palpite" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="chuteq"><button type="submit" data-t="d_responder"></button></form><div id="retorno" aria-live="polite"></div><button type="button" id="revela" data-t="d_mostrar"></button></div>
 <script>
 // DS: name of each disputed border; LG: bridges, tunnels and canals (a: what they join, n: name, f: a fact);
 // M: countries (c) and seas (m) around each sea; NM: names of the seas; D: neighbours; N: names; L: detached parts; T: texts; E: labels [size, angle, x, [centre, first baseline], text], in the order of the pieces
-const D=%DADOS%,N=%NOMES%,L=%LUGARES%,T=%TEXTOS%,DS=%DISPUTAS%,LG=%LIGACOES%,E=%ETIQUETAS%,H=%HTMLLANG%,RTL=%RTL%,M=%MARES%,NM=%NOMESMARES%,DT=%TEMAS%;
+const AP=%APELIDOS%,D=%DADOS%,N=%NOMES%,L=%LUGARES%,T=%TEXTOS%,DS=%DISPUTAS%,LG=%LIGACOES%,E=%ETIQUETAS%,H=%HTMLLANG%,RTL=%RTL%,M=%MARES%,NM=%NOMESMARES%,DT=%TEMAS%;
 const $=s=>document.getElementById(s),$$=s=>[...document.querySelectorAll(s)],raiz=document.documentElement;
 const todos=$$('.pais'),aguas=$$('.mar'),mapas=$$('.topo'),mundos=$$('.mundo'),proj=$('proj'),svgs=[...mapas,...mundos],formas=$$('[name=forma]'),cores=$('cores'),dado=$('dado'),idioma=$('idioma'),busca=$('busca'),info=$('info');
 const por={};todos.forEach(e=>(por[e.dataset.c]??=[]).push(e));
 const troca=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-let fixo=null,lang='pt';
+let fixo=null,lang='pt',desafio=false;
 const formaAtual=()=>formas.find(r=>r.checked).value;
 const ordem=v=>v.sort(new Intl.Collator(H[lang]||lang).compare),MARF=['mares','circulo_mares'],comMares=()=>MARF.includes(formaAtual());
+// the name shown when the pointer rests on a piece: none in the challenge
+const titulos=()=>{todos.forEach(e=>e.firstElementChild.textContent=desafio?'':nomePeca(e));aguas.forEach(e=>e.firstElementChild.textContent=desafio?'':NM[e.dataset.m][lang])};
 const nomePeca=e=>e.dataset.l?troca(T[lang].par,{a:L[e.dataset.l][lang],b:N[lang][e.dataset.c]}):N[lang][e.dataset.c];
 function mostra(c,e){
   [...todos,...aguas].forEach(x=>x.classList.remove('on','viz'));
-  svgs.forEach(s=>s.classList.toggle('ativo',!!c));
+  svgs.forEach(s=>s.classList.toggle('ativo',!!c&&!desafio));
+  if(desafio){quadro();return}
   const t=T[lang];
   if(!c){info.textContent=t.nenhum;return}
   const b=document.createElement('b'),d=document.createElement('div'),marca=s=>aguas.filter(x=>s.includes(x.dataset.m)).forEach(x=>x.classList.add('viz'));
@@ -142,7 +147,7 @@ function etiquetas(){
   const f=formaAtual(),m=mapas.find(x=>x.dataset.f===f);
   if(m.dataset.lang===lang)return;
   m.dataset.lang=lang;
-  m.querySelector('.nomes').innerHTML=E[f][lang].map(([z,a,x,y,s,k])=>`<text${k?` class="${k}"`:''} font-size="${z}"${a?` transform="rotate(${a} ${x} ${y[0]})"`:''}>`+s.split('\n').map((l,i)=>`<tspan x="${x}" y="${(y[1]+i*1.12*z).toFixed(1)}">${l}</tspan>`).join('')+'</text>').join('');
+  m.querySelector('.nomes').innerHTML=E[f][lang].map(([z,a,x,y,s,k,c])=>`<text${k?` class="${k}"`:''}${c?` data-c="${c}"`:''} font-size="${z}"${a?` transform="rotate(${a} ${x} ${y[0]})"`:''}>`+s.split('\n').map((l,i)=>`<tspan x="${x}" y="${(y[1]+i*1.12*z).toFixed(1)}">${l}</tspan>`).join('')+'</text>').join('');
 }
 function forma(f){
   formas.forEach(r=>r.checked=r.value===f);
@@ -152,7 +157,7 @@ function forma(f){
   $('ilhas').textContent=T[lang][MARF.includes(f)?'ilhas_mares':'ilhas'];
   lista();
   $('credito').textContent=T[lang][f==='circulo'?'cred_circulo':'cred_proprio'];
-  etiquetas();mostra(fixo);
+  etiquetas();rotulos();mostra(fixo);
 }
 // the seas can be searched only where they are drawn
 const nomesBusca=l=>({...N[l],...(comMares()?Object.fromEntries(Object.keys(NM).map(k=>[k,NM[k][l]])):{})});
@@ -166,9 +171,8 @@ function lingua(l){
   tema(dado.value);
   mapas.forEach(m=>m.setAttribute('aria-label',t.titulo+': '+t['f_'+m.dataset.f]));
   projecao(proj.value);
-  todos.forEach(e=>e.firstElementChild.textContent=nomePeca(e));
+  titulos();
   $$('.lago title').forEach(e=>e.textContent=t.caspio);
-  aguas.forEach(e=>e.firstElementChild.textContent=NM[e.dataset.m][l]);
   if(busca.value)busca.value=fixo?(N[l][fixo]||NM[fixo][l]):'';
   barra(!$('painel').hidden);forma(formaAtual());
 }
@@ -181,7 +185,7 @@ function barra(aberta){
   $('painel').hidden=!aberta;$('lado').classList.toggle('fechado',!aberta);
   const b=$('abre'),t=T[lang];b.setAttribute('aria-expanded',aberta);b.title=aberta?t.ocultar:t.mostrar;b.setAttribute('aria-label',b.title);b.querySelector('span').hidden=!aberta;
 }
-const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='goode'?'':proj.value,'lang='+lang,dado.value&&'dado='+dado.value,!escritos.checked&&'sem-nomes',fixo].filter(Boolean).join('/'));
+const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='goode'?'':proj.value,'lang='+lang,dado.value&&'dado='+dado.value,!escritos.checked&&'sem-nomes',desafio&&'challenge',fixo].filter(Boolean).join('/'));
 // names on the map, or the shapes alone
 const escritos=$('escritos'),nomes=v=>{escritos.checked=v;document.body.classList.toggle('sem-nomes',!v)};
 escritos.addEventListener('change',()=>{nomes(escritos.checked);guarda()});
@@ -223,9 +227,9 @@ busca.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault(
 const alvo=e=>e.target.closest&&e.target.closest('.pais,.mar'),codigo=p=>p.dataset.c||p.dataset.m;
 const dica=$('dica'),linha=e=>e.target.closest&&e.target.closest('.alvo');
 svgs.forEach(s=>{
-  s.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const p=alvo(e);p?mostra(codigo(p),p):mostra(fixo)});
-  s.addEventListener('pointerleave',()=>mostra(fixo));
-  s.addEventListener('click',e=>{const a=linha(e);if(a){poeDica(a,e.clientX,e.clientY);return}const p=alvo(e);fixo=p&&codigo(p)!==fixo?codigo(p):null;mostra(fixo,fixo?p:null)});
+  s.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||desafio)return;const p=alvo(e);p?mostra(codigo(p),p):mostra(fixo)});
+  s.addEventListener('pointerleave',()=>{if(!desafio)mostra(fixo)});
+  s.addEventListener('click',e=>{if(desafio){const p=e.target.closest&&e.target.closest('.topo .pais,.topo .mar');if(p)pergunte(p,e.clientX,e.clientY);return}const a=linha(e);if(a){poeDica(a,e.clientX,e.clientY);return}const p=alvo(e);fixo=p&&codigo(p)!==fixo?codigo(p):null;mostra(fixo,fixo?p:null)});
 });
 // tooltip of the dashed and dotted lines (disputed borders, bridges, tunnels, canals): hover, or tap on a touch screen
 function poeDica(a,x,y){
@@ -241,10 +245,107 @@ function poeDica(a,x,y){
   dica.style.top=(y+18+h>innerHeight-8?Math.max(8,y-h-12):y+18)+'px';
 }
 svgs.forEach(s=>{
-  s.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const a=linha(e);if(a)poeDica(a,e.clientX,e.clientY);else dica.hidden=true});
+  s.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||desafio)return;const a=linha(e);if(a)poeDica(a,e.clientX,e.clientY);else dica.hidden=true});
   s.addEventListener('pointerleave',()=>{dica.hidden=true});
 });
 document.addEventListener('pointerdown',e=>{if(!linha(e))dica.hidden=true});
+// challenge: the names hidden, the player clicks a piece (a country, or a sea where they are drawn) and types its name in any language. A guess is
+// compared with the country's name in every language and its other names (AP), as written and by a rough
+// sound key, allowing a typo or two by length; a guess nearer another country's name is that country.
+const desafioB=$('desafio'),chute=$('chute'),palpite=$('palpite'),retorno=$('retorno'),PAISES=Object.keys(D),MARC=Object.keys(M);
+const cod=p=>p.dataset.c||p.dataset.m,nome=c=>D[c]?N[lang][c]:NM[c][lang],pecas=c=>D[c]?por[c]||[]:aguas.filter(x=>x.dataset.m===c);
+const placar=(()=>{try{return JSON.parse(localStorage.getItem('topo-desafio'))||{}}catch{return{}}})();
+placar.a??=[];placar.r??=[];placar.e??=0;
+const achados=new Set([...placar.a,...placar.r]);
+const salva=()=>{try{localStorage.setItem('topo-desafio',JSON.stringify(placar))}catch{}};
+const PREP=/\b(?:de|do|da|dos|das|del|la|las|los|el|the|of|and|e|y|et|und|le|les|du|des|der|die|republica|republic|republique|republik|rep)\b/g;
+// for the seas the words sea, ocean, gulf go too: "Pacific" is enough
+const AGUA=/\b(?:mar|mares|sea|seas|ocean|oceans|oceano|oceanos|oceane|oceanos|golfo|gulf|golfe|golf|mer|mers|meer|meere|ozean|ozeane)\b/g;
+function limpa(s,mar){
+  if(mar)s=limpa1(s).replace(AGUA,' ');else s=limpa1(s);
+  return s.replace(PREP,' ').replace(/\s+/g,'');
+}
+function limpa1(s){
+  return s.toLowerCase().replace(/ç/g,'s').replace(/ß/g,'ss').replace(/ø/g,'o').replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/ı/g,'i')
+    .normalize('NFKD').replace(/\p{M}/gu,'').replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))
+    .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}]+/gu,' ');
+}
+// sound key, for names in the Latin alphabet: sh, ch, j and soft g alike, c/k/q alike, s/z alike, silent h, no double letters
+const som=s=>/[^a-z0-9]/.test(s)?s:s.replace(/tsch|sch|sh|ch/g,'#').replace(/ph/g,'f').replace(/th/g,'t').replace(/x/g,'ks').replace(/c(?=[eiy])/g,'s')
+  .replace(/g(?=[ei])/g,'#').replace(/qu|q|ck|c/g,'k').replace(/j/g,'#').replace(/z/g,'s').replace(/y/g,'i').replace(/w/g,'v').replace(/h/g,'')
+  .replace(/ao$/,'an').replace(/(.)\1+/g,'$1');
+const folga=s=>/[^a-z0-9#]/.test(s)?(s.length>=4?1:0):s.length<=4?0:s.length<=7?1:s.length<=12?2:3;
+function dist(a,b){
+  if(a===b)return 0;const n=b.length;let p=[...Array(n+1).keys()];
+  for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}
+  return p[n];
+}
+const FORMAS=Object.fromEntries([...PAISES.map(c=>[c,[...new Set([...Object.keys(N).map(l=>N[l][c]),...(AP[c]||[])].filter(Boolean).map(x=>limpa(x)))]]),
+  ...MARC.map(c=>[c,[...new Set(Object.values(NM[c]).map(x=>limpa(x,true)))]])].map(([c,v])=>[c,v.filter(Boolean).map(x=>[x,som(x)])]));
+function confere(g,c){
+  const mar=!D[c],a=limpa(g,mar),b=som(a);if(!a)return null;
+  const perto=k=>FORMAS[k].reduce((m,[x,y])=>{const d=Math.min(dist(a,x),dist(b,y));return d<m.d?{d,ok:d<=folga(x)}:m},{d:1e9,ok:false});
+  const alvo=perto(c);let outro=null;
+  for(const k of mar?MARC:PAISES)if(k!==c){const p=perto(k);if(p.ok&&(!outro||p.d<outro.d))outro={...p,k}}
+  if(alvo.ok&&(alvo.d===0||!outro||alvo.d<outro.d))return{ok:true};
+  return{ok:false,outro:outro&&(!alvo.ok||outro.d<alvo.d)?outro.k:null};
+}
+function rotulos(){
+  const m=mapas.find(x=>!x.hasAttribute('hidden'));
+  if(m)m.querySelectorAll('.nomes text[data-c]').forEach(t=>t.classList.toggle('achou',t.dataset.c.split(' ').every(c=>achados.has(c))));
+}
+const achou=c=>{achados.add(c);pecas(c).forEach(x=>x.classList.add('achou'));rotulos()};
+function quadro(){
+  const t=T[lang],el=(g,s)=>Object.assign(document.createElement(g),{textContent:s}),b=el('button',t.d_recomeca);
+  b.type='button';b.className='refaz';b.onclick=()=>{if(!confirm(t.d_recomeca+'?'))return;placar.a=[];placar.r=[];placar.e=0;salva();achados.clear();[...todos,...aguas].forEach(x=>x.classList.remove('achou'));rotulos();fechaChute();quadro()};
+  const n=placar.a.filter(c=>D[c]).length,m=placar.a.filter(c=>M[c]).length,fim=PAISES.every(c=>achados.has(c))&&(!comMares()||MARC.every(c=>achados.has(c)));
+  info.replaceChildren(el('b',t.desafio),el('div',fim?t.d_fim:t.d_intro),el('div',troca(t.d_placar,{a:n,t:PAISES.length})+(comMares()?' · '+troca(t.d_mares,{a:m,t:MARC.length}):'')),
+    el('div',troca(t.d_erros,{e:placar.e,r:placar.r.length})),b);
+}
+let perguntada=null;
+function fechaChute(){chute.hidden=true;if(perguntada)perguntada.classList.remove('pergunta');perguntada=null}
+function pergunte(p,x,y){
+  if(perguntada)perguntada.classList.remove('pergunta');
+  perguntada=p;p.classList.add('pergunta');
+  const c=cod(p),t=T[lang],ja=achados.has(c);
+  $('chuteform').hidden=$('revela').hidden=ja;$('chuteq').hidden=ja;$('chuteq').textContent=D[c]?t.d_pergunta:t.d_pergunta_mar;
+  retorno.className='';retorno.textContent=ja?troca(t.d_achado,{n:nome(c)}):'';
+  palpite.value='';chute.hidden=false;
+  const w=chute.offsetWidth,h=chute.offsetHeight;
+  chute.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+'px';
+  chute.style.top=(y+18+h>innerHeight-8?Math.max(8,y-h-12):y+18)+'px';
+  if(!ja)palpite.focus({preventScroll:true});
+}
+$('chuteform').addEventListener('submit',e=>{
+  e.preventDefault();if(!perguntada||!palpite.value.trim())return;
+  const c=cod(perguntada),t=T[lang],r=confere(palpite.value,c);
+  if(!r)return;
+  if(r.ok){
+    placar.a.push(c);salva();achou(c);
+    retorno.className='ok';retorno.textContent=troca(t.d_certo,{n:nome(c)});$('chuteform').hidden=$('revela').hidden=$('chuteq').hidden=true;
+    const q=perguntada;setTimeout(()=>{if(perguntada===q)fechaChute()},1300);
+  }else{
+    placar.e++;salva();retorno.className='nao';
+    retorno.textContent=r.outro?troca(t.d_outro,{n:nome(r.outro)}):t.d_errado;
+    chute.classList.remove('treme');void chute.offsetWidth;chute.classList.add('treme');palpite.select();
+  }
+  quadro();
+});
+$('revela').addEventListener('click',()=>{
+  if(!perguntada)return;const c=cod(perguntada);
+  placar.r.push(c);salva();achou(c);
+  retorno.className='';retorno.textContent=troca(T[lang].d_era,{n:nome(c)});$('chuteform').hidden=$('revela').hidden=$('chuteq').hidden=true;quadro();
+});
+$('chutefecha').addEventListener('click',fechaChute);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!chute.hidden)fechaChute()});
+document.addEventListener('pointerdown',e=>{if(!chute.hidden&&!chute.contains(e.target)&&!e.target.closest('.topo .pais,.topo .mar'))fechaChute()});
+function modoDesafio(v){
+  desafio=v;desafioB.setAttribute('aria-pressed',v);document.body.classList.toggle('desafio',v);escritos.disabled=v;titulos();
+  if(v){fixo=null;busca.value=''}else fechaChute();
+  rotulos();mostra(fixo);
+}
+desafioB.addEventListener('click',()=>{modoDesafio(!desafio);guarda()});
+achados.forEach(c=>pecas(c).forEach(x=>x.classList.add('achou')));
 // shapes no longer offered: old links open the nearest one
 const VELHA={circulo:'circulo_mares',quadrado:'diagonais',losango:'diagonais',retangulo:'diagonais'};
 // address, in any order: #losango/noite/lang=de/BR (a two-letter code alone is a country)
@@ -259,6 +360,7 @@ function endereco(inicio){
   paleta(p||cores.value);projecao(j||(inicio===true?'goode':proj.value));
   lingua(l||(inicio===true?'en':lang));
   const d=h.find(x=>x.startsWith('dado=')&&DT.temas[x.slice(5)]);tema(d?d.slice(5):(inicio===true?'':dado.value));
+  if(h.includes('challenge')!==desafio)modoDesafio(!desafio);
 }
 barra(false);
 addEventListener('hashchange',endereco);endereco(true);

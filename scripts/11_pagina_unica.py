@@ -13,7 +13,7 @@ from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 import collections
 sys.path.insert(0, "scripts")
-from idiomas import HTML_LANG, ILHAS_NOMES, IDIOMAS, LIGACOES, LUGARES, RTL, TEXTOS, nomes, quebras
+from idiomas import APELIDOS, HTML_LANG, ILHAS_NOMES, IDIOMAS, LIGACOES, LUGARES, RTL, TEXTOS, nomes, quebras
 from mares import NOMES_MARES
 from paises import CONT, HACHURADOS, NOMES
 G = importlib.import_module("04_gera_saida")
@@ -213,7 +213,7 @@ def crossings(pcs, lang, key=""):
         else:
             f = G.fit(zone, text, .9 * max(sizes), options=quebras(text, lang), width=width)
         if f:
-            out.append(f + ((name in ON_LINE),))
+            out.append(f + ((name in ON_LINE), f"{pcs[pair[0]][0]} {pcs[pair[1]][0]}"))
             keep = label_box(f).buffer(.12 * f[0])
             free[pair[0]] = free[pair[1]] = keep
     G.ANGLES, G.CENTRE = angles, centre
@@ -229,11 +229,11 @@ def labels(job, part_min=9, sigla_min=0):
     G.ANGLES, G.CENTRE = angles, not key.startswith("circulo")
     N, out, small = nomes(lang), [], []
     body = read(page)[1]
-    def write(f, kind=""):
+    def write(f, kind="", code=""):                     # code: whose name it is (two codes for a shared island), for the challenge
         z, x, y, a, lines = f
         z *= .96
         y0 = y - (len(lines) - 1) * .56 * z + .35 * z
-        out.append([round(float(z), 1), a, round(float(x), 1), [round(float(y), 1), round(float(y0), 1)], html.escape("\n".join(lines), quote=False)] + ([kind] if kind else []))
+        out.append([round(float(z), 1), a, round(float(x), 1), [round(float(y), 1), round(float(y0), 1)], html.escape("\n".join(lines), quote=False), kind, code])
     pcs = pieces(body, 218 if key in SEAS else 212)
     free, extra = crossings(pcs, lang, key)
     for i, (c, part, g) in enumerate(pcs):
@@ -260,9 +260,9 @@ def labels(job, part_min=9, sigla_min=0):
         z, x, y, a, lines = f
         if z < 7:
             small.append(f"{N[c]} {z:.1f}")
-        write(f)
-    for *f, line in extra:
-        write(f, "ilha corte" if line else "ilha")
+        write(f, code=c)
+    for *f, line, codes in extra:
+        write(f, "ilha corte" if line else "ilha", codes)
     for _, s, d in SEA.findall(body):
         g, n = outline(d), NOMES_MARES[s][lang]
         if s == "o_pac":                                # the name goes on the upper side of the ring
@@ -275,7 +275,7 @@ def labels(job, part_min=9, sigla_min=0):
         f = G.fit(g, n, 44, options=[([n], 1)] if s == "o_pac" and key == "mares" else quebras(n, lang), width=width)
         if f[0] < 7:
             small.append(f"{n} {f[0]:.1f}")
-        write(f, "agua")
+        write(f, "agua", s)
     return key, lang, out, small, notes
 
 
@@ -363,7 +363,7 @@ def main():
             "PROJECOES": "".join(f'<option value="{k}"{" selected" if k == "goode" else ""} data-t="pj_{k}"></option>' for k in PROJ), "MUNDOS": worlds(),
             "IDIOMAS": "".join(f'<option value="{k}" lang="{HTML_LANG.get(k, k)}">{v}</option>' for k, v in IDIOMAS.items()),
             "DADOS": js({c: viz[c] for c in NOMES}),
-            "NOMES": js({l: nomes(l) for l in IDIOMAS}), "LUGARES": js(LUGARES), "TEXTOS": js(TEXTOS), "DISPUTAS": js(disputes()),
+            "NOMES": js({l: nomes(l) for l in IDIOMAS}), "LUGARES": js(LUGARES), "TEXTOS": js(TEXTOS), "DISPUTAS": js(disputes()), "APELIDOS": js(APELIDOS),
             "LIGACOES": js({k: {"a": a, "n": dict(zip(IDIOMAS, n)), "f": dict(zip(IDIOMAS, f))} for k, (a, n, f) in LIGACOES.items()}),
             "ETIQUETAS": js(tags), "MARES": js(json.load(open("dados/processados/mar_vizinhos.json"))), "NOMESMARES": js(NOMES_MARES), "HTMLLANG": js(HTML_LANG), "RTL": js(sorted(RTL)), "TEMAS": js(json.load(open("dados/processados/dados_tema.json", encoding="utf8")))}.items():
         assert t.count(f"%{k}%") == 1, k
