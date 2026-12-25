@@ -328,6 +328,19 @@ _T = {
     "d_fonte": ["Fonte: Esri Vector Basemaps (2024).", "Source: Esri Vector Basemaps (2024).", "Fuente: Esri Vector Basemaps (2024).",
                 "Source : Esri Vector Basemaps (2024).", "Quelle: Esri Vector Basemaps (2024).", "来源：Esri Vector Basemaps（2024）。", "出典：Esri Vector Basemaps（2024年）。"],
     "t_canal": ["Canal entre mares", "Canal between seas", "Canal entre mares", "Canal entre mers", "Kanal zwischen Meeren", "连接海洋的运河", "海と海を結ぶ運河"],
+    "intro_toque": ["Só importa quem faz fronteira com quem. Tamanho, forma e distância não significam nada. Toque em um país para ver os vizinhos e onde ele está no outro mapa; use dois dedos para ampliar o mapa.",
+                    "All that matters is who borders whom. Size, shape and distance mean nothing. Tap a country to see its neighbours and where it is on the other map; use two fingers to zoom into the map.",
+                    "Solo importa quién limita con quién. El tamaño, la forma y la distancia no significan nada. Toque un país para ver sus vecinos y dónde está en el otro mapa; use dos dedos para ampliar el mapa.",
+                    "Seul compte qui est voisin de qui. La taille, la forme et la distance ne signifient rien. Touchez un pays pour voir ses voisins et le situer sur l’autre carte ; écartez deux doigts pour agrandir la carte.",
+                    "Es zählt nur, wer an wen grenzt. Größe, Form und Entfernung haben keine Bedeutung. Tippen Sie auf ein Land, um seine Nachbarn und seine Lage auf der anderen Karte zu sehen; mit zwei Fingern vergrößern Sie die Karte.",
+                    "这里只表示谁与谁接壤，大小、形状和距离都没有意义。点按某个国家，可查看它的邻国及其在另一张地图上的位置；用两根手指可放大地图。",
+                    "表しているのは、どの国どうしが国境を接しているかだけです。大きさ、形、距離に意味はありません。国をタップすると、隣国と、もう一方の地図での位置がわかります。2本の指で地図を拡大できます。"],
+    "d_intro_toque": ["Os nomes somem. Toque num país ou mar e escreva o nome, em qualquer língua.", "The names disappear. Tap a country or a sea and type its name, in any language.",
+                      "Los nombres desaparecen. Toca un país o un mar y escribe su nombre, en cualquier idioma.", "Les noms disparaissent. Touchez un pays ou une mer et écrivez son nom, dans n’importe quelle langue.",
+                      "Die Namen verschwinden. Tippe auf ein Land oder ein Meer und schreibe seinen Namen, in einer beliebigen Sprache.", "名称会隐藏。点按一个国家或海洋，用任何语言写出它的名字。",
+                      "名前が消えます。国や海をタップして、好きな言語で名前を入力してください。"],
+    "volta": ["Mapa inteiro", "Whole map", "Mapa entero", "Carte entière", "Ganze Karte", "整张地图", "地図全体"],
+    "fecha": ["Fechar", "Close", "Cerrar", "Fermer", "Schließen", "关闭", "閉じる"],
     "cred_proprio": ["Desenho próprio, calculado a partir da rede de fronteiras. Fronteiras: mledoze/countries (ODbL). Fronteiras disputadas: Esri Vector Basemaps (2024). Posições iniciais e mapa comum: Natural Earth. Ideia original: The Topologist's Map of the World, de Tom Comerford (2020).",
                      "Original drawing, computed from the network of borders. Borders: mledoze/countries (ODbL). Disputed borders: Esri Vector Basemaps (2024). Starting positions and ordinary map: Natural Earth. Original idea: The Topologist's Map of the World, by Tom Comerford (2020).",
                      "Dibujo propio, calculado a partir de la red de fronteras. Fronteras: mledoze/countries (ODbL). Fronteras disputadas: Esri Vector Basemaps (2024). Posiciones iniciales y mapa común: Natural Earth. Idea original: The Topologist's Map of the World, de Tom Comerford (2020).",
@@ -349,6 +362,8 @@ _AR.update(desafio="تحدٍّ", d_intro="تختفي الأسماء. انقر ع
            d_achado="{n}: عُثر عليها من قبل.", d_placar="{a} من {t} دولة", d_erros="أخطاء: {e} · إجابات معروضة: {r}", d_recomeca="ابدأ من جديد",
            d_fim="كل الدول! أحسنت.")
 _AR.update(escritos="الأسماء على الخريطة", d_liga="يربط {a} و{b}.", d_nao="لا يُحتسب حدودًا.", d_fonte="المصدر: Esri Vector Basemaps (2024).")
+_AR.update(intro_toque="المهم فقط من يجاور من. الحجم والشكل والمسافة لا تعني شيئًا. المس دولة لترى جيرانها وموقعها في الخريطة الأخرى، واستخدم إصبعين لتكبير الخريطة.",
+           d_intro_toque="تختفي الأسماء. المس دولة أو بحرًا واكتب اسمه بأي لغة.", volta="الخريطة كاملة", fecha="إغلاق")
 _AR.update(pm_lado="الخريطة والعنوان جنبًا إلى جنب", pm_topo="العنوان في الأعلى والخريطة بعرض الصفحة")
 for _k, _v in _AR.items():
     if len(_T[_k]) < len(IDIOMAS):

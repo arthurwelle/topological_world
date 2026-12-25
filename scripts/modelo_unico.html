@@ -25,7 +25,7 @@ fieldset label{position:relative;display:flex;align-items:center;gap:10px;min-he
 fieldset label:hover{background:var(--toque)}
 fieldset input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 fieldset label:has(:checked){background:var(--texto);color:var(--mar)}
-.caixa{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px;border-radius:4px;cursor:pointer}.caixa:hover{background:var(--toque)}.caixa input{width:18px;height:18px;margin:0;accent-color:var(--texto);cursor:pointer}body.sem-nomes .topo .nomes{display:none}.botao{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;margin-top:4px;padding:4px 10px;border:1px solid var(--linha);border-radius:4px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.botao svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.botao:hover{background:var(--toque)}.botao[aria-pressed=true]{background:var(--texto);color:var(--mar)}body.desafio .topo .nomes{display:block}body.desafio .topo .nomes text:not(.achou){display:none}body.desafio .mundo{pointer-events:none}body.desafio .mundo .pais:not(.achou){fill:color-mix(in srgb,var(--texto) 14%,var(--mar))}body.desafio .alvos,body.desafio .campo:has(#busca){display:none}body.desafio .caixa{opacity:.5;cursor:default}.topo .pais.pergunta,.topo .mar.pergunta{fill:var(--marca);stroke:var(--tinta)}#chute{position:fixed;z-index:31;width:270px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:10px 12px;background:var(--mar);color:var(--texto);border:1px solid var(--linha);border-radius:6px;box-shadow:0 3px 14px rgb(0 0 0/.3);font-size:15px}#chute[hidden],#chute [hidden]{display:none}#chute form{display:flex;gap:6px;margin:8px 0 4px}#chute input{flex:1;min-width:0;font:inherit;padding:5px 7px;border:1px solid var(--linha);border-radius:4px;background:var(--mar);color:var(--texto)}#chute form button,.refaz{font:inherit;padding:5px 10px;border:1px solid var(--linha);border-radius:4px;background:var(--texto);color:var(--mar);cursor:pointer}.refaz{margin-top:8px;background:none;color:inherit;font-size:14px}#chutefecha{position:absolute;top:2px;inset-inline-end:6px;border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer}#retorno{min-height:1.3em;font-size:14px}#retorno.ok{font-weight:700}#revela{border:0;background:none;padding:0;color:inherit;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}#chute.treme{animation:treme .3s}@keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media (prefers-reduced-motion:reduce){#chute.treme{animation:none}}
+.caixa{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px;border-radius:4px;cursor:pointer}.caixa:hover{background:var(--toque)}.caixa input{width:18px;height:18px;margin:0;accent-color:var(--texto);cursor:pointer}body.sem-nomes .topo .nomes{display:none}.botao{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;margin-top:4px;padding:4px 10px;border:1px solid var(--linha);border-radius:4px;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}.botao svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.botao:hover{background:var(--toque)}.botao[aria-pressed=true]{background:var(--texto);color:var(--mar)}body.desafio .topo .nomes{display:block}body.desafio .topo .nomes text:not(.achou){display:none}body.desafio .mundo{pointer-events:none}body.desafio .mundo .pais:not(.achou){fill:color-mix(in srgb,var(--texto) 14%,var(--mar))}body.desafio .alvos,body.desafio .campo:has(#busca){display:none}body.desafio .caixa{opacity:.5;cursor:default}.topo .pais.pergunta,.topo .mar.pergunta{fill:var(--marca);stroke:var(--tinta)}#chute{position:fixed;z-index:31;width:270px;max-width:calc(100vw - 16px);box-sizing:border-box;padding:10px 12px;background:var(--mar);color:var(--texto);border:1px solid var(--linha);border-radius:6px;box-shadow:0 3px 14px rgb(0 0 0/.3);font-size:15px}#chute[hidden],#chute [hidden]{display:none}#chute form{display:flex;gap:6px;margin:8px 0 4px}#chute input{flex:1;min-width:0;font:inherit;font-size:16px;padding:5px 7px;border:1px solid var(--linha);border-radius:4px;background:var(--mar);color:var(--texto)}#chute form button,.refaz{font:inherit;padding:5px 10px;border:1px solid var(--linha);border-radius:4px;background:var(--texto);color:var(--mar);cursor:pointer}.refaz{margin-top:8px;background:none;color:inherit;font-size:14px}#chutefecha{position:absolute;top:2px;inset-inline-end:6px;border:0;background:none;color:inherit;font-size:20px;line-height:1;cursor:pointer}#retorno{min-height:1.3em;font-size:14px}#retorno.ok{font-weight:700}#revela{border:0;background:none;padding:0;color:inherit;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}#chute.treme{animation:treme .3s}@keyframes treme{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}@media (prefers-reduced-motion:reduce){#chute.treme{animation:none}}
 fieldset svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
 fieldset label:has(:focus-visible),button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
 .amostra{display:flex;height:16px;margin-top:8px}
@@ -47,7 +47,9 @@ section{align-self:start}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #projecao{font-size:11.5px;line-height:1.3;margin:4px 0 0;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
 .esfera{fill:color-mix(in srgb,var(--texto) 6%,var(--mar));stroke:var(--linha);stroke-width:.6}
-#info{min-height:6.2em;margin-top:14px}#info b{font-size:20px}
+#info{min-height:6.2em;margin-top:14px}#info b{font-size:20px}#info .fecha{display:none}
+.topo{touch-action:pan-x pan-y}.topo.perto{touch-action:none}
+#volta{position:fixed;z-index:5;bottom:calc(var(--barra,0px) + 12px);inset-inline-end:12px;display:flex;align-items:center;gap:7px;min-height:40px;padding:6px 14px;font:inherit;font-size:15px;border:1px solid var(--borda);border-radius:20px;background:var(--mar);color:var(--texto);box-shadow:0 2px 10px rgb(0 0 0/.25);cursor:pointer}#volta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 .rodape p{max-width:none}.tracos{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px}.tracos>span{display:inline-flex;align-items:center;gap:7px}.tracos svg{width:34px;height:8px;overflow:visible}.tracos .disputa{stroke:var(--texto);stroke-width:2;stroke-dasharray:6 4}main:not(.circulo_mares):not(.mares) .lig{display:none}
 #erro,.erro{position:fixed;right:12px;bottom:12px;z-index:3;padding:4px 10px;font-size:13px;line-height:1.4;border:1px solid var(--borda);border-radius:14px;background:var(--mar);color:var(--texto);text-decoration:none;opacity:.85}#erro:hover,.erro:hover{opacity:1;text-decoration:underline}
 @media print{#erro,.erro{display:none}}
@@ -69,7 +71,11 @@ section{align-self:start}
 body{display:block}
 #lado,#lado.fechado{width:auto;height:auto;max-height:100vh;padding:4px 8px;background:var(--mar);border:0;z-index:1}
 #lado:not(.fechado){background:var(--painel);border-bottom:1px solid var(--borda)}
-main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.topo,.mundo{max-height:none}#projecao{white-space:normal}#cabeca{position:static;padding:0}}
+main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.topo,.mundo{max-height:none}#projecao{white-space:normal}#cabeca{position:static;padding:0}
+body{padding-bottom:var(--barra,0px)}#erro{position:static;display:inline-block;margin:0 12px 18px;opacity:1}
+#info{position:fixed;inset-inline:0;bottom:0;z-index:4;margin:0;min-height:0;max-height:40vh;overflow-y:auto;padding:8px 14px 10px;padding-inline-end:48px;background:var(--painel);border-top:1px solid var(--borda);box-shadow:0 -2px 10px rgb(0 0 0/.18);font-size:15px;line-height:1.35}
+#info b{font-size:17px}#info .visto{display:none}#info .refaz{margin-top:6px}#info.vazio,body:has(#lado:not(.fechado)) #info{display:none}
+#info .fecha{display:block;position:absolute;top:2px;inset-inline-end:4px;width:42px;height:42px;border:0;background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer}}
 @media print{#lado{display:none}body{display:block;print-color-adjust:exact}}
 </style></head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">%DEFS%</svg>
@@ -103,6 +109,7 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 </main>
 </div>
 <a id="erro" target="_blank" rel="noopener" data-t="erro"></a>
+<button id="volta" type="button" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8V3H8M12 3H17V8M17 12V17H12M8 17H3V12"/></svg><span data-t="volta"></span></button>
 <div id="dica" role="tooltip" hidden></div>
 <div id="chute" role="dialog" aria-labelledby="chuteq" hidden><button type="button" id="chutefecha" aria-label="×">×</button><b id="chuteq" data-t="d_pergunta"></b><form id="chuteform"><input id="palpite" autocomplete="off" autocapitalize="off" spellcheck="false" aria-labelledby="chuteq"><button type="submit" data-t="d_responder"></button></form><div id="retorno" aria-live="polite"></div><button type="button" id="revela" data-t="d_mostrar"></button></div>
 <script>
@@ -116,13 +123,15 @@ const troca=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 const chave=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 let fixo=null,lang='pt',desafio=false;
 const formaAtual=()=>formas.find(r=>r.checked).value;
+// on a touch screen the texts say tap, not click or point
+const toque=()=>matchMedia('(hover:none)').matches,tx=k=>toque()&&T[lang][k+'_toque']||T[lang][k];
 const ordem=v=>v.sort(new Intl.Collator(H[lang]||lang).compare),MARF=['mares','circulo_mares'],comMares=()=>MARF.includes(formaAtual());
 // the name shown when the pointer rests on a piece: none in the challenge
 const titulos=()=>{todos.forEach(e=>e.firstElementChild.textContent=desafio?'':nomePeca(e));aguas.forEach(e=>e.firstElementChild.textContent=desafio?'':NM[e.dataset.m][lang])};
 const nomePeca=e=>e.dataset.l?troca(T[lang].par,{a:L[e.dataset.l][lang],b:N[lang][e.dataset.c]}):N[lang][e.dataset.c];
 function mostra(c,e){
   [...todos,...aguas].forEach(x=>x.classList.remove('on','viz'));
-  svgs.forEach(s=>s.classList.toggle('ativo',!!c&&!desafio));
+  svgs.forEach(s=>s.classList.toggle('ativo',!!c&&!desafio));info.classList.toggle('vazio',!c&&!desafio);
   if(desafio){quadro();return}
   const t=T[lang];
   if(!c){info.textContent=t.nenhum;return}
@@ -132,7 +141,7 @@ function mostra(c,e){
     M[c].c.forEach(x=>por[x].forEach(y=>y.classList.add('viz')));marca(M[c].m);
     aguas.find(x=>x.dataset.m===c).classList.add('on');b.textContent=NM[c][lang];
     d.textContent=(p.length?troca(t.mar_p,{n:p.length,l:p.join(t.sep)}):t.mar_0)+' '+troca(t.mar_m,{l:q.join(t.sep)});
-    info.replaceChildren(b,d);return;
+    info.replaceChildren(b,d,fecha());return;
   }
   const n=N[lang],v=ordem(D[c].map(x=>n[x]));
   D[c].forEach(x=>por[x].forEach(y=>y.classList.add('viz')));
@@ -141,7 +150,12 @@ function mostra(c,e){
   d.textContent=(e&&e.dataset.l?troca(t.peca,{p:nomePeca(e)}):'')+(v.length?troca(v.length===1?t.viz1:t.vizn,{n:v.length,l:v.join(t.sep)}):t.sem);
   const s=comMares()?Object.keys(M).filter(x=>M[x].c.includes(c)):[];
   if(s.length){marca(s);d.textContent+=' '+troca(t.costa,{l:ordem(s.map(x=>NM[x][lang])).join(t.sep)})}
-  info.replaceChildren(b,d);
+  info.replaceChildren(b,d,fecha());
+}
+// on the phone the selection is a bar at the bottom of the screen, closed by its button
+function fecha(){
+  const x=Object.assign(document.createElement('button'),{type:'button',className:'fecha',textContent:'×'});x.setAttribute('aria-label',T[lang].fecha);
+  x.onclick=()=>{fixo=null;busca.value='';mostra(null);guarda()};return x;
 }
 function etiquetas(){
   const f=formaAtual(),m=mapas.find(x=>x.dataset.f===f);
@@ -165,7 +179,7 @@ function lista(){$('lista').replaceChildren(...ordem(Object.values(nomesBusca(la
 function paleta(p){cores.value=p;raiz.className='p-'+p}
 function lingua(l){
   lang=idioma.value=l;raiz.lang=H[l]||l;raiz.dir=RTL.includes(l)?'rtl':'ltr';const t=T[l];document.title=t.titulo;
-  $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $$('[data-t]').forEach(e=>e.textContent=tx(e.dataset.t));$('chutefecha').setAttribute('aria-label',t.fecha);
   for(const o of cores.options)o.textContent=t['p_'+o.value];
   dado.options[0].textContent=t.continentes;for(const k in DT.temas)(dado.querySelector('[value="'+k+'"]')||dado.appendChild(Object.assign(document.createElement('option'),{value:k}))).textContent=DT.temas[k].nome[l];
   tema(dado.value);
@@ -240,15 +254,57 @@ function poeDica(a,x,y){
     dica.replaceChildren(el('b',r[0]),...r.slice(1).map(s=>Array.isArray(s)?el(...s):el('div',s)));
     dica.de=a;dica.lang=lang;dica.hidden=false;
   }
-  const w=dica.offsetWidth,h=dica.offsetHeight;
-  dica.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+'px';
-  dica.style.top=(y+18+h>innerHeight-8?Math.max(8,y-h-12):y+18)+'px';
+  junto(dica,x,y);
+}
+// a box beside the point (x, y): below it, or above when there is no room; inside the part of the screen in view
+// (not under the phone's keyboard) and above the bar at the bottom
+function junto(el,x,y){
+  const v=window.visualViewport,y0=v?v.offsetTop:0,x0=v?v.offsetLeft:0,W=v?v.width:innerWidth,b=info.getBoundingClientRect();
+  const fim=Math.min(y0+(v?v.height:innerHeight),getComputedStyle(info).position==='fixed'&&b.height?b.top:1e9),w=el.offsetWidth,h=el.offsetHeight;
+  el.style.left=Math.max(x0+8,Math.min(x+14,x0+W-w-8))+'px';
+  el.style.top=Math.max(y0+8,y+18+h>fim-8?Math.min(y-h-12,fim-h-8):y+18)+'px';
 }
 svgs.forEach(s=>{
   s.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||desafio)return;const a=linha(e);if(a)poeDica(a,e.clientX,e.clientY);else dica.hidden=true});
   s.addEventListener('pointerleave',()=>{dica.hidden=true});
 });
 document.addEventListener('pointerdown',e=>{if(!linha(e))dica.hidden=true});
+// touch screen: two fingers zoom into the map and move it (its view box); once zoomed in, one finger moves it too, and a tap
+// still picks a piece. A button brings back the whole map while the map is in view.
+const volta=$('volta'),vendo=new Set(),caixa=s=>s.split(/[\s,]+/).map(Number);
+mapas.forEach(m=>m.dataset.vb=m.getAttribute('viewBox'));
+let gesto=null,mexeu=false,engole=0;
+function poeVolta(){const m=mapas.find(x=>!x.hasAttribute('hidden'));volta.hidden=!(m&&m.classList.contains('perto')&&vendo.has(m))}
+const meio=t=>{const a=t[0],b=t[1]||a;return[(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)]};
+function comeca(m,e){
+  const t=e.touches;
+  if(!t.length||(t.length===1&&!m.classList.contains('perto'))){gesto=null;return}
+  const v=caixa(m.getAttribute('viewBox')),c=m.getScreenCTM(),[x,y,d]=meio(t);
+  // X, Y: where the view box's corner is on the screen; p: the map's point under the fingers, kept under them
+  gesto={m,v,a:c.a,X:c.e+c.a*v[0],Y:c.f+c.d*v[1],d,p:[(x-c.e)/c.a,(y-c.f)/c.d],x,y};
+}
+function mexe(m,e){
+  const g=gesto,t=e.touches;if(!g||g.m!==m)return;
+  if(e.cancelable)e.preventDefault();
+  const o=caixa(m.dataset.vb),[x,y,d]=meio(t);
+  if(t.length>1||Math.hypot(x-g.x,y-g.y)>8)mexeu=true;
+  const w=Math.min(o[2],Math.max(o[2]/12,t.length>1&&g.d?g.v[2]*g.d/Math.max(d,1):g.v[2])),h=w*o[3]/o[2],a=g.a*g.v[2]/w;
+  const vx=Math.min(o[0]+o[2]-w,Math.max(o[0],g.p[0]-(x-g.X)/a)),vy=Math.min(o[1]+o[3]-h,Math.max(o[1],g.p[1]-(y-g.Y)/a));
+  m.setAttribute('viewBox',[vx,vy,w,h].map(n=>+n.toFixed(2)).join(' '));
+  const z=w<o[2]*.999;if(z!==m.classList.contains('perto')){m.classList.toggle('perto',z);poeVolta()}
+}
+mapas.forEach(m=>{
+  m.addEventListener('touchstart',e=>{if(e.touches.length===1)mexeu=false;comeca(m,e)},{passive:true});
+  m.addEventListener('touchmove',e=>mexe(m,e),{passive:false});
+  m.addEventListener('touchend',e=>{comeca(m,e);if(!e.touches.length&&mexeu)engole=Date.now()});
+  m.addEventListener('touchcancel',e=>comeca(m,e));
+  m.addEventListener('gesturestart',e=>e.preventDefault());
+});
+// the click that ends a move is not a tap
+document.addEventListener('click',e=>{if(Date.now()-engole<450){e.stopPropagation();e.preventDefault()}},true);
+volta.addEventListener('click',()=>{mapas.forEach(m=>{m.setAttribute('viewBox',m.dataset.vb);m.classList.remove('perto')});poeVolta()});
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vendo.add(e.target):vendo.delete(e.target));poeVolta()});mapas.forEach(m=>io.observe(m));
+new ResizeObserver(()=>raiz.style.setProperty('--barra',(getComputedStyle(info).position==='fixed'?info.offsetHeight:0)+'px')).observe(info);
 // challenge: the names hidden, the player clicks a piece (a country, or a sea where they are drawn) and types its name in any language. A guess is
 // compared with the country's name in every language and its other names (AP), as written and by a rough
 // sound key, allowing a typo or two by length; a guess nearer another country's name is that country.
@@ -299,10 +355,11 @@ function quadro(){
   const t=T[lang],el=(g,s)=>Object.assign(document.createElement(g),{textContent:s}),b=el('button',t.d_recomeca);
   b.type='button';b.className='refaz';b.onclick=()=>{if(!confirm(t.d_recomeca+'?'))return;placar.a=[];placar.r=[];placar.e=0;salva();achados.clear();[...todos,...aguas].forEach(x=>x.classList.remove('achou'));rotulos();fechaChute();quadro()};
   const n=placar.a.filter(c=>D[c]).length,m=placar.a.filter(c=>M[c]).length,fim=PAISES.every(c=>achados.has(c))&&(!comMares()||MARC.every(c=>achados.has(c)));
-  info.replaceChildren(el('b',t.desafio),el('div',fim?t.d_fim:t.d_intro),el('div',troca(t.d_placar,{a:n,t:PAISES.length})+(comMares()?' · '+troca(t.d_mares,{a:m,t:MARC.length}):'')),
+  const i=el('div',fim?t.d_fim:tx('d_intro'));if(!fim&&(placar.a.length||placar.r.length||placar.e))i.className='visto';
+  info.replaceChildren(el('b',t.desafio),i,el('div',troca(t.d_placar,{a:n,t:PAISES.length})+(comMares()?' · '+troca(t.d_mares,{a:m,t:MARC.length}):'')),
     el('div',troca(t.d_erros,{e:placar.e,r:placar.r.length})),b);
 }
-let perguntada=null;
+let perguntada=null,onde=[0,0];
 function fechaChute(){chute.hidden=true;if(perguntada)perguntada.classList.remove('pergunta');perguntada=null}
 function pergunte(p,x,y){
   if(perguntada)perguntada.classList.remove('pergunta');
@@ -311,9 +368,7 @@ function pergunte(p,x,y){
   $('chuteform').hidden=$('revela').hidden=ja;$('chuteq').hidden=ja;$('chuteq').textContent=D[c]?t.d_pergunta:t.d_pergunta_mar;
   retorno.className='';retorno.textContent=ja?troca(t.d_achado,{n:nome(c)}):'';
   palpite.value='';chute.hidden=false;
-  const w=chute.offsetWidth,h=chute.offsetHeight;
-  chute.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+'px';
-  chute.style.top=(y+18+h>innerHeight-8?Math.max(8,y-h-12):y+18)+'px';
+  onde=[x,y];junto(chute,x,y);
   if(!ja)palpite.focus({preventScroll:true});
 }
 $('chuteform').addEventListener('submit',e=>{
@@ -338,6 +393,8 @@ $('revela').addEventListener('click',()=>{
 });
 $('chutefecha').addEventListener('click',fechaChute);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!chute.hidden)fechaChute()});
+// the phone's keyboard opens: the box moves into what is still in view
+if(window.visualViewport)['resize','scroll'].forEach(k=>visualViewport.addEventListener(k,()=>{if(!chute.hidden)junto(chute,...onde)}));
 document.addEventListener('pointerdown',e=>{if(!chute.hidden&&!chute.contains(e.target)&&!e.target.closest('.topo .pais,.topo .mar'))fechaChute()});
 function modoDesafio(v){
   desafio=v;desafioB.setAttribute('aria-pressed',v);document.body.classList.toggle('desafio',v);escritos.disabled=v;titulos();
