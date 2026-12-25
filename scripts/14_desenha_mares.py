@@ -24,6 +24,7 @@ PACIFIC = ["PW", "FM", "MH", "NR", "KI", "SB", "TV", "VU", "FJ", "WS", "TO", "NZ
 SWAP = [("IE", "CV"), ("CV", "IE")]
 # Shared islands: place inside the sea, as shares of its width and height
 SHARED = {"CY": (.85, .6), "TL": (.5, .6), "IE": (.75, .25)}
+MOVE_BORDER = {("DO", "HT"): 18}           # the first piece takes this much of the second, along their whole border
 SHARE_W = {"TL": 2.0}          # width of a shared island's box, in island heights (default 1.7)
 ISLAND = .9                    # first size tried for the islands, in typical pieces
 ENCLAVE = {"VA": .75}          # size of a country inside a country, in typical pieces (default .56)
@@ -191,6 +192,7 @@ def main():
     tiny = min(new[i].bounds[2] - new[i].bounds[0] for i in seas_of if i not in pairs)
     M19.gibraltar(poly, meta, main_id, box(-tiny / 2, -tiny / 2, tiny / 2, tiny / 2))
     M19.hans(poly, meta, main_id)
+    M19.move_border(poly, main_id, MOVE_BORDER)
     for c, k in GROW.items():
         i = main_id[c]; g = poly[i]
         x0, y0, x1, y1 = g.bounds; cx, half = (x0 + x1) / 2, (x1 - x0) / 2 * k

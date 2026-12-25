@@ -37,6 +37,7 @@ SMALL_FACES = [("AG", 1.25), ("BB", 1.15)]
 BIG_PACIFIC = {"NZ": 2}                    # Pacific islands drawn larger than the rest
 WARP = ("m_okh", 22, 30)                  # thin sea on the rim, how far the land beside it moves in, half-width in degrees
 WARP_AT = None
+MOVE_BORDER = {}                          # e.g. {("DO", "HT"): 6}: the first piece takes this much of the second, along their whole border
 LK_ON_LINE = True                          # the bay/ocean border drawn straight, end to end, and Sri Lanka laid across it
 INTO = {}                                  # e.g. {"m_okh": ("RU", 34, 170)}: thin seas on the rim made thicker: a band of a large neighbour along the rim
                                           # (neighbour, band thickness, reach along the rim), so the name is larger
@@ -415,6 +416,7 @@ def main(style):
         poly[main_id[c]] = q; ring = ring.difference(q)
     poly[OUT] = ring
     hans(poly, meta, main_id, HANS_GROW)
+    move_border(poly, main_id, MOVE_BORDER)
     print("Sri Lanka toca", sorted(code[j] for j in poly if j != main_id["LK"] and poly[j].distance(poly[main_id["LK"]]) < .3))
     # lighter files: fewer points, with shared borders kept identical on both sides
     ids = [i for i in poly if i != OUT]
@@ -514,6 +516,18 @@ def straight_bay(poly, ind, ben, lk, ara, c, r):
     g = new_ben.difference(disc); poly[ben] = max(getattr(g, "geoms", [g]), key=lambda z: z.area)
     poly[lk] = disc
     g = whole.difference(poly[ben]).difference(disc); poly[ind] = max(getattr(g, "geoms", [g]), key=lambda z: z.area)
+
+
+def move_border(poly, main_id, moves):
+    """Push the border between two pieces into the second, keeping its shape, so the first has room
+    for a long name."""
+    for (a, b), d in moves.items():
+        a, b = main_id[a], main_id[b]
+        both = unary_union([poly[a], poly[b]])
+        g = poly[a].union(poly[b].intersection(poly[a].buffer(d, join_style="mitre"))).intersection(both)
+        poly[a] = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+        g = both.difference(poly[a])
+        poly[b] = max(getattr(g, "geoms", [g]), key=lambda q: q.area)
 
 
 def hans(poly, meta, main_id, grow=0):
