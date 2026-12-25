@@ -33,7 +33,7 @@ fieldset label:has(:focus-visible),button:focus-visible,select:focus-visible,inp
 #corpo{min-width:0}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 28px;padding:16px 24px;max-width:1900px;margin:auto;align-items:center}
 main.retangulo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
-.topo,.mundo{display:block;width:100%;height:auto;max-height:calc(100vh - 32px)}
+.topo,.mundo{display:block;width:100%;height:auto;max-height:calc(100vh - 32px)}.topo{align-self:start}html{scrollbar-gutter:stable}
 h1{font-size:26px;line-height:1.2;margin:0 0 6px}
 p{margin:0 0 12px;max-width:62ch}
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin-top:8px}
@@ -239,10 +239,12 @@ function procura(q,primeiro){
 busca.addEventListener('input',()=>{fixo=procura(chave(busca.value));mostra(fixo)});
 busca.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const c=procura(chave(busca.value),true);if(!c)return;fixo=c;busca.value=N[lang][c]||NM[c][lang];mostra(fixo)});
 const alvo=e=>e.target.closest&&e.target.closest('.pais,.mar'),codigo=p=>p.dataset.c||p.dataset.m;
+// while the pointer is on a map the text below may grow but not shrink, so the page under the pointer does not move
+const firma=()=>{const h=info.offsetHeight;if(h)info.style.minHeight=h+'px'};
 const dica=$('dica'),linha=e=>e.target.closest&&e.target.closest('.alvo');
 svgs.forEach(s=>{
-  s.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||desafio)return;const p=alvo(e);p?mostra(codigo(p),p):mostra(fixo)});
-  s.addEventListener('pointerleave',()=>{if(!desafio)mostra(fixo)});
+  s.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||desafio)return;const p=alvo(e);p?mostra(codigo(p),p):mostra(fixo);firma()});
+  s.addEventListener('pointerleave',()=>{if(!desafio)mostra(fixo);info.style.minHeight=''});
   s.addEventListener('click',e=>{if(desafio){const p=e.target.closest&&e.target.closest('.topo .pais,.topo .mar');if(p)pergunte(p,e.clientX,e.clientY);return}const a=linha(e);if(a){poeDica(a,e.clientX,e.clientY);return}const p=alvo(e);fixo=p&&codigo(p)!==fixo?codigo(p):null;mostra(fixo,fixo?p:null)});
 });
 // tooltip of the dashed and dotted lines (disputed borders, bridges, tunnels, canals): hover, or tap on a touch screen
