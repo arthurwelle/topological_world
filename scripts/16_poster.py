@@ -360,13 +360,14 @@ SITE_CSS = """
 SITE_JS = r"""<script>
 const $=s=>document.getElementById(s),raiz=document.documentElement;
 const h=decodeURIComponent(location.hash.slice(1)).split('/').map(x=>x==='daltonismo'?'contraste':x);
-const forma=h.find(x=>$('t-'+x))||'diagonais',pal=h.find(x=>PALS.includes(x))||'modernista';
+const VELHA={circulo:'circulo_mares',quadrado:'diagonais',losango:'diagonais',retangulo:'diagonais'};   // shapes no longer offered
+const forma=h.map(x=>VELHA[x]||x).find(x=>$('t-'+x))||'diagonais',semNomes=h.includes('sem-nomes'),pal=h.find(x=>PALS.includes(x))||'modernista';
 const lang=(h.find(x=>x.startsWith('lang=')&&T[x.slice(5)])||'lang=en').slice(5),t=T[lang];
 raiz.lang=t.html;raiz.dir=t.rtl?'rtl':'ltr';raiz.classList.add('p-'+pal);
 document.title=t.titulo+' — '+t['f_'+forma];
 const svg=$('t-'+forma).content.firstElementChild.cloneNode(true);
 const esc=s=>s.replace(/&(?!amp;|lt;|gt;)/g,'&amp;');
-svg.insertAdjacentHTML('beforeend','<g class="nomes">'+LAB[forma][lang].map(([z,a,x,y,s,k])=>
+if(!semNomes)svg.insertAdjacentHTML('beforeend','<g class="nomes">'+LAB[forma][lang].map(([z,a,x,y,s,k])=>
   '<text'+(k?' class="'+k+'"':'')+' font-size="'+z+'"'+(a?' transform="rotate('+a+' '+x+' '+y[0]+')"':'')+'>'+
   esc(s).split('\n').map((l,i)=>'<tspan x="'+x+'" y="'+(y[1]+i*1.12*z).toFixed(1)+'">'+l+'</tspan>').join('')+'</text>').join('')+'</g>');
 $('alto').prepend(svg);
@@ -377,9 +378,9 @@ for(const k of ['titulo','sub','metodo','regras'])document.querySelectorAll('[da
 $('ilhas').textContent=SEAS.includes(forma)?t.ilhas_mares:t.ilhas;
 $('cred').textContent=forma==='circulo'?t.cred_circulo:t.cred_proprio;
 $('leg').innerHTML=t.leg;
-if(SIG[forma][lang].length)$('leg').insertAdjacentHTML('afterend','<p class="siglas">'+esc(SIG[forma][lang].join(' · '))+'</p>');if(!SEAS.includes(forma))document.querySelectorAll('#leg .lig').forEach(e=>e.remove());
+if(SIG[forma][lang].length&&!semNomes)$('leg').insertAdjacentHTML('afterend','<p class="siglas">'+esc(SIG[forma][lang].join(' · '))+'</p>');if(!SEAS.includes(forma))document.querySelectorAll('#leg .lig').forEach(e=>e.remove());
 $('pdf').textContent=t.poster_pdf;$('dica').textContent=t.poster_dica;$('volta').textContent=t.voltar;
-$('volta').href='mapa_topologico.html#'+[forma,pal,'lang='+lang].join('/');
+$('volta').href='mapa_topologico.html#'+[forma,pal,'lang='+lang,...(semNomes?['sem-nomes']:[])].join('/');
 $('pdf').onclick=()=>print();
 // two models: map and title side by side, or title on top with the map across the width
 const modelo=h.includes('modelo=topo')?'topo':'lado',sel=$('modelo');
@@ -399,7 +400,7 @@ def site():
     """poster.html: one page that builds the A0 poster of any shape, palette and language."""
     import multiprocessing
     from idiomas import IDIOMAS
-    keys = [f[0] for f in P11.FORMS]
+    keys = list(P11.SITE)
     lab = {k: {} for k in keys}
     sig = {k: {} for k in keys}
     with multiprocessing.Pool(6) as pool:

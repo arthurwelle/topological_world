@@ -28,6 +28,7 @@ FORMS = [
     ("retangulo", "mapa_ligado_retangulo", [0, -90], "M1 4H19V16H1ZM1 10H19M8 4V10M13 10V16"),
 ]
 DEFAULT = "diagonais"
+SITE = ("diagonais", "mares", "circulo_mares")     # the shapes offered on the page and the poster; the others stay as files
 SEAS = ("mares", "circulo_mares")          # versions where the seas are pieces
 # islands shared by two countries: their name crosses the border, smaller than the countries'
 ON_LINE = {"Ilha Hans", "Ilha de São Martinho"}      # islands whose name lies on the border, in the line's inverse colour
@@ -336,7 +337,7 @@ def worlds():
 
 def main():
     maps, radios, defs, world = [], [], None, None
-    for i, (key, page, _, icon) in enumerate(FORMS):
+    for i, (key, page, _, icon) in enumerate(f for f in FORMS if f[0] in SITE):
         vb, body, d, w = read(page)
         assert defs in (None, d) and world in (None, w)
         defs, world = d, w
@@ -344,9 +345,9 @@ def main():
                     f'{"" if key == DEFAULT else " hidden"}>{targets(clean(body))}<g class="nomes"></g></svg>')
         radios.append(f'<label><input type="radio" name="forma" value="{key}"{" checked" if key == DEFAULT else ""}>'
                       f'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="{icon}"/></svg><span data-t="f_{key}"></span></label>')
-    tags = {f[0]: {} for f in FORMS}
+    tags = {f[0]: {} for f in FORMS if f[0] in SITE}
     with multiprocessing.Pool(6) as pool:
-        for key, lang, out, small, _ in pool.imap_unordered(labels, [(f, l) for f in FORMS for l in IDIOMAS], chunksize=1):
+        for key, lang, out, small, _ in pool.imap_unordered(labels, [(f, l) for f in FORMS if f[0] in SITE for l in IDIOMAS], chunksize=1):
             tags[key][lang] = out
             if small:
                 print(key, lang, "nomes menores que 7:", len(small), small[:6])

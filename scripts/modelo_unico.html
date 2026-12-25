@@ -25,6 +25,7 @@ fieldset label{position:relative;display:flex;align-items:center;gap:10px;min-he
 fieldset label:hover{background:var(--toque)}
 fieldset input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 fieldset label:has(:checked){background:var(--texto);color:var(--mar)}
+.caixa{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px;border-radius:4px;cursor:pointer}.caixa:hover{background:var(--toque)}.caixa input{width:18px;height:18px;margin:0;accent-color:var(--texto);cursor:pointer}body.sem-nomes .topo .nomes{display:none}
 fieldset svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
 fieldset label:has(:focus-visible),button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
 .amostra{display:flex;height:16px;margin-top:8px}
@@ -77,6 +78,7 @@ main,main.retangulo{grid-template-columns:minmax(0,1fr);padding:4px 12px 12px}.t
 <div id="painel">
 <label class="campo"><span data-t="buscar"></span><input id="busca" type="text" list="lista" autocomplete="off"><datalist id="lista"></datalist></label>
 <fieldset><legend data-t="formato"></legend>%FORMAS%</fieldset>
+<label class="caixa"><input type="checkbox" id="escritos" checked><span data-t="escritos"></span></label>
 <div><label class="campo"><span data-t="cores"></span><select id="cores">%CORES%</select></label><div class="amostra" aria-hidden="true"><i style="background:var(--mar)"></i><i style="background:var(--asia)"></i><i style="background:var(--europa)"></i><i style="background:var(--africa)"></i><i style="background:var(--americas)"></i><i style="background:var(--oceania)"></i></div></div>
 <label class="campo"><span data-t="idioma"></span><select id="idioma">%IDIOMAS%</select></label>
 <label class="campo"><span data-t="dados"></span><select id="dado"><option value=""></option></select></label>
@@ -179,7 +181,10 @@ function barra(aberta){
   $('painel').hidden=!aberta;$('lado').classList.toggle('fechado',!aberta);
   const b=$('abre'),t=T[lang];b.setAttribute('aria-expanded',aberta);b.title=aberta?t.ocultar:t.mostrar;b.setAttribute('aria-label',b.title);b.querySelector('span').hidden=!aberta;
 }
-const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='goode'?'':proj.value,'lang='+lang,dado.value&&'dado='+dado.value,fixo].filter(Boolean).join('/'));
+const guarda=()=>history.replaceState(null,'','#'+[formaAtual(),cores.value,proj.value==='goode'?'':proj.value,'lang='+lang,dado.value&&'dado='+dado.value,!escritos.checked&&'sem-nomes',fixo].filter(Boolean).join('/'));
+// names on the map, or the shapes alone
+const escritos=$('escritos'),nomes=v=>{escritos.checked=v;document.body.classList.toggle('sem-nomes',!v)};
+escritos.addEventListener('change',()=>{nomes(escritos.checked);guarda()});
 // some data: each country takes the colour of its class; the legend shows the classes and the source
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
 function tema(k){
@@ -195,7 +200,7 @@ proj.addEventListener('change',()=>{projecao(proj.value);guarda()});
 idioma.addEventListener('change',()=>{lingua(idioma.value);guarda()});
 // the methodology page uses the same colours and comes back to the same view
 $('metodo').addEventListener('click',()=>{guarda();$('metodo').href='metodologia.html'+location.hash});
-$('poster').addEventListener('click',()=>{guarda();$('poster').href='poster.html#'+[formaAtual(),cores.value,'lang='+lang,'proj='+$('proj').value].join('/')});
+$('poster').addEventListener('click',()=>{guarda();$('poster').href='poster.html#'+[formaAtual(),cores.value,'lang='+lang,'proj='+$('proj').value,...(escritos.checked?[]:['sem-nomes'])].join('/')});
 // report a mistake: a new GitHub issue with the address of the current view
 const relato=e=>{const u=location.href.replace(/^file:[^#]*\//,'https://arthurwelle.github.io/topological_world/');e.currentTarget.href='https://github.com/arthurwelle/topological_world/issues/new?title='+encodeURIComponent('Erro / Mistake: '+(location.hash.slice(1)||'mapa'))+'&body='+encodeURIComponent('Página / Page: '+u+'\n\nO que está errado? / What is wrong?\n\n')};
 $('erro').addEventListener('click',relato);
@@ -240,13 +245,16 @@ svgs.forEach(s=>{
   s.addEventListener('pointerleave',()=>{dica.hidden=true});
 });
 document.addEventListener('pointerdown',e=>{if(!linha(e))dica.hidden=true});
+// shapes no longer offered: old links open the nearest one
+const VELHA={circulo:'circulo_mares',quadrado:'diagonais',losango:'diagonais',retangulo:'diagonais'};
 // address, in any order: #losango/noite/lang=de/BR (a two-letter code alone is a country)
 function endereco(inicio){
-  const h=decodeURIComponent(location.hash.slice(1)).split('/').map(x=>x==='daltonismo'?'contraste':x),c=h.map(x=>x.toUpperCase()).find(x=>D[x]);
+  const h=decodeURIComponent(location.hash.slice(1)).split('/').map(x=>x==='daltonismo'?'contraste':VELHA[x]||x),c=h.map(x=>x.toUpperCase()).find(x=>D[x]);
   if(c)fixo=c;else if(h.some(x=>M[x]))fixo=h.find(x=>M[x]);
   const f=h.find(x=>E[x]),j=h.find(x=>[...proj.options].some(o=>o.value===x)),p=h.find(x=>[...cores.options].some(o=>o.value===x)),l=h.filter(x=>x.startsWith('lang=')).map(x=>x.slice(5)).find(x=>T[x]);
-  // no shape in the address: the first visit shows the diagonals or the circle, at random
-  const g=f||(inicio===true?(Math.random()<.5?'diagonais':'circulo'):null);
+  // no shape in the address: the first visit shows the square with diagonals or the circle with seas, at random
+  const g=f||(inicio===true?(Math.random()<.5?'diagonais':'circulo_mares'):null);
+  nomes(!h.includes('sem-nomes'));
   if(g)formas.forEach(r=>r.checked=r.value===g);
   paleta(p||cores.value);projecao(j||(inicio===true?'goode':proj.value));
   lingua(l||(inicio===true?'en':lang));

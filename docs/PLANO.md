@@ -128,6 +128,10 @@ Ordem da coluna da direita: mapa comum, uma linha pequena sobre a projeção, le
 
 Formatos na ordem: círculo, quadrado com diagonais, com mares e oceanos, losango, quadrado, retângulo. Padrão: quadrado com diagonais ou círculo, sorteado a cada visita sem formato no endereço; paleta Modernista, projeção Goode, controles escondidos e inglês (as duas páginas; o idioma do navegador não é usado). No desktop, título e subtítulo ficam presos no topo da coluna do mapa comum. O endereço aceita também a projeção: `#diagonais/noite/robinson/lang=en`.
 
+Desde dezembro de 2026, o site e o pôster oferecem só três formatos: quadrado com diagonais, com mares e oceanos e círculo com mares e oceanos (`SITE` em `11_pagina_unica.py`). As outras versões continuam no repositório e podem voltar à lista. Endereços antigos abrem o formato mais próximo: `circulo` vai para o círculo com mares; `quadrado`, `losango` e `retangulo`, para o quadrado com diagonais. Na visita sem formato no endereço, o sorteio é entre o quadrado com diagonais e o círculo com mares.
+
+A caixa "Nomes no mapa", logo abaixo dos formatos, liga e desliga os nomes de países e mares (os balões das linhas e a lista de vizinhos continuam). A escolha vai para o endereço (`sem-nomes`) e para o link do pôster, que então sai sem nomes e sem as notas de siglas.
+
 A busca aceita o nome exato em qualquer idioma ou, no idioma atual, o começo de um nome só; Enter escolhe a primeira sugestão.
 
 As paletas ficam em `scripts/paletas.json`; `mar` é a cor do mar e do fundo da página. Nas paletas novas, menos Cinza, continentes que se tocam foram conferidos para quem confunde vermelho e verde; a Contraste (antes chamada Daltonismo; `#daltonismo` ainda funciona) separa mais as cores, sobre fundo escuro. Atlas e os SVG soltos seguem com as cores originais, em que Europa e Américas se confundem para daltônicos.
